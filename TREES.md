@@ -1,6 +1,6 @@
 # Trees
 
-The whole cube system as Mermaid diagrams, which GitHub draws on this page. Each section says whether it is **built** in a program or only a **design**.
+The whole cube system as Mermaid diagrams, which GitHub draws on this page. Each section says whether it is **built** in a program or only a **design**. The rules themselves are drawn as logic gates in [REASONING.md](REASONING.md).
 
 - [1 Whole system](#1-whole-system)
 - [2 Cube](#2-cube)
@@ -57,54 +57,62 @@ flowchart LR
     n11 --> n14
     n15["sentence_sorter.py"]
     n11 --> n15
-    n16["Cube Quest"]
-    n1 --> n16
-    n17["Circuit: 8 cells"]
-    n16 --> n17
-    n18["5 block behaviors"]
-    n16 --> n18
-    n19["8 traits, 4 chromosomes"]
-    n16 --> n19
-    n20["6 ores, 8 coins, 3 levels"]
-    n16 --> n20
-    n21["Compass, cross and evolution"]
-    n16 --> n21
-    n22["Matter"]
-    n1 --> n22
-    n23["118 elements on the cube"]
-    n22 --> n23
-    n24["Inquiry board: 10 task cards"]
-    n22 --> n24
-    n25["Operations"]
-    n1 --> n25
-    n26["Five symbols: + * % / -"]
-    n25 --> n26
-    n27["Operation, procedure, action, task"]
-    n25 --> n27
-    n28["Mood Furnace"]
-    n1 --> n28
-    n29["Wired parts: function to coin"]
-    n28 --> n29
-    n30["4 moods, 12 emotions"]
-    n28 --> n30
-    n31["Path, trail, road"]
-    n28 --> n31
-    n32["Timer: bites and chews"]
-    n28 --> n32
-    n33["Craft: blobs and lithium"]
-    n28 --> n33
-    n34["Atomic May"]
-    n1 --> n34
-    n35["Chat app with cube recall"]
-    n34 --> n35
-    n36["5 roots, 12 traits"]
-    n34 --> n36
-    n37["Locked Chess"]
-    n1 --> n37
-    n38["locked_chess_game_class.py"]
-    n37 --> n38
-    n39["locked_chess_game_module.py"]
-    n37 --> n39
+    n16["word_engine.py: 27 prefixes, 26 suffixes"]
+    n11 --> n16
+    n17["Reasoning"]
+    n1 --> n17
+    n18["logic_gates.py: 8 gates"]
+    n17 --> n18
+    n19["REASONING.md: 7 flowcharts"]
+    n17 --> n19
+    n20["Cube Quest"]
+    n1 --> n20
+    n21["Circuit: 8 cells"]
+    n20 --> n21
+    n22["5 block behaviors"]
+    n20 --> n22
+    n23["8 traits, 4 chromosomes"]
+    n20 --> n23
+    n24["6 ores, 8 coins, 3 levels"]
+    n20 --> n24
+    n25["Compass, cross and evolution"]
+    n20 --> n25
+    n26["Matter"]
+    n1 --> n26
+    n27["118 elements on the cube"]
+    n26 --> n27
+    n28["Inquiry board: 10 task cards"]
+    n26 --> n28
+    n29["Operations"]
+    n1 --> n29
+    n30["Five symbols: + * % / -"]
+    n29 --> n30
+    n31["Operation, procedure, action, task"]
+    n29 --> n31
+    n32["Mood Furnace"]
+    n1 --> n32
+    n33["Wired parts: function to coin"]
+    n32 --> n33
+    n34["4 moods, 12 emotions"]
+    n32 --> n34
+    n35["Path, trail, road"]
+    n32 --> n35
+    n36["Timer: bites and chews"]
+    n32 --> n36
+    n37["Craft: blobs and lithium"]
+    n32 --> n37
+    n38["Atomic May"]
+    n1 --> n38
+    n39["Chat app with cube recall"]
+    n38 --> n39
+    n40["5 roots, 12 traits"]
+    n38 --> n40
+    n41["Locked Chess"]
+    n1 --> n41
+    n42["locked_chess_game_class.py"]
+    n41 --> n42
+    n43["locked_chess_game_module.py"]
+    n41 --> n43
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -615,6 +623,62 @@ flowchart LR
     classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
     classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
     classDef west fill:#274b8f,stroke:#800000,color:#ffffff
+```
+
+### 4.1 Word engine
+
+*Built: `python word_engine.py "un + happy + ness"`*
+
+A prefix and a suffix are both affixes. The engine treats affixing as the step where the spelling changes. The spelling rules are drawn in [REASONING.md](REASONING.md).
+
+```mermaid
+flowchart LR
+    n1["Word engine"]:::core
+    n2["Prefix: goes on the front"]
+    n1 --> n2
+    n3["Not, or the opposite: un-, in-, dis-, non-, anti-"]
+    n2 --> n3
+    n4["How much, or how well: over-, under-, out-, mis-, semi-, multi-, micro-, super-"]
+    n2 --> n4
+    n5["When, or again: re-, pre-, post-, fore-"]
+    n2 --> n5
+    n6["Where: inter-, sub-, trans-, mid-"]
+    n2 --> n6
+    n7["Together, or forward: co-, con-, pro-"]
+    n2 --> n7
+    n8["Make, undo or leave: en-, de-, ex-"]
+    n2 --> n8
+    n9["Root: the word inside"]
+    n1 --> n9
+    n10["From the lists in english/"]
+    n9 --> n10
+    n11["Common roots in the program"]
+    n9 --> n11
+    n12["Latin roots, such as port: carry"]
+    n9 --> n12
+    n13["Affix: fasten them on"]
+    n1 --> n13
+    n14["happy + ness = happiness: y becomes i"]
+    n13 --> n14
+    n15["stop + ed = stopped: the last p doubles"]
+    n13 --> n15
+    n16["use + able = usable: the silent e drops"]
+    n13 --> n16
+    n17["in + possible = impossible: n becomes m before p"]
+    n13 --> n17
+    n18["Suffix: goes on the end"]
+    n1 --> n18
+    n19["Makes an adjective: -able, -al, -en, -ful, -ic, -ish, -ive, -less, -ly, -ous, -y"]
+    n18 --> n19
+    n20["Makes a noun: -dom, -er, -ist, -ity, -ment, -ness, -tion"]
+    n18 --> n20
+    n21["Same kind of word: -dom, -ed, -er, -est, -hood, -ing, -ish, -ist, -s, -ship"]
+    n18 --> n21
+    n22["Makes a verb: -en, -ize"]
+    n18 --> n22
+    n23["Makes an adverb: -ly, -ward"]
+    n18 --> n23
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
 ## 5 Splinter questions
@@ -1872,18 +1936,24 @@ flowchart LR
     n1 --> n33
     n34["inquiry_board.py"]
     n1 --> n34
-    n35["mood_furnace.py"]
+    n35["logic_gates.py"]
     n1 --> n35
-    n36["operations.py"]
+    n36["mood_furnace.py"]
     n1 --> n36
-    n37["PERIODIC_TABLE.md"]
+    n37["operations.py"]
     n1 --> n37
-    n38["README.md"]
+    n38["PERIODIC_TABLE.md"]
     n1 --> n38
-    n39["sentence_sorter.py"]
+    n39["README.md"]
     n1 --> n39
-    n40["TREES.md"]
+    n40["REASONING.md"]
     n1 --> n40
+    n41["sentence_sorter.py"]
+    n1 --> n41
+    n42["TREES.md"]
+    n1 --> n42
+    n43["word_engine.py"]
+    n1 --> n43
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 

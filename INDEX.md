@@ -14,7 +14,8 @@ Locked-chess-official.io/
 │   ├── 1.3  INDEX.md
 │   ├── 1.4  PERIODIC_TABLE.md
 │   ├── 1.5  README.md
-│   └── 1.6  TREES.md
+│   ├── 1.6  REASONING.md
+│   └── 1.7  TREES.md
 ├── 2  Python package: locked_chess_game_module/
 │   ├── 2.1  __init__.py
 │   ├── 2.2  locked_chess_game_class.py
@@ -22,9 +23,11 @@ Locked-chess-official.io/
 ├── 3  Programs
 │   ├── 3.1  cube_quest.py
 │   ├── 3.2  inquiry_board.py
-│   ├── 3.3  mood_furnace.py
-│   ├── 3.4  operations.py
-│   └── 3.5  sentence_sorter.py
+│   ├── 3.3  logic_gates.py
+│   ├── 3.4  mood_furnace.py
+│   ├── 3.5  operations.py
+│   ├── 3.6  sentence_sorter.py
+│   └── 3.7  word_engine.py
 ├── 4  English word types: english/
 │   ├── 4.1  adjectives/
 │   ├── 4.2  adverbs/
@@ -67,7 +70,8 @@ Locked-chess-official.io/
 | 1.3 | [INDEX.md](INDEX.md) | This index |
 | 1.4 | [PERIODIC_TABLE.md](PERIODIC_TABLE.md) | All 118 elements at one unit each: weight in metric steps, and place on the cube |
 | 1.5 | [README.md](README.md) | Variables, functions, JSON format, game rules and installation (English and Chinese) |
-| 1.6 | [TREES.md](TREES.md) | The whole cube system as Mermaid trees: cube, 54 rules, grammar, quests, genes, commands, elements and files |
+| 1.6 | [REASONING.md](REASONING.md) | The logic gates, and flowcharts of seven rules the programs use; `logic_gates.py` writes it |
+| 1.7 | [TREES.md](TREES.md) | The whole cube system as Mermaid trees: cube, 54 rules, grammar, quests, genes, commands, elements and files |
 
 ## 2 Python package
 
@@ -106,9 +110,11 @@ Locked-chess-official.io/
 | --- | --- | --- |
 | 3.1 | [cube_quest.py](cube_quest.py) | Generates linked chess positions, solves each through eight multiple-choice quests, evolves the traits that solve them, and rewards players with ores, trait coins, trait levels and a genotype of genes on paired-trait chromosomes that can be learned, altered or crossed, with a compass for the next step and `--distribution` for what the purse holds; `--blocks` adds rounds on five ways to face an attack, including guarding before it comes |
 | 3.2 | [inquiry_board.py](inquiry_board.py) | Designs a small LED circuit and assembles it through ten task cards, each asking who, what, when, where, why or how |
-| 3.3 | [mood_furnace.py](mood_furnace.py) | Smelts three elements through a wired circuit into a mood, an emotion and a mood coin; `--road` travels to a chosen emotion by path, trail and road, `--timer` fills a set by the clock, and `--craft` turns full sets into blobs and lithium; `--year` shares a year out among the elements |
-| 3.4 | [operations.py](operations.py) | Works out + * % / - step by step, as operation, procedure, action and task, with up to 18 decimals, pi, and metric steps from milli to atto |
-| 3.5 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
+| 3.3 | [logic_gates.py](logic_gates.py) | Turns a thought in plain words into logic gates, a truth table and a flowchart, and checks whether reasons lead to a ruling |
+| 3.4 | [mood_furnace.py](mood_furnace.py) | Smelts three elements through a wired circuit into a mood, an emotion and a mood coin; `--road` travels to a chosen emotion by path, trail and road, `--timer` fills a set by the clock, and `--craft` turns full sets into blobs and lithium; `--year` shares a year out among the elements |
+| 3.5 | [operations.py](operations.py) | Works out + * % / - step by step, as operation, procedure, action and task, with up to 18 decimals, pi, and metric steps from milli to atto |
+| 3.6 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
+| 3.7 | [word_engine.py](word_engine.py) | Builds words from a prefix, a root and a suffix with the spelling changes between them, and takes words apart |
 
 ## 4 English word types
 
@@ -214,14 +220,15 @@ A desktop chat app built with Electron.
 | `locked_chess_game_class.py` | 2.2 |
 | `locked_chess_game_module.py` | 2.3 |
 | `LockedChessClass` | 2.2.1 |
+| `logic_gates.py` | 3.3 |
 | `main()` | 2.2.2, 2.3.4 |
 | `main.js` | 7.5 |
 | `map-word-groups.js` | 7.3.3 |
 | `memory-etcher.js` | 7.3.4 |
-| `mood_furnace.py` | 3.3 |
+| `mood_furnace.py` | 3.4 |
 | `nouns/` | 4.6 |
 | `operation(x)` | 2.2.1.4, 2.3.5 |
-| `operations.py` | 3.4 |
+| `operations.py` | 3.5 |
 | `package.json` | 7.6 |
 | `PERIODIC_TABLE.md` | 1.4 |
 | `preload.js` | 7.7 |
@@ -231,11 +238,13 @@ A desktop chat app built with Electron.
 | `psfs-core.js` | 7.3.6 |
 | `reaction-trigger-gate.js` | 7.3.7 |
 | `README.md` | 1.5, 4.10, 5.8, 7.8 |
+| `REASONING.md` | 1.6 |
 | `return_game()` | 2.2.1.5, 2.3.6 |
-| `sentence_sorter.py` | 3.5 |
+| `sentence_sorter.py` | 3.6 |
 | `subconscious-monologue.js` | 7.3.8 |
 | `trait-tree-registry.js` | 7.3.9 |
-| `TREES.md` | 1.6 |
+| `TREES.md` | 1.7 |
 | `verbs/` | 4.9 |
 | `verify-ledger.js` | 7.3.10 |
 | `wiki-corpus-ingestor.js` | 7.3.11 |
+| `word_engine.py` | 3.7 |
