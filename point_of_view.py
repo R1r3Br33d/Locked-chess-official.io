@@ -38,6 +38,7 @@ WHO.update({'themselves': 'they', 'you': 'you', 'yourselves': 'you all'})
 SOLO = {'he', 'she', 'it'}                        # their verbs end in -s: she walks
 MODALS = set('can could will would shall should must may might'.split())
 SENSES = set('see hear watch feel let make help have'.split())    # I saw you run
+NOT_SURE = ('adjectives', 'nouns')     # after I or she, these are verbs: I clean, she tries
 PAST_CUES = {'yesterday', 'ago', 'last'}
 TOKEN = re.compile(r"\w+(?:['-]\w+)*|[^\w\s]")    # the same words as the sentence sorter
 SHORT = {'am': "'m", 'is': "'s", 'are': "'re", 'have': "'ve", 'has': "'s", 'will': "'ll",
@@ -77,6 +78,10 @@ class Story:
             if part.low in WHO and not part.quoted:
                 part.who = WHO[part.low]
                 part.role = self.role(i)
+                after = self.near(i, 1)
+                if part.role == 'subject' and after is not None and self.turned(i) is None and (
+                        self.parts[after].type in NOT_SURE):
+                    self.parts[after].type, self.parts[after].group = 'verbs', 'action'
         self.main = self.find_main()
 
     def mark_quotes(self):
@@ -126,9 +131,14 @@ class Story:
         if self.turned(i) is not None:                                      # you, it
             return 'subject'
         if after is None or self.parts[after].type != 'verbs':
+            starts = part.first or self.parts[before].type in ('mark', 'conjunctions')
             joined = i + 2 < len(self.parts) and self.parts[i + 1].low == 'and'
-            return 'subject' if joined and (i == 0 or self.parts[i].first) else 'object'
-        sensed = before >= 0 and SENSES & set(verb_forms(self.parts[before].low))
+            acts = after is not None and self.parts[after].type in NOT_SURE
+            return 'subject' if starts and (joined or acts) else 'object'
+        verbs = set(verb_forms(self.parts[before].low)) if before >= 0 else set()
+        if any(verb in HANDS and HANDS[verb][1] == 3 for verb in verbs):
+            return 'object'                         # I gave you money
+        sensed = SENSES & verbs
         plain = self.parts[after].low in HANDS and self.parts[after].group != 'helping'
         return 'object' if sensed and plain else 'subject'
 

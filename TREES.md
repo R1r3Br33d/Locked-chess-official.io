@@ -23,6 +23,7 @@ The whole cube system as Mermaid diagrams, which GitHub draws on this page. Each
 - [19 Elemental English](#19-elemental-english)
 - [20 Switchboard](#20-switchboard)
 - [21 Merkle tree](#21-merkle-tree)
+- [22 Casper corpus](#22-casper-corpus)
 
 ## 1 Whole system
 
@@ -2707,60 +2708,62 @@ flowchart LR
     n42 --> n44
     n45["locked_chess_game_module.py"]
     n42 --> n45
-    n46["chess_pillars.py"]
+    n46["Casper.corpus.go"]
     n1 --> n46
-    n47["cube_quest.py"]
+    n47["chess_pillars.py"]
     n1 --> n47
-    n48["dna_ladder.py"]
+    n48["cube_quest.py"]
     n1 --> n48
-    n49["elements.csv"]
+    n49["dna_ladder.py"]
     n1 --> n49
-    n50["EXCEPTION_EXPLAIN.md"]
+    n50["elements.csv"]
     n1 --> n50
-    n51["Help_in_main().md"]
+    n51["EXCEPTION_EXPLAIN.md"]
     n1 --> n51
-    n52["INDEX.md"]
+    n52["Help_in_main().md"]
     n1 --> n52
-    n53["inquiry_board.py"]
+    n53["INDEX.md"]
     n1 --> n53
-    n54["letter_faces.py"]
+    n54["inquiry_board.py"]
     n1 --> n54
-    n55["logic_gates.py"]
+    n55["letter_faces.py"]
     n1 --> n55
-    n56["merkle_tree.py"]
+    n56["logic_gates.py"]
     n1 --> n56
-    n57["mood_furnace.py"]
+    n57["merkle_tree.py"]
     n1 --> n57
-    n58["operations.py"]
+    n58["mood_furnace.py"]
     n1 --> n58
-    n59["PERIODIC_TABLE.md"]
+    n59["operations.py"]
     n1 --> n59
-    n60["point_of_view.py"]
+    n60["PERIODIC_TABLE.md"]
     n1 --> n60
-    n61["rawling_mates.py"]
+    n61["point_of_view.py"]
     n1 --> n61
-    n62["README.md"]
+    n62["rawling_mates.py"]
     n1 --> n62
-    n63["REASONING.md"]
+    n63["README.md"]
     n1 --> n63
-    n64["sentence_sorter.py"]
+    n64["REASONING.md"]
     n1 --> n64
-    n65["string_define.py"]
+    n65["sentence_sorter.py"]
     n1 --> n65
-    n66["switchboard.py"]
+    n66["string_define.py"]
     n1 --> n66
-    n67["TREES.md"]
+    n67["switchboard.py"]
     n1 --> n67
-    n68["WORD_BONDS.md"]
+    n68["TREES.md"]
     n1 --> n68
-    n69["word_bonds.py"]
+    n69["WORD_BONDS.md"]
     n1 --> n69
-    n70["word_class.py"]
+    n70["word_bonds.py"]
     n1 --> n70
-    n71["word_engine.py"]
+    n71["word_class.py"]
     n1 --> n71
-    n72["word_garden.py"]
+    n72["word_engine.py"]
     n1 --> n72
+    n73["word_garden.py"]
+    n1 --> n73
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -3116,6 +3119,43 @@ flowchart TD
     classDef bark fill:#7a4a21,stroke:#3b2411,color:#ffffff
     classDef branch fill:#a8743f,stroke:#5c3a18,color:#1a1a1a
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
+```
+
+## 22 Casper corpus
+
+*Built: `go run Casper.corpus.go`, or `-show 8` to read some of it.*
+
+Casper is a chat program that trains on this computer. This Go program writes what the project knows as questions and answers, in the form he reads. He is not in this repository.
+
+```mermaid
+flowchart LR
+    n1["Casper.corpus.go"]:::core
+    n2["Word classes: english/"]:::up
+    n2 --> n1
+    n3["Elements: elements.csv"]:::up
+    n3 --> n1
+    n4["Junctions"]:::up
+    n4 --> n1
+    n5["Definitions"]:::up
+    n5 --> n1
+    n6["Points of view"]:::up
+    n6 --> n1
+    n7["DNA facts"]:::up
+    n7 --> n1
+    n8["Your own text files"]:::east
+    n8 --> n1
+    n9["A corpus of its own"]:::leaf
+    n1 --> n9
+    n10["A new brain that knows only this"]
+    n9 --> n10
+    n11["Mixed into his chat dataset"]:::leaf
+    n1 -->|"-mix"| n11
+    n12["The same brain, which keeps its small talk"]
+    n11 --> n12
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef east fill:#f6d32d,stroke:#d9730d,color:#1a1a1a
     classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
     classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
 ```
