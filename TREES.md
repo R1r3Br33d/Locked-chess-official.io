@@ -91,18 +91,20 @@ flowchart LR
     n28 --> n31
     n32["Timer: bites and chews"]
     n28 --> n32
-    n33["Atomic May"]
-    n1 --> n33
-    n34["Chat app with cube recall"]
-    n33 --> n34
-    n35["5 roots, 12 traits"]
-    n33 --> n35
-    n36["Locked Chess"]
-    n1 --> n36
-    n37["locked_chess_game_class.py"]
-    n36 --> n37
-    n38["locked_chess_game_module.py"]
-    n36 --> n38
+    n33["Craft: blobs and lithium"]
+    n28 --> n33
+    n34["Atomic May"]
+    n1 --> n34
+    n35["Chat app with cube recall"]
+    n34 --> n35
+    n36["5 roots, 12 traits"]
+    n34 --> n36
+    n37["Locked Chess"]
+    n1 --> n37
+    n38["locked_chess_game_class.py"]
+    n37 --> n38
+    n39["locked_chess_game_module.py"]
+    n37 --> n39
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -1194,42 +1196,44 @@ flowchart LR
     n7 --> n8
     n9["--compass: find the next step"]
     n7 --> n9
-    n10["--alter line: test a change"]
+    n10["--distribution: see what the purse holds"]
     n7 --> n10
-    n11["--learn line: practise a gene"]
+    n11["--alter line: test a change"]
     n7 --> n11
-    n12["Breed"]
-    n1 --> n12
-    n13["--cross: breed with a partner"]
-    n12 --> n13
-    n14["--evolve: evolve random minds"]
-    n12 --> n14
-    n15["--self --evolve: evolve from you"]
-    n12 --> n15
-    n16["Settings"]
-    n1 --> n16
-    n17["--seed 7: repeat a run"]
-    n16 --> n17
-    n18["--purse FILE: choose the save file"]
-    n16 --> n18
-    n19["Type during a quest"]
-    n1 --> n19
-    n20["purse"]
-    n19 --> n20
-    n21["self"]
-    n19 --> n21
-    n22["smelt guard"]
-    n19 --> n22
-    n23["spend guard"]
-    n19 --> n23
-    n24["craft guard"]
-    n19 --> n24
-    n25["use guard"]
-    n19 --> n25
-    n26["use threat"]
-    n19 --> n26
-    n27["q"]
-    n19 --> n27
+    n12["--learn line: practise a gene"]
+    n7 --> n12
+    n13["Breed"]
+    n1 --> n13
+    n14["--cross: breed with a partner"]
+    n13 --> n14
+    n15["--evolve: evolve random minds"]
+    n13 --> n15
+    n16["--self --evolve: evolve from you"]
+    n13 --> n16
+    n17["Settings"]
+    n1 --> n17
+    n18["--seed 7: repeat a run"]
+    n17 --> n18
+    n19["--purse FILE: choose the save file"]
+    n17 --> n19
+    n20["Type during a quest"]
+    n1 --> n20
+    n21["purse"]
+    n20 --> n21
+    n22["self"]
+    n20 --> n22
+    n23["smelt guard"]
+    n20 --> n23
+    n24["spend guard"]
+    n20 --> n24
+    n25["craft guard"]
+    n20 --> n25
+    n26["use guard"]
+    n20 --> n26
+    n27["use threat"]
+    n20 --> n27
+    n28["q"]
+    n20 --> n28
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -1653,19 +1657,37 @@ One point is one second. Bites and chews are far too short for a computer to tim
 
 ```mermaid
 flowchart TD
-    n1["Day: 86,400 seconds"]:::core
-    n2["Full set: 1,800 seconds, or 30 minutes"]
-    n1 -->|"48 sets"| n2
-    n3["Mood coin: 30 seconds"]
-    n2 -->|"60 coins"| n3
-    n4["Element: 10 seconds"]
-    n3 -->|"3 elements"| n4
-    n5["Point: 1 second"]
-    n4 -->|"10 points"| n5
-    n6["Chew: 8 bites, or a byte"]
-    n5 -->|"125 quadrillion chews"| n6
-    n7["Bite: 1 atto of a point, or a bit"]
-    n6 -->|"8 bites"| n7
+    n1["Year: 365 days, shared by 118 elements"]:::core
+    n2["Day: 86,400 seconds"]
+    n1 -->|"365 days"| n2
+    n3["Full set: 1,800 seconds, or 30 minutes"]
+    n2 -->|"48 sets"| n3
+    n4["Mood coin: 30 seconds"]
+    n3 -->|"60 coins"| n4
+    n5["Element: 10 seconds"]
+    n4 -->|"3 elements"| n5
+    n6["Point: 1 second"]
+    n5 -->|"10 points"| n6
+    n7["Chew: 8 bites, or a byte"]
+    n6 -->|"125 quadrillion chews"| n7
+    n8["Bite: 1 atto of a point, or a bit"]
+    n7 -->|"8 bites"| n8
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+### 15.5 Blobs and lithium
+
+*Built: `python mood_furnace.py --craft`*
+
+Crafting uses only full sets, so spare coins stay in the purse.
+
+```mermaid
+flowchart TD
+    n1["Full set: 5 coins of each of 12 emotions"]:::core
+    n2["Blob"]
+    n1 -->|"60 coins, or 180 elements"| n2
+    n3["Lithium"]
+    n2 -->|"8 blobs, or 1,440 elements"| n3
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 

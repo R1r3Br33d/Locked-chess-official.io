@@ -28,6 +28,7 @@ You can also travel to an emotion you choose. Each step has three stages:
     python mood_furnace.py --road --auto        watch the furnace find its own way
     python mood_furnace.py --craft              turn full sets of coins into blobs
     python mood_furnace.py --moods              show the mood coins you have
+    python mood_furnace.py --year               share this year out among all 118 elements
     python mood_furnace.py --circuit            show how the parts are wired
 
 Coins are kept in the same purse as your Cube Quest coins. Every element adds 10
@@ -38,12 +39,14 @@ or .000000000000000001. A bite is a bit, and 8 bites are a chew, which is a byte
 The moods are rules of this game, not facts about the elements.
 """
 import argparse
+import calendar
 import csv
 import random
 import shutil
 import sys
 import time
 from collections import Counter, namedtuple
+from datetime import datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 
@@ -404,6 +407,26 @@ def run_timer(length, elements, rng, purse=None):
           '  This was a demonstration, so the coins were not kept.')
 
 
+def show_year(year, elements, now):
+    """Share a year out among the elements, in turns of WORTH seconds."""
+    start, points = datetime(year, 1, 1), (365 + calendar.isleap(year)) * DAY
+    turns, extra = divmod(points // WORTH, len(elements))
+    sets = points // (len(EMOTIONS) * SET * FULL)
+    print('The year {} is worth {:,} points, at one a second.'.format(year, points))
+    print('  Furnace: {:,} elements, {:,} coins, {:,} full sets or {:,} lithium.'.format(
+        points // WORTH, points // FULL, sets, sets // BLOBS))
+    print('  Share: {:,} turns of {} seconds for each element, or {} days {}.'.format(
+        turns, WORTH, turns * WORTH // DAY, clock(turns * WORTH % DAY)))
+    print('  The first {} elements get one more turn, so nothing is left over.\n'.format(extra))
+    begins = 0
+    for n, element in enumerate(elements):
+        ends = begins + (turns + (n < extra)) * WORTH
+        print('  {:>3}  {:<3}{:<15}from {:%b %d, %H:%M:%S}{}'.format(
+            element.number, element.symbol, element.name, start + timedelta(seconds=begins),
+            '  <- now' if begins <= (now - start).total_seconds() < ends else ''))
+        begins = ends
+
+
 def read(prompt):
     answer = input(prompt).strip().lower()
     if answer == 'q':
@@ -450,6 +473,8 @@ def main():
     parser.add_argument('--craft', action='store_true',
                         help='turn full sets of mood coins into blobs, and blobs into lithium')
     parser.add_argument('--moods', action='store_true', help='show your mood coins')
+    parser.add_argument('--year', nargs='?', type=int, const=datetime.now().year,
+                        help='share a year out among the elements (default: this year)')
     parser.add_argument('--circuit', action='store_true', help='show how the parts are wired')
     parser.add_argument('--purse', default=str(PURSE_FILE),
                         help='file that keeps your coins (default %(default)s)')
@@ -457,6 +482,11 @@ def main():
     args = parser.parse_args()
     if args.circuit:
         show_circuit()
+        return
+    if args.year is not None:
+        if not 1 <= args.year <= 9999:
+            parser.error('the year must be from 1 to 9999')
+        show_year(args.year, load_elements(), datetime.now())
         return
     if args.moods or args.craft:
         (craft if args.craft else show_moods)(Purse(args.purse))
