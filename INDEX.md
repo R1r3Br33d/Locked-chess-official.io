@@ -15,7 +15,8 @@ Locked-chess-official.io/
 │   ├── 1.4  PERIODIC_TABLE.md
 │   ├── 1.5  README.md
 │   ├── 1.6  REASONING.md
-│   └── 1.7  TREES.md
+│   ├── 1.7  TREES.md
+│   └── 1.8  WORD_BONDS.md
 ├── 2  Python package: locked_chess_game_module/
 │   ├── 2.1  __init__.py
 │   ├── 2.2  locked_chess_game_class.py
@@ -32,9 +33,10 @@ Locked-chess-official.io/
 │   ├── 3.9  rawling_mates.py
 │   ├── 3.10  sentence_sorter.py
 │   ├── 3.11 switchboard.py
-│   ├── 3.12 word_class.py
-│   ├── 3.13 word_engine.py
-│   └── 3.14 word_garden.py
+│   ├── 3.12 word_bonds.py
+│   ├── 3.13 word_class.py
+│   ├── 3.14 word_engine.py
+│   └── 3.15 word_garden.py
 ├── 4  English word types: english/
 │   ├── 4.1  adjectives/
 │   ├── 4.2  adverbs/
@@ -80,6 +82,7 @@ Locked-chess-official.io/
 | 1.5 | [README.md](README.md) | Variables, functions, JSON format, game rules and installation (English and Chinese) |
 | 1.6 | [REASONING.md](REASONING.md) | The logic gates, and flowcharts of seven rules the programs use; `logic_gates.py` writes it |
 | 1.7 | [TREES.md](TREES.md) | The whole cube system as Mermaid trees: cube, 54 rules, grammar, quests, genes, commands, elements and files |
+| 1.8 | [WORD_BONDS.md](WORD_BONDS.md) | How words bond like atoms: the algorithm, the five equations, the element of each word class, and worked examples |
 
 ## 2 Python package
 
@@ -127,9 +130,10 @@ Locked-chess-official.io/
 | 3.9 | [rawling_mates.py](rawling_mates.py) | Pairs flakes of ore, from .001 to .999 or finer, with the mate that makes 1 whole ore, with an abacus to show how; `--sift` sorts flakes by size on a sift screen, and `--crane` lifts the sizes you have missed |
 | 3.10 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
 | 3.11 | [switchboard.py](switchboard.py) | Wires every program together: starts any of them from one board, with one purse, and shows what each has waiting; `--wires` lists what flows between them |
-| 3.12 | [word_class.py](word_class.py) | Names the class of any word, such as noun or verb, and sets a quiz on all nine; `--crane` lifts the classes you have missed |
-| 3.13 | [word_engine.py](word_engine.py) | Builds words from a prefix, a root and a suffix with the spelling changes between them, and takes words apart; `--tree` draws a word's roots, trunk, branches, twigs, leaves and veins |
-| 3.14 | [word_garden.py](word_garden.py) | Grows those word trees leaf by leaf, spending the ore in the purse; a full tree drops a trait coin |
+| 3.12 | [word_bonds.py](word_bonds.py) | Bonds the words of a sentence as ionic (one gives, one takes) or covalent (both share), and checks that the sentence is complete; `--talk` does the same for two people |
+| 3.13 | [word_class.py](word_class.py) | Names the class of any word, such as noun or verb, and sets a quiz on all nine; `--crane` lifts the classes you have missed |
+| 3.14 | [word_engine.py](word_engine.py) | Builds words from a prefix, a root and a suffix with the spelling changes between them, and takes words apart; `--tree` draws a word's roots, trunk, branches, twigs, leaves and veins |
+| 3.15 | [word_garden.py](word_garden.py) | Grows those word trees leaf by leaf, spending the ore in the purse; a full tree drops a trait coin |
 
 ## 4 English word types
 
@@ -289,7 +293,9 @@ A desktop chat app built with Electron.
 | `verbs/` | 4.9 |
 | `verify-ledger.js` | 7.3.12 |
 | `wiki-corpus-ingestor.js` | 7.3.13 |
-| `word_class.py` | 3.12 |
-| `word_engine.py` | 3.13 |
-| `word_garden.py` | 3.14 |
+| `word_bonds.py` | 3.12 |
+| `WORD_BONDS.md` | 1.8 |
+| `word_class.py` | 3.13 |
+| `word_engine.py` | 3.14 |
+| `word_garden.py` | 3.15 |
 | `write.js` | 7.6.7 |

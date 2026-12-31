@@ -35,6 +35,7 @@ COMPONENTS = (
     Component('TOOLS', 'Logic Gates', 'logic_gates.py', False, 'test a thought or an argument'),
     Component('TOOLS', 'Merkle Tree', 'merkle_tree.py', False, 'join fingerprints into a root'),
     Component('TOOLS', 'Sentence Sorter', 'sentence_sorter.py', False, 'sort who, what and when'),
+    Component('TOOLS', 'Word Bonds', 'word_bonds.py', False, 'bond the words of a sentence'),
     Component('TOOLS', 'Word Engine', 'word_engine.py', False, 'build and split words'))
 
 # What flows along each wire: (from, what, to).
@@ -51,6 +52,7 @@ WIRES = (
     ('Mood Furnace', 'mood coins, blobs and lithium', 'Purse'),
     ('Purse', 'lithium, to run the timer faster', 'Mood Furnace'),
     ('Operations', 'sums', 'Mood Furnace'),
+    ('Sentence Sorter', 'labelled words', 'Word Bonds'),
     ('Sentence Sorter', 'word lists', 'Word Engine'),
     ('Sentence Sorter', 'word lists', 'Word Class'),
     ('Word Engine', 'word parts', 'Word Class'),

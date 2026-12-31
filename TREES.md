@@ -117,9 +117,9 @@ flowchart LR
     n38 --> n43
     n44["Switchboard"]
     n1 --> n44
-    n45["13 programs, one purse"]
+    n45["14 programs, one purse"]
     n44 --> n45
-    n46["16 wires"]
+    n46["17 wires"]
     n44 --> n46
     n47["Merkle tree: one root for every file"]
     n44 --> n47
@@ -1101,6 +1101,30 @@ flowchart LR
     classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
     classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
     classDef west fill:#274b8f,stroke:#800000,color:#ffffff
+```
+
+### 4.7 Word bonds
+
+*Built: `python word_bonds.py "The cat chases a small mouse."`*
+
+The verb gives each noun a part to play, which is an ionic bond. Describing words share their noun, which is a covalent bond. The algorithm and equations are in [WORD_BONDS.md](WORD_BONDS.md).
+
+```mermaid
+flowchart LR
+    n1["chases: magnesium, pull 1.31"]:::core
+    n2["cat: fluorine, pull 3.98"]:::up
+    n1 -->|"ionic, 83% give"| n2
+    n3["mouse: fluorine, pull 3.98"]:::up
+    n1 -->|"ionic, 83% give"| n3
+    n4["the: nitrogen, pull 3.04"]:::leaf
+    n2 -->|"covalent, 80% share"| n4
+    n5["a: nitrogen, pull 3.04"]:::leaf
+    n3 -->|"covalent, 80% share"| n5
+    n6["small: carbon, pull 2.55"]:::leaf
+    n3 -->|"covalent, 60% share"| n6
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
 ```
 
 ## 5 Splinter questions
@@ -2514,12 +2538,16 @@ flowchart LR
     n1 --> n63
     n64["TREES.md"]
     n1 --> n64
-    n65["word_class.py"]
+    n65["WORD_BONDS.md"]
     n1 --> n65
-    n66["word_engine.py"]
+    n66["word_bonds.py"]
     n1 --> n66
-    n67["word_garden.py"]
+    n67["word_class.py"]
     n1 --> n67
+    n68["word_engine.py"]
+    n1 --> n68
+    n69["word_garden.py"]
+    n1 --> n69
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -2810,7 +2838,8 @@ flowchart LR
     n11["Logic Gates"]:::south
     n12["Merkle Tree"]:::south
     n13["Sentence Sorter"]:::south
-    n14["Word Engine"]:::south
+    n14["Word Bonds"]:::south
+    n15["Word Engine"]:::south
     n2 -->|"ore"| n1
     n3 -->|"ore"| n1
     n4 -->|"ore"| n1
@@ -2823,10 +2852,11 @@ flowchart LR
     n7 -->|"mood coins, blobs and lithium"| n1
     n1 -->|"lithium, to run the timer faster"| n7
     n4 -->|"sums"| n7
-    n13 -->|"word lists"| n14
+    n13 -->|"labelled words"| n14
+    n13 -->|"word lists"| n15
     n13 -->|"word lists"| n6
-    n14 -->|"word parts"| n6
-    n14 -->|"trees"| n8
+    n15 -->|"word parts"| n6
+    n15 -->|"trees"| n8
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
     classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
     classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
