@@ -1,0 +1,5 @@
+evade: If the way is clear, the king should leave, because no one is hurt, although the attacker is still free.
+shield: If a friend is in danger, the knight should stand between them, because the friend can't escape, although the knight is now at risk.
+capture: If the attacks won't stop, the king may capture the attacker, because the threat must end, although it causes harm.
+sacrifice: If nothing else works, the knight may give itself up, because the king will be saved, although the loss can't be undone.
+guard: If an attack is likely, the king should guard the square early, because prevention is safer, although the danger may not be real.

@@ -1,0 +1,14 @@
+black
+blue
+brown
+gold
+gray
+green
+maroon
+orange
+pink
+purple
+red
+silver
+white
+yellow

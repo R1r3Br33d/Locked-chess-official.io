@@ -1,0 +1,8 @@
+curved
+flat
+narrow
+round
+sharp
+square
+straight
+wide

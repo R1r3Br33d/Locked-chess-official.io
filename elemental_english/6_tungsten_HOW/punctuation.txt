@@ -1,0 +1,8 @@
+.  full stop
+,  comma
+?  question mark
+!  exclamation mark
+'  apostrophe
+"  quotation mark
+:  colon
+;  semicolon

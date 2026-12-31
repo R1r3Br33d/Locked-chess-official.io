@@ -1,0 +1,8 @@
+cotton
+glass
+golden
+metal
+paper
+plastic
+stone
+wooden

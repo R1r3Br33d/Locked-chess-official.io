@@ -1,0 +1,8 @@
+after
+as
+before
+once
+since
+until
+when
+while

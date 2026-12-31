@@ -1,0 +1,11 @@
+big
+deep
+enormous
+huge
+large
+little
+long
+short
+small
+tall
+tiny

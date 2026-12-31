@@ -1,0 +1,7 @@
+always
+never
+often
+rarely
+seldom
+sometimes
+usually

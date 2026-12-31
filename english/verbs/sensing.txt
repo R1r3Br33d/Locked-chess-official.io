@@ -1,0 +1,10 @@
+feel
+hear
+listen
+look
+notice
+see
+smell
+taste
+touch
+watch
