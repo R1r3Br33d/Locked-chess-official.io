@@ -85,7 +85,7 @@
     }
     .control-label { display: flex; justify-content: space-between; }
     input[type="range"] { width: 100%; accent-color: var(--accent-cyan); }
-    input[type="text"], select {
+    input[type="text"], input[type="number"], select {
       background: var(--bg-void);
       border: 1px solid var(--border-color);
       color: var(--text-primary);
@@ -263,7 +263,7 @@
       <span>ACTIVE COMPOUND: <strong id="active-compound" style="color:var(--accent-cyan);">Cat-Sy</strong></span>
       <div style="display:flex;gap:10px;align-items:center;">
         <button onclick="openVaultModal()" style="background:var(--bg-card);border:1px solid var(--border-color);color:var(--accent-cyan);padding:4px 10px;border-radius:4px;font-family:var(--font-mono);font-size:0.75rem;cursor:pointer;">📂 PSFS Vault</button>
-        <button onclick="startWikiIngest()" style="background:var(--bg-card);border:1px solid var(--border-color);color:var(--accent-purple);padding:4px 10px;border-radius:4px;font-family:var(--font-mono);font-size:0.75rem;cursor:pointer;">📚 Teach Wiki Dump</button>
+        <button onclick="openWikiModal()" style="background:var(--bg-card);border:1px solid var(--border-color);color:var(--accent-purple);padding:4px 10px;border-radius:4px;font-family:var(--font-mono);font-size:0.75rem;cursor:pointer;">📚 Teach Wiki Dump</button>
         <span id="vault-path" style="color:var(--text-secondary);font-size:0.75rem;">Vault: %APPDATA%\atomic-may\psfs-vault</span>
       </div>
     </header>
@@ -326,6 +326,23 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Teach Wiki Window -->
+  <div id="wiki-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(5,13,20,0.85);z-index:1000;justify-content:center;align-items:center;">
+    <form onsubmit="startWikiIngest(event)" style="background:var(--bg-panel);border:1px solid var(--border-color);width:90vw;max-width:440px;border-radius:8px;padding:18px;box-shadow:0 12px 32px rgba(0,0,0,0.6);">
+      <div style="font-family:var(--font-mono);font-weight:700;color:var(--accent-purple);margin-bottom:14px;">📚 Teach Wiki Dump</div>
+      <label class="control-row">Topic to keep (leave empty for every article)
+        <input type="text" id="wiki-topic" placeholder="chess">
+      </label>
+      <label class="control-row">Most articles to learn
+        <input type="number" id="wiki-max" value="100" min="1" required>
+      </label>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+        <button type="button" class="tier-btn" onclick="closeWikiModal()">Cancel</button>
+        <button type="submit" class="primary">Choose file</button>
+      </div>
+    </form>
   </div>
 
   <script>
@@ -403,12 +420,31 @@
       appendMessage('may', `📚 Wiki Corpus Ingestion Progress:\nScanned: ${stats.scanned} | Crystallized: ${stats.crystallized} | Absorbed: ${stats.absorbed}\nLatest: ${stats.latestTitle}`, ['WIKI_TRAINER']);
     });
 
-    async function startWikiIngest() {
-      const topic = prompt('Enter optional topic filter (or leave blank for all articles):', '');
-      const maxCount = prompt('Enter maximum articles to crystallize:', '100');
+    function openWikiModal() {
+      document.getElementById('wiki-modal').style.display = 'flex';
+      document.getElementById('wiki-topic').focus();
+    }
+
+    function closeWikiModal() {
+      document.getElementById('wiki-modal').style.display = 'none';
+    }
+
+    async function startWikiIngest(event) {
+      event.preventDefault();
+      closeWikiModal();
+      const topic = document.getElementById('wiki-topic').value.trim();
+      const maxCount = document.getElementById('wiki-max').value;
       appendMessage('user', `Initiate Wikipedia corpus ingestion (Filter: "${topic || 'None'}", Max: ${maxCount})`, ['WIKI_TRAINER']);
-      const res = await window.atomicMay.ingestWikiArchive({ topicFilter: topic, maxArticles: maxCount });
-      if (!res.canceled) {
+      let res;
+      try {
+        res = await window.atomicMay.ingestWikiArchive({ topicFilter: topic, maxArticles: maxCount });
+      } catch (error) {
+        appendMessage('may', `⚠️ I couldn't read that archive.\n${error.message}`, ['WIKI_ERROR']);
+        return;
+      }
+      if (res.canceled) {
+        appendMessage('may', 'No file was chosen, so nothing was learned.', ['WIKI_TRAINER']);
+      } else {
         appendMessage('may', `✅ Wikipedia Ingestion Complete!\nScanned: ${res.scanned}\nCrystallized (Mass >= 0.75): ${res.crystallized}\nAbsorbed to Episodic: ${res.absorbed}`, ['WIKI_SUCCESS']);
       }
     }
