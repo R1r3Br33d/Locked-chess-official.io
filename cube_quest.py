@@ -41,6 +41,7 @@ carry, and how well a mind with those traits solves each cell.
     python cube_quest.py              play one round
     python cube_quest.py --rounds 5   play on; platelet quests patch the cells you miss
     python cube_quest.py --blocks     choose how to answer an attack, then weigh it up
+    python cube_quest.py --blocks guard    only rounds where you guard before the attack
     python cube_quest.py --auto       see each quest solved, with reasons
     python cube_quest.py --evolve     watch minds evolve the traits that solve quests
     python cube_quest.py --self       show your chromosomes, genes and phenotype
@@ -88,7 +89,7 @@ ORES = {'When-What': ('mercury', 'nickel'), 'When-Who': ('mercury', 'gold'),
         'Why-When': ('silver', 'mercury'), 'Why-Who': ('silver', 'gold'),
         'Goal': ('titanium',), 'Plan': ('titanium',),
         'Execute': ('tungsten',), 'How': ('tungsten',),
-        'Behavior': ('nickel',), 'Response': ('tungsten',)}
+        'Behavior': ('nickel',), 'Warning': ('titanium',), 'Response': ('tungsten',)}
 METALS = ('gold', 'silver', 'titanium', 'nickel', 'mercury', 'tungsten')
 RECIPES = {'order': {'mercury': 2, 'silver': 1}, 'record': {'nickel': 2, 'gold': 1},
            'direction': {'titanium': 2, 'nickel': 1}, 'number': {'tungsten': 2, 'nickel': 1},
@@ -105,7 +106,8 @@ PAIRS = {'history': ('order', 'record'), 'movement': ('direction', 'number'),
 # A gene is learned after HITS right answers in the last CHANCES that tested it.
 CHANCES, HITS = 8, 7
 
-# Ways to answer an attack: (argument for, argument against, question to ask).
+# Ways to face an attack: (argument for, argument against, question to ask).
+# Guard comes before the attack, and the other four answer it.
 # These are opinions, so the game never scores them.
 BEHAVIORS = {
     'evade': ('The king should leave, because no one is hurt.',
@@ -119,7 +121,11 @@ BEHAVIORS = {
                 'Is this more force than needed?'),
     'sacrifice': ('A piece may be given up, because it saves what matters most.',
                   "No piece should be given up, because the loss can't be undone.",
-                  'Is it mine to give up?')}
+                  'Is it mine to give up?'),
+    'guard': ('The square should be guarded early, because prevention is safer.',
+              'Guarding early is not needed, because the danger may not be real.',
+              'Am I guarding someone, or only afraid?')}
+ANSWERS = ('capture', 'evade', 'sacrifice', 'shield')
 
 # wrong maps each wrong option to (the reason it is ruled out, the trait that sees it).
 Quest = namedtuple('Quest', 'cell question right wrong')
@@ -157,6 +163,8 @@ def between(a, b):
 
 class Position:
     """Turn 1: a White piece moves. Turn 2: a Black piece attacks White's king."""
+
+    attacked = True
 
     def __init__(self, rng):
         while not self._start(rng):
@@ -250,8 +258,10 @@ class Defence:
     back when the blocker is captured, the block is a sacrifice.
     """
 
-    def __init__(self, rng):
-        self.behavior = rng.choice(sorted(BEHAVIORS))
+    attacked = True
+
+    def __init__(self, rng, behavior=None):
+        self.behavior = behavior or rng.choice(ANSWERS)
         while not self._start(rng):
             pass
 
@@ -274,13 +284,16 @@ class Defence:
                 self.moves.setdefault(self._classify(start, end), []).append((start, end))
         if set(self.moves) != {self.behavior} or len(self.failures) < 3:
             return False
-        others = pieces - {self.attacker}
+        return self._came_from(rng)
+
+    def _came_from(self, rng):
+        """Choose where the attacker's last move began, somewhere that did not attack the king."""
+        others = {self.king, self.black_king, self.helper}
         origins = [s for s in sorted(reach(self.kind, self.attacker, others) - others)
                    if self.king not in reach(self.kind, s, others)]
-        if not origins:
-            return False
-        self.attacker_from = rng.choice(origins)
-        return True
+        if origins:
+            self.attacker_from = rng.choice(origins)
+        return bool(origins)
 
     def _possible(self):
         own = {self.king, self.helper}
@@ -320,8 +333,135 @@ class Defence:
             self.kind, name(self.attacker_from), name(self.attacker))]
 
 
+class Threat(Defence):
+    """A board where Black can attack White's king next turn from exactly one safe square.
+
+    White has one move to guard that square, so that an attacker landing there
+    can be taken.
+    """
+
+    attacked = False
+
+    def __init__(self, rng):
+        super().__init__(rng, 'guard')
+
+    def _start(self, rng):
+        self.kind = rng.choice(['rook', 'bishop', 'queen'])
+        self.helper_kind = rng.choice(['knight', 'bishop', 'rook'])
+        self.king, self.black_king, self.helper, self.attacker = rng.sample(SQUARES, 4)
+        near_king, near_black = reach('king', self.king, ()), reach('king', self.black_king, ())
+        # No piece may be in danger yet, and only the attacker can cause a check.
+        if (self.black_king in near_king or self.attacker in near_king
+                or self.helper in near_black
+                or self.king in reach(self.kind, self.attacker, {self.king, self.helper})
+                or self.helper in reach(self.kind, self.attacker, self._pieces(self.helper))
+                or self.attacker in reach(self.helper_kind, self.helper,
+                                          self._pieces(self.helper))
+                or self._checks_black(self.helper)):
+            return False
+        open_squares = self._open(self.helper)
+        if len(open_squares) != 1 or open_squares & near_black:
+            return False
+        self.square, = open_squares
+        self.moves, self.failures = {'guard': []}, {}
+        for end in sorted(reach(self.helper_kind, self.helper, self._pieces(self.helper))
+                          - {self.king}):
+            self._judge(end, near_king, near_black)
+        return (bool(self.moves['guard']) and len(self.failures) >= 3
+                and len(self._decoys()) >= 3 and self._came_from(rng))
+
+    def _pieces(self, helper):
+        return {self.king, self.black_king, self.attacker, helper}
+
+    def _checks_black(self, helper):
+        """Whether White's helper would attack Black's king if the attacker moved."""
+        return self.black_king in reach(self.helper_kind, helper, {self.king, self.black_king})
+
+    def _checks(self, square, helper):
+        """Whether the attacker would attack the king from this square."""
+        return self.king in reach(self.kind, square, {self.king, self.black_king, helper})
+
+    def _covers(self, square, helper):
+        """Whether White could take an attacker on this square."""
+        by_helper = square != helper and square in reach(
+            self.helper_kind, helper, {self.king, self.black_king, square})
+        by_king = (square in reach('king', self.king, ())
+                   and square not in reach('king', self.black_king, ()))
+        return by_helper or by_king
+
+    def _landings(self, helper):
+        """Squares the attacker could move to next."""
+        return (reach(self.kind, self.attacker, self._pieces(helper))
+                - {self.king, self.black_king})
+
+    def _open(self, helper):
+        """Squares from which the attacker could attack the king without being taken."""
+        return {s for s in self._landings(helper)
+                if self._checks(s, helper) and not self._covers(s, helper)}
+
+    def _judge(self, end, near_king, near_black):
+        """File a helper move under moves or failures. Unclear cases are left out."""
+        if self.king in reach(self.kind, self.attacker, self._pieces(end)):
+            self.failures[self.helper, end] = ('that uncovers an attack on the king', 'line')
+        elif self._checks_black(end):
+            return
+        elif self.square in self._open(end):
+            self.failures[self.helper, end] = (
+                '{} is still not guarded'.format(name(self.square)), 'guard')
+        elif end == self.square or not self._covers(self.square, end):
+            return
+        elif end in near_black | self._landings(end):
+            if end not in near_king:
+                self.failures[self.helper, end] = ('Black could take the piece there', 'guard')
+        elif not self._open(end):
+            self.moves['guard'].append((self.helper, end))
+
+    def _decoys(self):
+        """Squares that are not the threat, each with its reason."""
+        landings, found = self._landings(self.helper), {}
+        for square in SQUARES:
+            if square in self._pieces(self.helper) or square == self.square:
+                continue
+            if square in landings:
+                found[square] = (('White could take it there', 'guard')
+                                 if self._checks(square, self.helper) else
+                                 ('from there it would not attack the king', 'line'))
+            elif self._checks(square, self.helper):
+                found[square] = ("Black's {} can't get there in one move".format(self.kind),
+                                 'direction')
+        return found
+
+
+def guard_quests(p, rng):
+    """The two scored quests for a Threat."""
+    decoys = p._decoys()
+    # Use a different reason for each wrong square where the board allows it.
+    order = rng.sample(sorted(decoys), len(decoys))
+    firsts = {decoys[square]: square for square in order}
+    chosen = (list(firsts.values()) + [s for s in order if s not in firsts.values()])[:3]
+    land = 'The piece lands on {}'.format
+    move = 'The piece on {} moves to {}'.format
+    good = rng.choice(p.moves['guard'])
+    bad = rng.sample(sorted(p.failures), 3)
+    return [
+        Quest('Warning', "Where could Black's {} attack the king next turn, without being "
+              'taken?'.format(p.kind), land(name(p.square)),
+              {land(name(s)): decoys[s] for s in chosen}),
+        Quest('Response', 'Which move guards {} in time?'.format(name(p.square)),
+              move(*map(name, good)), {move(*map(name, m)): p.failures[m] for m in bad})]
+
+
+def block_board(rng, behavior='any'):
+    """A board for one of the five behaviors."""
+    if behavior == 'any':
+        behavior = rng.choice(sorted(BEHAVIORS))
+    return Threat(rng) if behavior == 'guard' else Defence(rng, behavior)
+
+
 def block_quests(p, rng):
-    """The two scored quests for a Defence."""
+    """The two scored quests for a Defence or a Threat."""
+    if p.behavior == 'guard':
+        return guard_quests(p, rng)
     why = {'evade': ('every square the king can reach is attacked or taken', 'guard'),
            'capture': ('no White piece can safely take the attacker', 'line'),
            'shield': ('no White piece can block on a square the king defends', 'line'),
@@ -335,7 +475,7 @@ def block_quests(p, rng):
     bad = rng.sample(sorted(p.failures), 3)
     return [
         Quest('Behavior', 'Only one behavior can answer this attack. Which?', says[p.behavior],
-              {says[b]: why[b] for b in BEHAVIORS if b != p.behavior}),
+              {says[b]: why[b] for b in ANSWERS if b != p.behavior}),
         Quest('Response', 'Which move carries it out?', move(*map(name, good)),
               {move(*map(name, m)): p.failures[m] for m in bad})]
 
@@ -687,11 +827,15 @@ def ask(quest, rng, auto=False, purse=None, ore=True):
         first = False
 
 
-def play(rng, rounds, auto, purse=None, blocks=False):
+def play(rng, rounds, auto, purse=None, blocks=None):
     """Play linked rounds. A platelet, one extra quest, patches the most-missed cell."""
     missed = {}
     p = None
-    board, quests = (Defence, block_quests) if blocks else (Position, make_quests)
+    quests = block_quests if blocks else make_quests
+
+    def board(rng):
+        return block_board(rng, blocks) if blocks else Position(rng)
+
     try:
         for number in range(1, rounds + 1):
             linked = p.follow(rng) if p and not blocks else None
@@ -710,9 +854,11 @@ def play(rng, rounds, auto, purse=None, blocks=False):
                 print('\nQuest solved: the king is safe on {}.'.format(name(p.target)))
             if missed:
                 cell = max(missed, key=missed.get)
-                extra = board(rng)
+                quest = None
+                while not quest:    # not every blocking board tests every cell
+                    extra = board(rng)
+                    quest = next((q for q in quests(extra, rng) if q.cell == cell), None)
                 show(extra, 'Platelet quest: patching {}'.format(cell))
-                quest = next(q for q in quests(extra, rng) if q.cell == cell)
                 if ask(quest, rng, purse=purse):
                     missed[cell] -= 1
                     print('  Sealed one gap in {}.'.format(cell))
@@ -731,8 +877,8 @@ def show(p, title):
     turns = p.story()
     for number, move in enumerate(turns, 1):
         print('  Turn {}: {}'.format(number, move))
-    print('  Turn {}: White to move. The king on {} is attacked.'.format(
-        len(turns) + 1, name(p.king)))
+    print('  Turn {}: White to move. The king on {} is {}.'.format(
+        len(turns) + 1, name(p.king), 'attacked' if p.attacked else 'not attacked yet'))
 
 
 def think(mind, quest, rng):
@@ -1009,8 +1155,9 @@ def main():
     parser = argparse.ArgumentParser(description='A circuit of self-generated quests.')
     parser.add_argument('--auto', action='store_true', help='let the circuit solve itself')
     parser.add_argument('--rounds', type=positive, default=1, help='linked rounds (default 1)')
-    parser.add_argument('--blocks', action='store_true',
-                        help='rounds about ways to answer an attack')
+    parser.add_argument('--blocks', nargs='?', const='any', choices=['any'] + sorted(BEHAVIORS),
+                        metavar='BEHAVIOR', help='rounds about ways to face an attack '
+                                                 '(default: any of the five)')
     parser.add_argument('--self', action='store_true', dest='own',
                         help='show your chromosomes, genes and phenotype, '
                              'or evolve from them with --evolve')
