@@ -22,6 +22,8 @@ You can also travel to an emotion you choose. Each step has three stages:
     python mood_furnace.py carbon oxygen iron   smelt these three
     python mood_furnace.py --road calm          travel to calm, choosing from three paths
     python mood_furnace.py --road               travel to an emotion you have not found
+    python mood_furnace.py --timer              let the clock fill a set in 30 minutes
+    python mood_furnace.py --timer 30           run the clock for 30 seconds, or one coin
     python mood_furnace.py --auto               watch a random mix (the coin is not kept)
     python mood_furnace.py --road --auto        watch the furnace find its own way
     python mood_furnace.py --moods              show the mood coins you have
@@ -29,20 +31,27 @@ You can also travel to an emotion you choose. Each step has three stages:
 
 Coins are kept in the same purse as your Cube Quest coins. Every element adds 10
 toward a full set of 1800: five coins of each of the twelve emotions, at 30 a coin.
+On the timer one point is one second. Its smallest part is a bite, which is one atto,
+or .000000000000000001. A bite is a bit, and 8 bites are a chew, which is a byte.
 The moods are rules of this game, not facts about the elements.
 """
 import argparse
 import csv
 import random
+import shutil
+import sys
+import time
 from collections import Counter, namedtuple
 from decimal import Decimal
 from pathlib import Path
 
 from cube_quest import EMOTIONS, MOODS, PURSE_FILE, Purse
-from operations import solve
+from operations import in_words, solve
 
 WORTH, FULL = 10, 30    # what each element is worth, and what the furnace needs
 SET = 5                 # coins of each emotion in a full set, which is worth 1800
+BITES, CHEW = 10 ** 18, 8    # bites in one point, and bites in a chew
+DAY = 86400             # seconds, the longest the timer runs
 LOOK = 20               # elements to look through for three paths
 LIMIT = 440             # grams; about half of all possible mixes are lighter
 OTHER_SPELLINGS = {'aluminium': 'aluminum', 'caesium': 'cesium', 'sulphur': 'sulfur'}
@@ -292,6 +301,71 @@ def travel(goal, elements, rng, purse=None):
     keep(trail.emotion, purse)
 
 
+def find_way(goal, elements, rng):
+    """A random mix that makes the goal."""
+    mix = ()
+    while len(mix) * WORTH < FULL:
+        mix += (next(e for e in rng.sample(elements, len(elements))
+                     if reaches(mix + (e,), goal, elements)),)
+    return mix
+
+
+def clock(seconds):
+    return '{:02}:{:02}:{:02}'.format(seconds // 3600, seconds // 60 % 60, seconds % 60)
+
+
+def bites(seconds, size=1):
+    """How many bites are in a time, or how many pieces of size bites, in words."""
+    return in_words(seconds * BITES // size) or '0'
+
+
+def run_timer(length, elements, rng, purse=None):
+    """Feed the furnace an element every WORTH seconds, aiming for the emotions with the
+    fewest coins, so that a set fills evenly."""
+    print('One point is one second: an element every {}, a coin every {}, a full set in {}.'.format(
+        WORTH, FULL, clock(len(EMOTIONS) * SET * FULL)))
+    print('Running for {}. Press Ctrl+C to stop.\n'.format(clock(length)), flush=True)
+    furnace, made, mix, passed = Furnace(), Counter(), (), 0
+    live = sys.stdout.isatty()
+    start = time.monotonic()
+    try:
+        while passed < length:
+            width = shutil.get_terminal_size().columns - 1
+            if live:
+                print('\r' + '{}  next in {:>2}  {} chews'.format(
+                    clock(passed), WORTH - passed % WORTH, bites(passed, CHEW))[:width].ljust(width),
+                    end='', flush=True)
+            time.sleep(max(0, start + passed + 1 - time.monotonic()))
+            passed += 1
+            if passed % WORTH:
+                continue
+            if not furnace.mix:
+                coins = purse.moods if purse else made
+                fewest = min(coins[e] for e in EMOTIONS)
+                mix = find_way(rng.choice([e for e in EMOTIONS if coins[e] == fewest]),
+                               elements, rng)
+            element = mix[len(furnace.mix)]
+            _, emotion = furnace.send(element)
+            text = '{}  {:<14}{} of {}'.format(clock(passed), element.name,
+                                             furnace.heat or FULL, FULL)
+            if emotion:
+                made[emotion] += 1
+                if purse:
+                    purse.feel(emotion)
+                text += ', fires: 1 {} coin'.format(emotion)
+            print(('\r' + ' ' * width + '\r' if live else '') + text, flush=True)
+    except KeyboardInterrupt:
+        print('\nStopped.')
+    print('\nTIME  {}: {} bites, or {} chews'.format(
+        clock(passed), bites(passed), bites(passed, CHEW)))
+    print('  Elements: {}. Coins: {}.'.format(passed // WORTH, sum(made.values())))
+    if furnace.mix:
+        print('  The {} left in the furnace made no coin.'.format(
+            ' and '.join(e.name for e in furnace.mix)))
+    print('  Full set: {}.'.format(progress(purse)) if purse else
+          '  This was a demonstration, so the coins were not kept.')
+
+
 def read(prompt):
     answer = input(prompt).strip().lower()
     if answer == 'q':
@@ -326,6 +400,9 @@ def main():
     parser.add_argument('--road', nargs='?', const='new', choices=('new',) + EMOTIONS,
                         metavar='EMOTION',
                         help='travel to an emotion (default: one you have not found)')
+    parser.add_argument('--timer', nargs='?', type=int, const=len(EMOTIONS) * SET * FULL,
+                        metavar='SECONDS', help='let the clock feed the furnace '
+                                                '(default %(const)s seconds, a full set)')
     parser.add_argument('--auto', action='store_true',
                         help='let the furnace choose, without keeping the coin')
     parser.add_argument('--moods', action='store_true', help='show your mood coins')
@@ -340,8 +417,10 @@ def main():
     if args.moods:
         show_moods(Purse(args.purse))
         return
-    if args.road and args.elements:
-        parser.error('name three elements or use --road, not both')
+    if bool(args.road) + bool(args.elements) + (args.timer is not None) > 1:
+        parser.error('use only one of these: three elements, --road or --timer')
+    if args.timer is not None and not 1 <= args.timer <= DAY:
+        parser.error('the timer runs for 1 to {} seconds'.format(DAY))
     elements, rng = load_elements(), random.Random(args.seed)
     mix = [find(text, elements) for text in args.elements]
     if None in mix:
@@ -350,7 +429,9 @@ def main():
         parser.error('the furnace takes exactly {} elements'.format(FULL // WORTH))
     purse = None if args.auto else Purse(args.purse)
     try:
-        if args.road:
+        if args.timer:
+            run_timer(args.timer, elements, rng, purse)
+        elif args.road:
             new = [e for e in EMOTIONS if not (purse and purse.moods[e])]
             goal = rng.choice(new or EMOTIONS) if args.road == 'new' else args.road
             travel(goal, elements, rng, purse)

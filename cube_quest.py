@@ -609,8 +609,13 @@ class Purse:
         self.moods = Counter()  # mood coins by emotion
         self.genes = {}     # trait: recent results, such as '1101'
         self.used = set()   # traits and pairs that have removed options this round
+        self.load()
+
+    def load(self):
         if not self.path.exists():
             return
+        for store in (self.ores, self.coins, self.levels, self.moods, self.genes):
+            store.clear()
         try:
             data = json.loads(self.path.read_text(encoding='utf-8'))
             data.setdefault('levels', {})   # purses saved before levels existed
@@ -634,6 +639,13 @@ class Purse:
                              'file with --purse.'.format(self.path))
 
     def save(self):
+        """Save a change made by playing. Mood coins come from the file, because the
+        Mood Furnace may have added some while this game was open."""
+        if self.path.exists():
+            self.moods = Purse(self.path).moods
+        self.write()
+
+    def write(self):
         data = {'ores': dict(+self.ores), 'coins': dict(+self.coins),
                 'levels': dict(+self.levels), 'moods': dict(+self.moods), 'genes': self.genes}
         draft = self.path.with_name(self.path.name + '.tmp')
@@ -646,8 +658,10 @@ class Purse:
         return ' + '.join('1 ' + ore for ore in ORES[cell])
 
     def feel(self, emotion):
+        """Add a mood coin, keeping anything a game has saved in the meantime."""
+        self.load()
         self.moods[emotion] += 1
-        self.save()
+        self.write()
 
     def learned(self, trait):
         return self.genes.get(trait, '').count('1') >= HITS
