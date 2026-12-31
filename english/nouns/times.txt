@@ -1,0 +1,16 @@
+afternoon
+century
+day
+evening
+hour
+minute
+moment
+month
+morning
+night
+noon
+second
+summer
+week
+winter
+year

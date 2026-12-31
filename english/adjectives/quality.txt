@@ -1,0 +1,15 @@
+bad
+clean
+clear
+difficult
+dirty
+easy
+good
+heavy
+light
+quiet
+safe
+strong
+true
+weak
+wrong

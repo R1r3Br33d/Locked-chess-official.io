@@ -1,0 +1,7 @@
+ancient
+fresh
+modern
+new
+old
+recent
+young

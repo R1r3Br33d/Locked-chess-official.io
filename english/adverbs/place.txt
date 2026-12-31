@@ -1,0 +1,10 @@
+above
+away
+below
+everywhere
+here
+inside
+nearby
+nowhere
+outside
+there

@@ -1,0 +1,12 @@
+afraid
+angry
+bored
+brave
+calm
+excited
+happy
+lonely
+nervous
+proud
+sad
+tired

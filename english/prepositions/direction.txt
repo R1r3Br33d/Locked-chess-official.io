@@ -1,0 +1,10 @@
+across
+along
+down
+from
+into
+onto
+through
+to
+toward
+up

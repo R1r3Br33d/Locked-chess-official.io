@@ -1,0 +1,13 @@
+all
+any
+both
+each
+every
+few
+many
+more
+most
+much
+no
+several
+some

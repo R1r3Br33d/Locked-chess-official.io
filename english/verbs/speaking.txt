@@ -1,0 +1,10 @@
+answer
+ask
+call
+explain
+say
+shout
+speak
+talk
+tell
+whisper

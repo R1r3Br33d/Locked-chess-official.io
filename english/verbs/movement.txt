@@ -1,0 +1,14 @@
+climb
+come
+drive
+fall
+fly
+go
+jump
+move
+run
+sit
+stand
+swim
+turn
+walk
