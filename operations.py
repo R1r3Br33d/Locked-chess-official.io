@@ -5,10 +5,13 @@ the list of steps, each action is one step done with the numbers, and the task
 is the finished answer.
 
     python operations.py "118 / 10"   work out one sum (keep the quotes)
+    python operations.py "micro(pi)"  take one millionth of pi
     python operations.py              solve five tasks, one for each operation
     python operations.py --seed 7     repeat a particular set of tasks
 
-Numbers run from 0 up to 12 digits, with up to 18 more after a decimal point.
+Numbers run from 0 up to 12 digits, with up to 18 more after a decimal point. You can
+write pi for a number. milli, micro, nano, pico, femto and atto each take one small part
+of a number: a thousandth, a millionth, and so on down to a quintillionth.
 """
 import argparse
 import csv
@@ -19,6 +22,8 @@ from pathlib import Path
 DIGITS, SMALLEST = 12, 18    # the most digits a number has before and after its point
 DECIMALS = 4                 # how many decimals a division works out
 NUMBER = r'([0-9]{1,%d}(?:\.[0-9]{1,%d})?|\.[0-9]{1,%d})' % (DIGITS, SMALLEST, SMALLEST)
+PI = '3.141592653589793238'  # pi never ends, so this stops at SMALLEST decimals
+METRIC = {'milli': 3, 'micro': 6, 'nano': 9, 'pico': 12, 'femto': 15, 'atto': 18}   # decimals
 GROUPS = ('', ' thousand', ' million', ' billion', ' trillion', ' quadrillion', ' quintillion',
           ' sextillion', ' septillion', ' octillion')
 PLACES = ('ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'hundred thousands',
@@ -281,16 +286,25 @@ def play(rng):
 
 def main():
     parser = argparse.ArgumentParser(description='Work out + * %% / - one step at a time.')
-    parser.add_argument('sum', nargs='*', help='a sum in quotes, such as "118 / 10"')
+    parser.add_argument('sum', nargs='*', help='a sum in quotes, such as "118 / 10" or "micro(pi)"')
     parser.add_argument('--seed', type=int, help='repeat a particular set of tasks')
     args = parser.parse_args()
     if not args.sum:
         play(random.Random(args.seed))
         return
-    found = re.fullmatch(NUMBER + r'\s*([-+*/%])\s*' + NUMBER, ' '.join(args.sum).strip())
+    text = ' '.join(args.sum).strip().lower()
+    part = re.fullmatch(r'({})\s*\(\s*(\S+)\s*\)'.format('|'.join(METRIC)), text)
+    if part:
+        text = '{} * .{:0>{}}'.format(part[2], 1, METRIC[part[1]])
+        print('{} takes one {}: {}'.format(
+            part[1], TINY_PLACES[METRIC[part[1]] - 1][:-1], text))
+    if re.search(r'\bpi\b', text):
+        print('pi never ends, so this uses its first {} decimals.'.format(SMALLEST))
+        text = re.sub(r'\bpi\b', PI, text)
+    found = re.fullmatch(NUMBER + r'\s*([-+*/%])\s*' + NUMBER, text)
     if not found:
         parser.error('write two numbers with + * % / or - between them, in quotes, '
-                     'such as "6 * 7" or "1.5 / .25"')
+                     'such as "6 * 7" or "1.5 / .25", or a small part, such as "micro(pi)"')
     try:
         show(found[1], found[2], found[3])
     except ValueError as error:
