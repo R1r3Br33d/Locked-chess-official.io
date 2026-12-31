@@ -117,9 +117,9 @@ flowchart LR
     n38 --> n43
     n44["Switchboard"]
     n1 --> n44
-    n45["15 programs, one purse"]
+    n45["17 programs, one purse"]
     n44 --> n45
-    n46["22 wires"]
+    n46["26 wires"]
     n44 --> n46
     n47["Merkle tree: one root for every file"]
     n44 --> n47
@@ -1239,6 +1239,37 @@ flowchart LR
     classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
 ```
 
+### 4.10 Point of view
+
+*Built: `python point_of_view.py "I walk my dog."`*
+
+Who is telling it? The program finds the point of view this way, then retells the sentence in the others. The pronouns and the verbs change together: *I walk my dog* becomes *she walks her dog*.
+
+```mermaid
+flowchart TD
+    n1["A sentence, without its quotes"]:::core
+    n2["Is there an I, me, my, we, us or our?"]
+    n1 --> n2
+    n3["1st person: the one who speaks"]:::up
+    n2 -->|"yes"| n3
+    n4["Is there a you or your?"]
+    n2 -->|"no"| n4
+    n5["2nd person: the one spoken to"]:::east
+    n4 -->|"yes"| n5
+    n6["3rd person: anyone else"]:::leaf
+    n4 -->|"no"| n6
+    n7["Example: I walk my dog."]
+    n3 --> n7
+    n8["Example: You walk your dog."]
+    n5 --> n8
+    n9["Example: She walks her dog."]
+    n6 --> n9
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef east fill:#f6d32d,stroke:#d9730d,color:#1a1a1a
+    classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
+```
+
 ## 5 Splinter questions
 
 *Design: Cube Quest uses the cells, but asks its own chess questions in them.*
@@ -1631,6 +1662,70 @@ flowchart LR
     n11["Removes one wrong option per round"]
     n10 --> n11
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+### 8.3 DNA ladder
+
+*Built: `python dna_ladder.py cat`, `--parents` and `--line`.*
+
+This part is real biology. The two sides of a ladder are not mother and father: you have two whole ladders of each chromosome, one from each parent. The game in 8.1 is simpler, with one letter on each strand.
+
+```mermaid
+flowchart LR
+    n1["A ladder of DNA"]:::core
+    n2["Rung: A meets T"]:::up
+    n1 --> n2
+    n3["2 bonds"]
+    n2 --> n3
+    n4["Rung: G meets C"]:::leaf
+    n1 --> n4
+    n5["3 bonds"]
+    n4 --> n5
+    n6["Two sides"]
+    n1 --> n6
+    n7["One side tells you the other"]
+    n6 --> n7
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
+```
+
+```mermaid
+flowchart TD
+    n1["Mother: XX"]:::west
+    n2["Father: XY"]:::south
+    n3["XX: usually a daughter"]:::up
+    n4["XY: usually a son"]:::leaf
+    n1 -->|"X, always"| n3
+    n1 -->|"X, always"| n4
+    n2 -->|"X, half the time"| n3
+    n2 -->|"Y, half the time"| n4
+    classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
+    classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
+    classDef west fill:#274b8f,stroke:#800000,color:#ffffff
+```
+
+```mermaid
+flowchart LR
+    n1["What you carry"]:::core
+    n2["Maternal: from your mother"]:::west
+    n1 --> n2
+    n3["One ladder of each of the 22 pairs"]
+    n2 --> n3
+    n4["An X"]
+    n2 --> n4
+    n5["Mitochondria"]
+    n2 --> n5
+    n6["Paternal: from your father"]:::south
+    n1 --> n6
+    n7["One ladder of each of the 22 pairs"]
+    n6 --> n7
+    n8["An X or a Y"]
+    n6 --> n8
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
+    classDef west fill:#274b8f,stroke:#800000,color:#ffffff
 ```
 
 ## 9 Ores, coins and levels
@@ -2616,52 +2711,56 @@ flowchart LR
     n1 --> n46
     n47["cube_quest.py"]
     n1 --> n47
-    n48["elements.csv"]
+    n48["dna_ladder.py"]
     n1 --> n48
-    n49["EXCEPTION_EXPLAIN.md"]
+    n49["elements.csv"]
     n1 --> n49
-    n50["Help_in_main().md"]
+    n50["EXCEPTION_EXPLAIN.md"]
     n1 --> n50
-    n51["INDEX.md"]
+    n51["Help_in_main().md"]
     n1 --> n51
-    n52["inquiry_board.py"]
+    n52["INDEX.md"]
     n1 --> n52
-    n53["letter_faces.py"]
+    n53["inquiry_board.py"]
     n1 --> n53
-    n54["logic_gates.py"]
+    n54["letter_faces.py"]
     n1 --> n54
-    n55["merkle_tree.py"]
+    n55["logic_gates.py"]
     n1 --> n55
-    n56["mood_furnace.py"]
+    n56["merkle_tree.py"]
     n1 --> n56
-    n57["operations.py"]
+    n57["mood_furnace.py"]
     n1 --> n57
-    n58["PERIODIC_TABLE.md"]
+    n58["operations.py"]
     n1 --> n58
-    n59["rawling_mates.py"]
+    n59["PERIODIC_TABLE.md"]
     n1 --> n59
-    n60["README.md"]
+    n60["point_of_view.py"]
     n1 --> n60
-    n61["REASONING.md"]
+    n61["rawling_mates.py"]
     n1 --> n61
-    n62["sentence_sorter.py"]
+    n62["README.md"]
     n1 --> n62
-    n63["string_define.py"]
+    n63["REASONING.md"]
     n1 --> n63
-    n64["switchboard.py"]
+    n64["sentence_sorter.py"]
     n1 --> n64
-    n65["TREES.md"]
+    n65["string_define.py"]
     n1 --> n65
-    n66["WORD_BONDS.md"]
+    n66["switchboard.py"]
     n1 --> n66
-    n67["word_bonds.py"]
+    n67["TREES.md"]
     n1 --> n67
-    n68["word_class.py"]
+    n68["WORD_BONDS.md"]
     n1 --> n68
-    n69["word_engine.py"]
+    n69["word_bonds.py"]
     n1 --> n69
-    n70["word_garden.py"]
+    n70["word_class.py"]
     n1 --> n70
+    n71["word_engine.py"]
+    n1 --> n71
+    n72["word_garden.py"]
+    n1 --> n72
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -2935,7 +3034,7 @@ flowchart LR
 
 *Built: `python switchboard.py`, or `--wires` for this list.*
 
-Blue programs earn ore, green ones grow something, and black ones are tools. Chess Pillars, Logic Gates and the Merkle Tree start from the board but need nothing from the others.
+Blue programs earn ore, green ones grow something, and black ones are tools. Chess Pillars, the DNA Ladder, Logic Gates and the Merkle Tree start from the board but need nothing from the others.
 
 ```mermaid
 flowchart LR
@@ -2948,13 +3047,15 @@ flowchart LR
     n7["Mood Furnace"]:::leaf
     n8["Word Garden"]:::leaf
     n9["Chess Pillars"]:::south
-    n10["Letter Faces"]:::south
-    n11["Logic Gates"]:::south
-    n12["Merkle Tree"]:::south
-    n13["Sentence Sorter"]:::south
-    n14["String Define"]:::south
-    n15["Word Bonds"]:::south
-    n16["Word Engine"]:::south
+    n10["DNA Ladder"]:::south
+    n11["Letter Faces"]:::south
+    n12["Logic Gates"]:::south
+    n13["Merkle Tree"]:::south
+    n14["Point of View"]:::south
+    n15["Sentence Sorter"]:::south
+    n16["String Define"]:::south
+    n17["Word Bonds"]:::south
+    n18["Word Engine"]:::south
     n2 -->|"ore"| n1
     n3 -->|"ore"| n1
     n4 -->|"ore"| n1
@@ -2967,16 +3068,20 @@ flowchart LR
     n7 -->|"mood coins, blobs and lithium"| n1
     n1 -->|"lithium, to run the timer faster"| n7
     n4 -->|"sums"| n7
-    n13 -->|"word lists"| n14
-    n13 -->|"labelled words"| n15
-    n6 -->|"classes"| n14
-    n16 -->|"word parts"| n14
-    n15 -->|"clauses, junctions and charge"| n14
-    n10 -->|"letter numbers"| n14
-    n13 -->|"word lists"| n16
-    n13 -->|"word lists"| n6
-    n16 -->|"word parts"| n6
-    n16 -->|"trees"| n8
+    n15 -->|"word lists"| n16
+    n15 -->|"labelled words"| n14
+    n17 -->|"verbs"| n14
+    n18 -->|"spelling"| n14
+    n15 -->|"labelled words"| n17
+    n14 -->|"1st, 2nd or 3rd person"| n16
+    n6 -->|"classes"| n16
+    n18 -->|"word parts"| n16
+    n17 -->|"clauses, junctions and charge"| n16
+    n11 -->|"letter numbers"| n16
+    n15 -->|"word lists"| n18
+    n15 -->|"word lists"| n6
+    n18 -->|"word parts"| n6
+    n18 -->|"trees"| n8
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
     classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
     classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff

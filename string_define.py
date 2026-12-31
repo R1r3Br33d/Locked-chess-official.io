@@ -24,6 +24,7 @@ from collections import deque
 from pathlib import Path
 
 import letter_faces as faces
+import point_of_view
 import sentence_sorter as sorter
 import word_bonds as bonds
 import word_class
@@ -261,14 +262,17 @@ def show_word(word, meanings):
             sum(faces.NUMBER[letter] for letter in letters)))
 
 
-def show_words(molecule):
-    """The words, junctions and charge of a phrase, clause or sentence."""
+def show_words(text, molecule):
+    """The words, point of view, junctions and charge of a phrase, clause or sentence."""
     say('WORDS', ', '.join('{} {}'.format(word.text, word_class.FOLDER.get(word.type, word.type))
                            for word in molecule.words if word.type != 'mark'))
     joints = bonds.junctions(molecule.words)
     for joint in joints:
         say('JUNCTION', '{} = {}: {}'.format(
             joint.word.text, joint.rule.name, joint.rule.instruct))
+    view = point_of_view.view(text)
+    if view:
+        say('POV', view)
     if molecule.clauses:
         say('VERBS', ', '.join(clause.verb.text for clause in molecule.clauses))
         say('CHARGE', bonds.total_text(molecule))
@@ -295,7 +299,7 @@ def define(text, meanings):
     elif meanings.term(text):
         show_meaning(meanings.term(text), meanings)
     if molecule:
-        show_words(molecule)
+        show_words(text, molecule)
     for number, piece in enumerate(pieces, 1):
         say('  {}'.format(number), '{:<10}{}'.format(rung(piece)[0], piece))
     climb = NEXT.get(kind) if kind != 'character' or text.isalpha() else ''
