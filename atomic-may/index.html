@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Atomic May — Cognitive Chat Interface</title>
+  <style>
+    :root {
+      --bg-void: #090d12;
+      --bg-panel: #0f141b;
+      --bg-card: #161d27;
+      --border-color: #253040;
+      --text-primary: #e6edf3;
+      --text-secondary: #8b949e;
+      --accent-cyan: #39c5cf;
+      --accent-blue: #58a6ff;
+      --accent-purple: #bc8cff;
+      --accent-green: #3fb950;
+      --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Cascadia Code', 'Consolas', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 300px 1fr 340px;
+      overflow: hidden;
+    }
+    .panel {
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border-color);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+    .panel.right { border-right: none; border-left: 1px solid var(--border-color); }
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .brand-title {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--accent-cyan);
+    }
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(57, 197, 207, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(57, 197, 207, 0.35);
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 10px;
+    }
+    .card-title {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+    .control-label { display: flex; justify-content: space-between; }
+    input[type="range"] { width: 100%; accent-color: var(--accent-cyan); }
+    input[type="text"], select {
+      background: var(--bg-void);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 6px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      width: 100%;
+    }
+    .flower-wrap { display: flex; justify-content: center; padding: 4px 0; }
+    .petal { fill: #1c2533; stroke: var(--border-color); stroke-width: 1.5; transition: all 0.25s ease; }
+    .petal.active { fill: rgba(57, 197, 207, 0.22); stroke: var(--accent-cyan); }
+    .nucleus { fill: #1c2533; stroke: var(--accent-purple); stroke-width: 2; }
+    .nucleus.yes { fill: rgba(63, 185, 80, 0.25); stroke: var(--accent-green); }
+    .chat-stage { display: flex; flex-direction: column; height: 100vh; background: var(--bg-void); }
+    .chat-topbar {
+      padding: 12px 18px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+    .chat-feed {
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .msg {
+      max-width: 82%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      line-height: 1.5;
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+    }
+    .msg.user { align-self: flex-end; background: #182638; border: 1px solid #2b4566; }
+    .msg.may { align-self: flex-start; background: var(--bg-card); border: 1px solid var(--border-color); }
+    .msg-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chat-composer {
+      padding: 14px 18px;
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      gap: 10px;
+    }
+    .chat-composer input { flex: 1; padding: 10px 12px; font-size: 0.9rem; font-family: var(--font-sans); }
+    button.primary {
+      background: var(--accent-cyan);
+      color: #051014;
+      border: none;
+      border-radius: 5px;
+      padding: 0 18px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .route-item, .leaf-item, .ledger-item {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 6px 8px;
+      border-radius: 4px;
+      background: var(--bg-void);
+      border: 1px solid var(--border-color);
+      margin-bottom: 6px;
+    }
+    .route-item.winner { border-color: var(--accent-green); color: var(--accent-green); }
+    .leaf-item.unlocked { border-left: 3px solid var(--accent-purple); }
+    .leaf-item.locked { opacity: 0.55; }
+    .ledger-scroll { max-height: 150px; overflow-y: auto; }
+    .tier-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .tier-btn.active { background: rgba(57, 197, 207, 0.12); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+    .file-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .file-row:hover { border-color: var(--accent-blue); }
+  </style>
+</head>
+<body>
+  <aside class="panel">
+    <div class="brand-header">
+      <span class="brand-title">⚛️ ATOMIC MAY</span>
+      <span class="badge">WIN64 v1.0</span>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>[WHO] Nucleus Gate</span><span id="nucleus-status">STANDBY</span></div>
+      <div class="control-row">
+        <label>Target Entity ([Who])</label>
+        <input type="text" id="who-input" value="" placeholder="Enter name or leave blank..." />
+      </div>
+      <div class="control-row" style="margin-bottom:0;">
+        <label>Thermodynamic Bias</label>
+        <select id="tone-bias">
+          <option value="AUTO">AUTO (Le Chatelier Equilibrium)</option>
+          <option value="HIGH_FUSION">HIGH_FUSION (Generative / Warm)</option>
+          <option value="HIGH_FISSION">HIGH_FISSION (Lattice / Surgical)</option>
+        </select>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>Cardinal Flower Gate</span><span id="reaction-badge">EQUILIBRIUM</span></div>
+      <div class="flower-wrap">
+        <svg width="210" height="170" viewBox="0 0 210 170">
+          <circle id="petal-north" class="petal" cx="105" cy="34" r="24" />
+          <text x="105" y="37" text-anchor="middle" fill="#e6edf3" font-size="9" font-family="monospace">WHEN</text>
+          <circle id="petal-south" class="petal" cx="105" cy="136" r="24" />
+          <text x="105" y="139" text-anchor="middle" fill="#e6edf3" font-size="9" font-family="monospace">WHY</text>
+          <circle id="petal-west" class="petal" cx="50" cy="85" r="24" />
+          <text x="50" y="88" text-anchor="middle" fill="#e6edf3" font-size="9" font-family="monospace">WHERE</text>
+          <circle id="petal-east" class="petal" cx="160" cy="85" r="24" />
+          <text x="160" y="88" text-anchor="middle" fill="#e6edf3" font-size="9" font-family="monospace">WHAT</text>
+          <circle id="nucleus-node" class="nucleus" cx="105" cy="85" r="26" />
+          <text x="105" y="88" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="10" font-family="monospace">[WHO]</text>
+        </svg>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>MAP Telemetry Sensors</span><span>0.0 – 1.0</span></div>
+      <div class="control-row">
+        <div class="control-label"><span>MAP-01 Flux (Cat)</span><span id="val-map01">0.65</span></div>
+        <input type="range" id="map01" min="0" max="1" step="0.05" value="0.65" />
+      </div>
+      <div class="control-row">
+        <div class="control-label"><span>MAP-02 Rigidity (Ar)</span><span id="val-map02">0.55</span></div>
+        <input type="range" id="map02" min="0" max="1" step="0.05" value="0.55" />
+      </div>
+      <div class="control-row">
+        <div class="control-label"><span>MAP-03 Resonance (Em)</span><span id="val-map03">0.70</span></div>
+        <input type="range" id="map03" min="0" max="1" step="0.05" value="0.70" />
+      </div>
+      <div class="control-row">
+        <div class="control-label"><span>MAP-04 Friction (Sto)</span><span id="val-map04">0.30</span></div>
+        <input type="range" id="map04" min="0" max="1" step="0.05" value="0.30" />
+      </div>
+      <div class="control-row" style="margin-bottom:0;">
+        <div class="control-label"><span>MAP-05 Synthesis (Sy)</span><span id="val-map05">0.75</span></div>
+        <input type="range" id="map05" min="0" max="1" step="0.05" value="0.75" />
+      </div>
+    </div>
+  </aside>
+
+  <main class="chat-stage">
+    <header class="chat-topbar">
+      <span>ACTIVE COMPOUND: <strong id="active-compound" style="color:var(--accent-cyan);">Cat-Sy</strong></span>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button onclick="openVaultModal()" style="background:var(--bg-card);border:1px solid var(--border-color);color:var(--accent-cyan);padding:4px 10px;border-radius:4px;font-family:var(--font-mono);font-size:0.75rem;cursor:pointer;">📂 PSFS Vault</button>
+        <button onclick="startWikiIngest()" style="background:var(--bg-card);border:1px solid var(--border-color);color:var(--accent-purple);padding:4px 10px;border-radius:4px;font-family:var(--font-mono);font-size:0.75rem;cursor:pointer;">📚 Teach Wiki Dump</button>
+        <span id="vault-path" style="color:var(--text-secondary);font-size:0.75rem;">Vault: %APPDATA%\atomic-may\psfs-vault</span>
+      </div>
+    </header>
+    <section class="chat-feed" id="chat-feed">
+      <div class="msg may">
+        <div class="msg-meta"><span>[ATOMIC MAY ONLINE]</span><span>[ED25519 SECURED]</span></div>
+        Atomic May cognitive lattice initialized. Cardinal Flower gates, Prompt Theory Foresight Determination, Ed25519 Merkle Etcher, and Wikipedia Stream Trainer are active.
+      </div>
+    </section>
+    <form class="chat-composer" id="chat-form">
+      <input type="text" id="prompt-input" placeholder="Transmit stimulus to Atomic May..." autocomplete="off" required />
+      <button type="submit" class="primary">TRANSMIT</button>
+    </form>
+  </main>
+
+  <aside class="panel right">
+    <div class="card">
+      <div class="card-title"><span>PTFD Foresight Routes</span><span id="mml-readout">Mass: --</span></div>
+      <div id="ptfd-list"><div class="route-item">Awaiting stimulus vector...</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>Scout Law Rooted Tree</span><span>12 Leaves</span></div>
+      <div id="scout-tree-list" style="max-height: 220px; overflow-y: auto;"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>Sim-Flowers Merkle Audit</span><span>Ed25519 Signed</span></div>
+      <div class="ledger-scroll" id="merkle-feed"><div class="ledger-item">No blocks sealed yet.</div></div>
+    </div>
+  </aside>
+
+  <!-- Vault Inspector Modal -->
+  <div id="vault-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(5,13,20,0.85);z-index:1000;justify-content:center;align-items:center;">
+    <div style="background:var(--bg-panel);border:1px solid var(--border-color);width:90vw;max-width:1100px;height:80vh;border-radius:8px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,0.6);">
+      <div style="padding:14px 18px;background:var(--bg-card);border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-family:var(--font-mono);font-weight:700;color:var(--accent-cyan);">📂 PSFS Vault & Ed25519 Merkle Audit Inspector</span>
+        <button onclick="closeVaultModal()" style="background:none;border:none;color:var(--text-secondary);font-size:1.2rem;cursor:pointer;">&times;</button>
+      </div>
+      <div style="display:grid;grid-template-columns:280px 1fr;flex:1;overflow:hidden;">
+        <div style="background:var(--bg-void);border-right:1px solid var(--border-color);padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;">
+          <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-secondary);margin-bottom:4px;text-transform:uppercase;">Vault Tiers</div>
+          <button class="tier-btn active" onclick="loadVaultTier('01-episodic-isotopes', this)">01-episodic-isotopes</button>
+          <button class="tier-btn" onclick="loadVaultTier('02-correlative-notations', this)">02-correlative-notations</button>
+          <button class="tier-btn" onclick="loadVaultTier('03-bloomed-phrases', this)">03-bloomed-phrases</button>
+          <button class="tier-btn" onclick="loadVaultTier('04-personality-facets', this)">04-personality-facets</button>
+          <button class="tier-btn" onclick="loadVaultTier('05-archive-amber', this)">05-archive-amber</button>
+          <button class="tier-btn" onclick="loadVaultTier('.admin-lock', this)">.admin-lock (Merkle audit)</button>
+        </div>
+        <div style="display:grid;grid-template-rows:1fr 1fr;overflow:hidden;">
+          <div style="padding:12px;overflow-y:auto;border-bottom:1px solid var(--border-color);">
+            <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-secondary);margin-bottom:8px;" id="current-tier-title">Files in Tier: 01-episodic-isotopes</div>
+            <div id="file-list-container" style="display:flex;flex-direction:column;gap:4px;"></div>
+          </div>
+          <div style="padding:12px;background:#06090f;display:flex;flex-direction:column;gap:8px;overflow:hidden;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--accent-purple);" id="selected-file-title">Select a file to inspect</span>
+              <button id="verify-btn" onclick="verifyCurrentBlock()" style="display:none;background:var(--accent-green);color:#051014;border:none;padding:2px 8px;border-radius:3px;font-family:var(--font-mono);font-size:0.7rem;cursor:pointer;font-weight:700;">Verify Ledger Integrity</button>
+            </div>
+            <pre id="file-content-view" style="flex:1;background:var(--bg-void);border:1px solid var(--border-color);border-radius:4px;padding:10px;font-family:var(--font-mono);font-size:0.75rem;color:var(--text-primary);overflow:auto;"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    ['map01', 'map02', 'map03', 'map04', 'map05'].forEach(id => {
+      const el = document.getElementById(id);
+      const out = document.getElementById(`val-${id}`);
+      el.addEventListener('input', () => { out.textContent = Number(el.value).toFixed(2); });
+    });
+
+    function renderTree(treeState) {
+      const container = document.getElementById('scout-tree-list');
+      container.innerHTML = '';
+      Object.entries(treeState).forEach(([rootKey, rootData]) => {
+        rootData.leaves.forEach(leaf => {
+          const div = document.createElement('div');
+          div.className = `leaf-item ${leaf.isUnlocked ? 'unlocked' : 'locked'}`;
+          div.innerHTML = `
+            <div style="display:flex;justify-content:space-between;">
+              <strong>[${rootKey}] ${leaf.principle}</strong>
+              <span>${leaf.currentXp}/${leaf.xpRequired} XP</span>
+            </div>
+            <div style="color:var(--text-secondary);font-size:0.68rem;margin-top:2px;">
+              ${leaf.isUnlocked ? leaf.unlockedPhrase : 'Locked — compile higher mass isotopes to unlock'}
+            </div>
+          `;
+          container.appendChild(div);
+        });
+      });
+    }
+
+    function appendMessage(role, text, metaTags = []) {
+      const feed = document.getElementById('chat-feed');
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+      if (metaTags.length) {
+        const meta = document.createElement('div');
+        meta.className = 'msg-meta';
+        meta.innerHTML = metaTags.map(t => `<span>[${t}]</span>`).join('');
+        div.appendChild(meta);
+      }
+      const body = document.createElement('div');
+      body.textContent = text;
+      div.appendChild(body);
+      feed.appendChild(div);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    window.atomicMay.getInitialState().then(state => {
+      document.getElementById('vault-path').textContent = `Vault: ${state.vaultDir}`;
+      renderTree(state.treeState);
+      if (state.recentBlocks.length) {
+        const merkle = document.getElementById('merkle-feed');
+        merkle.innerHTML = '';
+        state.recentBlocks.forEach(b => {
+          const item = document.createElement('div');
+          item.className = 'ledger-item';
+          item.textContent = `[${b.block_id}] ${b.cryptographic_hash.slice(0, 10)}... (Ed25519 Signed)`;
+          merkle.appendChild(item);
+        });
+      }
+    });
+
+    window.atomicMay.onMemoryCompiled(data => {
+      const merkle = document.getElementById('merkle-feed');
+      if (merkle.firstElementChild?.textContent.includes('No blocks')) merkle.innerHTML = '';
+      const item = document.createElement('div');
+      item.className = 'ledger-item';
+      item.style.borderColor = 'var(--accent-green)';
+      item.textContent = `[${data.blockId}] ${data.cryptographicSeal.slice(0, 10)}... (+25 XP · Signed)`;
+      merkle.prepend(item);
+      window.atomicMay.getInitialState().then(s => renderTree(s.treeState));
+    });
+
+    window.atomicMay.onWikiProgress(stats => {
+      appendMessage('may', `📚 Wiki Corpus Ingestion Progress:\nScanned: ${stats.scanned} | Crystallized: ${stats.crystallized} | Absorbed: ${stats.absorbed}\nLatest: ${stats.latestTitle}`, ['WIKI_TRAINER']);
+    });
+
+    async function startWikiIngest() {
+      const topic = prompt('Enter optional topic filter (or leave blank for all articles):', '');
+      const maxCount = prompt('Enter maximum articles to crystallize:', '100');
+      appendMessage('user', `Initiate Wikipedia corpus ingestion (Filter: "${topic || 'None'}", Max: ${maxCount})`, ['WIKI_TRAINER']);
+      const res = await window.atomicMay.ingestWikiArchive({ topicFilter: topic, maxArticles: maxCount });
+      if (!res.canceled) {
+        appendMessage('may', `✅ Wikipedia Ingestion Complete!\nScanned: ${res.scanned}\nCrystallized (Mass >= 0.75): ${res.crystallized}\nAbsorbed to Episodic: ${res.absorbed}`, ['WIKI_SUCCESS']);
+      }
+    }
+
+    let currentActiveTier = '01-episodic-isotopes';
+    let selectedFilename = null;
+
+    function openVaultModal() {
+      document.getElementById('vault-modal').style.display = 'flex';
+      loadVaultTier(currentActiveTier, document.querySelector('.tier-btn'));
+    }
+
+    function closeVaultModal() {
+      document.getElementById('vault-modal').style.display = 'none';
+    }
+
+    async function loadVaultTier(tierName, btnElement) {
+      currentActiveTier = tierName;
+      document.querySelectorAll('.tier-btn').forEach(b => b.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+
+      document.getElementById('current-tier-title').textContent = `Files in Tier: ${tierName}`;
+      const files = await window.atomicMay.listVaultTier(tierName);
+      const container = document.getElementById('file-list-container');
+      container.innerHTML = '';
+
+      if (files.length === 0) {
+        container.innerHTML = '<div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-secondary);">Tier directory is empty.</div>';
+        document.getElementById('file-content-view').textContent = '';
+        document.getElementById('selected-file-title').textContent = 'No file selected';
+        document.getElementById('verify-btn').style.display = 'none';
+        return;
+      }
+
+      files.forEach(f => {
+        const row = document.createElement('div');
+        row.className = 'file-row';
+        row.innerHTML = `<span>📄 ${f.filename}</span><span style="color:var(--text-secondary);">${Math.round(f.size / 1024 * 10) / 10} KB</span>`;
+        row.onclick = () => loadVaultFileContent(tierName, f.filename);
+        container.appendChild(row);
+      });
+    }
+
+    async function loadVaultFileContent(tierName, filename) {
+      selectedFilename = filename;
+      document.getElementById('selected-file-title').textContent = `${tierName}/${filename}`;
+      const res = await window.atomicMay.readVaultFile({ tierName, filename });
+      const contentBox = document.getElementById('file-content-view');
+      contentBox.textContent = res.parsed ? JSON.stringify(res.parsed, null, 2) : res.raw;
+
+      const verifyBtn = document.getElementById('verify-btn');
+      if (filename === 'upkeep-ledger.audit') {
+        verifyBtn.style.display = 'block';
+        verifyBtn.textContent = 'Verify Ed25519 Ledger';
+      } else {
+        verifyBtn.style.display = 'none';
+      }
+    }
+
+    async function verifyCurrentBlock() {
+      const contentBox = document.getElementById('file-content-view');
+      contentBox.textContent = 'Verifying SHA-256 Merkle seals and Ed25519 digital signatures...';
+      const audit = await window.atomicMay.verifyFullLedger();
+      contentBox.textContent = JSON.stringify(audit, null, 2);
+      if (audit.valid) {
+        alert(`✅ ${audit.message}`);
+      } else {
+        alert(`❌ INTEGRITY BREACH: ${audit.message}`);
+      }
+    }
+
+    document.getElementById('chat-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('prompt-input');
+      const promptText = input.value.trim();
+      if (!promptText) return;
+      input.value = '';
+
+      const targetWho = document.getElementById('who-input').value.trim();
+      const toneBias = document.getElementById('tone-bias').value;
+      const poolLevels = {
+        MAP01: parseFloat(document.getElementById('map01').value),
+        MAP02: parseFloat(document.getElementById('map02').value),
+        MAP03: parseFloat(document.getElementById('map03').value),
+        MAP04: parseFloat(document.getElementById('map04').value),
+        MAP05: parseFloat(document.getElementById('map05').value)
+      };
+
+      appendMessage('user', promptText, [targetWho ? `WHO: ${targetWho}` : 'UNBOUND']);
+
+      const result = await window.atomicMay.processTurn({
+        targetWho,
+        promptText,
+        poolLevels,
+        toneBias
+      });
+
+      const { telemetry } = result;
+      document.getElementById('mml-readout').textContent = `Mass: ${telemetry.mmlScore}`;
+      document.getElementById('active-compound').textContent = telemetry.flowerState.activeCompound;
+      document.getElementById('reaction-badge').textContent = telemetry.flowerState.reactionType;
+
+      const nucleusEl = document.getElementById('nucleus-node');
+      const isYes = telemetry.flowerState.nucleus.isForWho;
+      nucleusEl.classList.toggle('yes', isYes);
+      document.getElementById('nucleus-status').textContent = isYes ? `YES (${targetWho})` : 'NO';
+
+      ['petal-north', 'petal-south', 'petal-west', 'petal-east'].forEach(pid => {
+        document.getElementById(pid).classList.toggle('active', telemetry.flowerState.shouldReact);
+      });
+
+      const ptfdList = document.getElementById('ptfd-list');
+      ptfdList.innerHTML = '';
+      telemetry.foresight.evaluationLog.forEach((r, idx) => {
+        const div = document.createElement('div');
+        div.className = `route-item ${idx === 0 ? 'winner' : ''}`;
+        div.textContent = `${idx === 0 ? '★ ' : ''}${r.routeId} [${r.bondFormula}] — Score: ${r.compositeScore}`;
+        ptfdList.appendChild(div);
+      });
+
+      appendMessage('may', result.reply, [
+        `BOND: ${telemetry.flowerState.activeCompound}`,
+        `BIAS: ${telemetry.speechPlan.effectiveBias}`,
+        `ETCH: ${telemetry.etchResult.status}`
+      ]);
+    });
+  </script>
+</body>
+</html>
