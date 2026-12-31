@@ -34,12 +34,16 @@ threat (line, guard) and will (side, purpose). Carrying both traits bonds the
 pair, shown as Oo=Rr instead of Oo-rr. Once per round, 'use history' then removes
 one wrong option that either trait can see.
 
+Each pair is a chromosome with two strands, one for the learned letters and one
+for the crafted letters. Your phenotype is what the genes do: the traits you
+carry, and how well a mind with those traits solves each cell.
+
     python cube_quest.py              play one round
     python cube_quest.py --rounds 5   play on; platelet quests patch the cells you miss
     python cube_quest.py --blocks     choose how to answer an attack, then weigh it up
     python cube_quest.py --auto       see each quest solved, with reasons
     python cube_quest.py --evolve     watch minds evolve the traits that solve quests
-    python cube_quest.py --self       show your genotype and what it can solve
+    python cube_quest.py --self       show your chromosomes, genes and phenotype
     python cube_quest.py --self --evolve   evolve minds that descend from you
     python cube_quest.py --seed 7     repeat a particular run
 """
@@ -731,27 +735,55 @@ def new_quests(rng, boards):
     return [q for _ in range(boards) for q in make_quests(Position(rng), rng)]
 
 
+def odds(mind, quests):
+    """Average chance that a mind without habits solves each quest."""
+    chances = [1 / (1 + sum(trait not in mind for _, trait in q.wrong.values())) for q in quests]
+    return sum(chances) / len(chances)
+
+
+def phenotype(mind, quests):
+    """The odds that a mind solves each cell."""
+    cells = {}
+    for quest in quests:
+        cells.setdefault(quest.cell, []).append(quest)
+    return {cell: odds(mind, group) for cell, group in cells.items()}
+
+
 def show_self(purse, rng):
-    """Print the player's genotype and what a mind with those traits would score."""
+    """Print the player's chromosomes, genes and phenotype."""
     mind = purse.carried()
-    print('Your genotype: {}\n'.format(purse.genotype()))
-    for pair, traits in PAIRS.items():
-        print('  {}: {}'.format(pair, 'bonded' if purse.bonded(pair) else 'not bonded'))
-        for trait in traits:
-            results = purse.genes.get(trait, '')
-            print('    {}  {:<10}{:<9}{:<9}{} right of last {}'.format(
-                purse.gene(trait), trait, 'learned' if purse.learned(trait) else '-',
-                'crafted' if purse.levels[trait] else '-', results.count('1'), len(results)))
-    quests = new_quests(rng, 100)
-    score = exam(mind, quests, rng)
-    print('\nA mind with only these traits solves {:.0%} of {} new quests.'.format(
-        score, len(quests)))
+    print('Your genotype: ' + purse.genotype())
+
+    print('\nCHROMOSOMES     learned  crafted')
+    for number, (pair, traits) in enumerate(PAIRS.items(), 1):
+        genes = [purse.gene(t) for t in traits]
+        print('  {} {:<12}{:<9}{:<9}{}'.format(
+            number, pair, ' '.join(g[0] for g in genes), ' '.join(g[1] for g in genes),
+            'bonded' if purse.bonded(pair) else 'not bonded'))
+
+    print('\nGENES')
+    for trait in TRAITS:
+        results = purse.genes.get(trait, '')
+        how = [word for word, has in (('learned', purse.learned(trait)),
+                                      ('crafted', purse.levels[trait])) if has]
+        print('  {}  {:<11}{:<19}{} right of last {}'.format(
+            purse.gene(trait), trait, ' + '.join(how) or 'not carried',
+            results.count('1'), len(results)))
+
+    print('\nPHENOTYPE')
+    print('  Traits that show: ' + (', '.join(t for t in TRAITS if t in mind) or 'none yet'))
+    quests = new_quests(rng, 200)
+    print('  Odds for a mind with only these traits, over {} new quests (guessing is 25%):'.format(
+        len(quests)))
+    for cell, score in phenotype(mind, quests).items():
+        print('    {:<11}{:>4.0%}  {}'.format(cell, score, '#' * round(score * 20)))
+    print('    {:<11}{:>4.0%}'.format('Overall', odds(mind, quests)))
     missing = [t for t in TRAITS if t not in mind]
     if missing:
-        best = max(missing, key=lambda t: exam(mind | {t}, quests, rng))
-        print('The gene that would help most next: {} ({}).'.format(best, TRAITS[best]))
+        best = max(missing, key=lambda t: odds(mind | {t}, quests))
+        print('\nThe gene that would help most next: {} ({}).'.format(best, TRAITS[best]))
     else:
-        print('You carry every trait, so every pair is bonded.')
+        print('\nYou carry every trait, so every pair is bonded.')
 
 
 def evolve(rng, generations, ancestor=None, size=12, keep=4, boards=10):
@@ -808,7 +840,8 @@ def main():
     parser.add_argument('--blocks', action='store_true',
                         help='rounds about ways to answer an attack')
     parser.add_argument('--self', action='store_true', dest='own',
-                        help='show your genotype, or evolve from it with --evolve')
+                        help='show your chromosomes, genes and phenotype, '
+                             'or evolve from them with --evolve')
     parser.add_argument('--evolve', type=positive, nargs='?', const=25, metavar='GENERATIONS',
                         help='evolve minds that solve quests (default 25 generations)')
     parser.add_argument('--purse', default=str(Path.home() / '.cube_quest_purse.json'),
