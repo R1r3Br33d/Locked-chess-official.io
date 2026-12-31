@@ -25,6 +25,7 @@ from pathlib import Path
 
 import letter_faces as faces
 import point_of_view
+import polarity
 import sentence_sorter as sorter
 import word_bonds as bonds
 import word_class
@@ -274,6 +275,7 @@ def show_words(text, molecule):
     if view:
         say('POV', view)
     if molecule.clauses:
+        say('SIGN', polarity.view(text))
         say('VERBS', ', '.join(clause.verb.text for clause in molecule.clauses))
         say('CHARGE', bonds.total_text(molecule))
 

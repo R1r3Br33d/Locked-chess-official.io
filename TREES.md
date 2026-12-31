@@ -118,9 +118,9 @@ flowchart LR
     n38 --> n43
     n44["Switchboard"]
     n1 --> n44
-    n45["17 programs, one purse"]
+    n45["19 programs, one purse"]
     n44 --> n45
-    n46["26 wires"]
+    n46["41 wires"]
     n44 --> n46
     n47["Merkle tree: one root for every file"]
     n44 --> n47
@@ -935,7 +935,7 @@ flowchart BT
     n12["helplessness: help · less · ness"]:::leaf
     n10 -->|"-ness"| n12
     classDef bark fill:#7a4a21,stroke:#3b2411,color:#ffffff
-    classDef branch fill:#a8743f,stroke:#5c3a18,color:#1a1a1a
+    classDef branch fill:#b98650,stroke:#5c3a18,color:#1a1a1a
     classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
     classDef soil fill:#4a2f1b,stroke:#1f130a,color:#ffffff
 ```
@@ -987,7 +987,7 @@ flowchart LR
     n17["1 trait coin"]
     n16 -->|"tree is full"| n17
     classDef bark fill:#7a4a21,stroke:#3b2411,color:#ffffff
-    classDef branch fill:#a8743f,stroke:#5c3a18,color:#1a1a1a
+    classDef branch fill:#b98650,stroke:#5c3a18,color:#1a1a1a
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
     classDef down fill:#1e6b34,stroke:#7a4a21,color:#ffffff
     classDef east fill:#f6d32d,stroke:#d9730d,color:#1a1a1a
@@ -1268,6 +1268,44 @@ flowchart TD
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
     classDef east fill:#f6d32d,stroke:#d9730d,color:#1a1a1a
     classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
+```
+
+### 4.11 It function
+
+*Built: `python it_function.py "F > Q" "The king moved."`*
+
+Twenty-six functions, A to Z. Each does one thing to "it", the sentence you type, and passes it on. A wire carries what comes out of one letter into the next, so a wire fits only when the next letter takes that kind of thing. A sentence also fits where words are wanted. *F flip, then Q question* turns "The king moved." into "Did the king not move?"
+
+```mermaid
+flowchart LR
+    n1("a sentence"):::up
+    n2("words"):::leaf
+    n3("a number"):::east
+    n4("anything"):::core
+    n5["A adjectives, J junctions, M minus or plus, N nouns, V verbs, W words"]
+    n1 --> n5
+    n5 --> n2
+    n6["B base, D drop, G grow, K kinds, O order, P pieces, R root, X x out"]
+    n2 --> n6
+    n6 --> n2
+    n7["C count, L letters, S syllables"]
+    n2 --> n7
+    n7 --> n3
+    n8["E element, Z zero up"]
+    n3 --> n8
+    n8 --> n2
+    n9["F flip, I, Q question, T they, U unfold, Y you"]
+    n1 --> n9
+    n9 --> n1
+    n10["H hash"]
+    n4 --> n10
+    n11["a seal, the end"]:::south
+    n10 --> n11
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef east fill:#f6d32d,stroke:#d9730d,color:#1a1a1a
+    classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
+    classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
     classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
 ```
 
@@ -2700,70 +2738,98 @@ flowchart LR
     n1 --> n40
     n41["english/"]
     n1 --> n41
-    n42["locked_chess_game_module/"]
+    n42["fonts/"]
     n1 --> n42
-    n43["__init__.py"]
+    n43["atkinson-hyperlegible-next.woff2"]
     n42 --> n43
-    n44["locked_chess_game_class.py"]
+    n44["fredoka.woff2"]
     n42 --> n44
-    n45["locked_chess_game_module.py"]
+    n45["jetbrains-mono.woff2"]
     n42 --> n45
-    n46["Casper.corpus.go"]
-    n1 --> n46
-    n47["chess_pillars.py"]
-    n1 --> n47
-    n48["cube_quest.py"]
-    n1 --> n48
-    n49["dna_ladder.py"]
-    n1 --> n49
-    n50["elements.csv"]
-    n1 --> n50
-    n51["EXCEPTION_EXPLAIN.md"]
+    n46["LICENSE.txt"]
+    n42 --> n46
+    n47["lora.woff2"]
+    n42 --> n47
+    n48["pixelify-sans.woff2"]
+    n42 --> n48
+    n49["README.md"]
+    n42 --> n49
+    n50["rubik.woff2"]
+    n42 --> n50
+    n51["locked_chess_game_module/"]
     n1 --> n51
-    n52["Help_in_main().md"]
-    n1 --> n52
-    n53["INDEX.md"]
-    n1 --> n53
-    n54["inquiry_board.py"]
-    n1 --> n54
-    n55["letter_faces.py"]
+    n52["__init__.py"]
+    n51 --> n52
+    n53["locked_chess_game_class.py"]
+    n51 --> n53
+    n54["locked_chess_game_module.py"]
+    n51 --> n54
+    n55["Casper.corpus.go"]
     n1 --> n55
-    n56["logic_gates.py"]
+    n56["chess_pillars.py"]
     n1 --> n56
-    n57["merkle_tree.py"]
+    n57["cube_quest.py"]
     n1 --> n57
-    n58["mood_furnace.py"]
+    n58["dna_ladder.py"]
     n1 --> n58
-    n59["operations.py"]
+    n59["elements.csv"]
     n1 --> n59
-    n60["PERIODIC_TABLE.md"]
+    n60["EXCEPTION_EXPLAIN.md"]
     n1 --> n60
-    n61["point_of_view.py"]
+    n61["Help_in_main().md"]
     n1 --> n61
-    n62["rawling_mates.py"]
+    n62["INDEX.md"]
     n1 --> n62
-    n63["README.md"]
+    n63["inquiry_board.py"]
     n1 --> n63
-    n64["REASONING.md"]
+    n64["it_function.py"]
     n1 --> n64
-    n65["sentence_sorter.py"]
+    n65["letter_faces.py"]
     n1 --> n65
-    n66["string_define.py"]
+    n66["logic_gates.py"]
     n1 --> n66
-    n67["switchboard.py"]
+    n67["merkle_tree.py"]
     n1 --> n67
-    n68["TREES.md"]
+    n68["mood_furnace.py"]
     n1 --> n68
-    n69["WORD_BONDS.md"]
+    n69["operations.py"]
     n1 --> n69
-    n70["word_bonds.py"]
+    n70["PERIODIC_TABLE.md"]
     n1 --> n70
-    n71["word_class.py"]
+    n71["point_of_view.py"]
     n1 --> n71
-    n72["word_engine.py"]
+    n72["POLARITY.md"]
     n1 --> n72
-    n73["word_garden.py"]
+    n73["polarity.py"]
     n1 --> n73
+    n74["rawling_mates.py"]
+    n1 --> n74
+    n75["README.md"]
+    n1 --> n75
+    n76["REASONING.md"]
+    n1 --> n76
+    n77["sentence_sorter.py"]
+    n1 --> n77
+    n78["string_define.py"]
+    n1 --> n78
+    n79["switchboard.py"]
+    n1 --> n79
+    n80["tree_page.py"]
+    n1 --> n80
+    n81["trees.html"]
+    n1 --> n81
+    n82["TREES.md"]
+    n1 --> n82
+    n83["WORD_BONDS.md"]
+    n1 --> n83
+    n84["word_bonds.py"]
+    n1 --> n84
+    n85["word_class.py"]
+    n1 --> n85
+    n86["word_engine.py"]
+    n1 --> n86
+    n87["word_garden.py"]
+    n1 --> n87
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -3037,7 +3103,7 @@ flowchart LR
 
 *Built: `python switchboard.py`, or `--wires` for this list.*
 
-Blue programs earn ore, green ones grow something, and black ones are tools. Chess Pillars, the DNA Ladder, Logic Gates and the Merkle Tree start from the board but need nothing from the others.
+Blue programs earn ore, green ones grow something, and black ones are tools. Chess Pillars and the DNA Ladder start from the board but need nothing from the others.
 
 ```mermaid
 flowchart LR
@@ -3051,14 +3117,16 @@ flowchart LR
     n8["Word Garden"]:::leaf
     n9["Chess Pillars"]:::south
     n10["DNA Ladder"]:::south
-    n11["Letter Faces"]:::south
-    n12["Logic Gates"]:::south
-    n13["Merkle Tree"]:::south
-    n14["Point of View"]:::south
-    n15["Sentence Sorter"]:::south
-    n16["String Define"]:::south
-    n17["Word Bonds"]:::south
-    n18["Word Engine"]:::south
+    n11["It Function"]:::south
+    n12["Letter Faces"]:::south
+    n13["Logic Gates"]:::south
+    n14["Merkle Tree"]:::south
+    n15["Point of View"]:::south
+    n16["Polarity"]:::south
+    n17["Sentence Sorter"]:::south
+    n18["String Define"]:::south
+    n19["Word Bonds"]:::south
+    n20["Word Engine"]:::south
     n2 -->|"ore"| n1
     n3 -->|"ore"| n1
     n4 -->|"ore"| n1
@@ -3071,20 +3139,35 @@ flowchart LR
     n7 -->|"mood coins, blobs and lithium"| n1
     n1 -->|"lithium, to run the timer faster"| n7
     n4 -->|"sums"| n7
-    n15 -->|"word lists"| n16
-    n15 -->|"labelled words"| n14
-    n17 -->|"verbs"| n14
-    n18 -->|"spelling"| n14
-    n15 -->|"labelled words"| n17
-    n14 -->|"1st, 2nd or 3rd person"| n16
-    n6 -->|"classes"| n16
-    n18 -->|"word parts"| n16
-    n17 -->|"clauses, junctions and charge"| n16
-    n11 -->|"letter numbers"| n16
-    n15 -->|"word lists"| n18
-    n15 -->|"word lists"| n6
-    n18 -->|"word parts"| n6
-    n18 -->|"trees"| n8
+    n17 -->|"word lists"| n18
+    n17 -->|"labelled words"| n15
+    n19 -->|"verbs"| n15
+    n20 -->|"spelling"| n15
+    n17 -->|"labelled words"| n19
+    n15 -->|"1st, 2nd or 3rd person"| n18
+    n6 -->|"classes"| n18
+    n20 -->|"word parts"| n18
+    n19 -->|"clauses, junctions and charge"| n18
+    n12 -->|"letter numbers"| n18
+    n16 -->|"plus or minus"| n18
+    n17 -->|"labelled words"| n16
+    n19 -->|"verbs"| n16
+    n20 -->|"word parts"| n16
+    n13 -->|"gates and charts"| n16
+    n17 -->|"labelled words"| n11
+    n16 -->|"plus or minus"| n11
+    n15 -->|"I, you and they"| n11
+    n19 -->|"verbs and junctions"| n11
+    n20 -->|"roots and spelling"| n11
+    n12 -->|"letter numbers"| n11
+    n4 -->|"numbers in words"| n11
+    n7 -->|"the elements"| n11
+    n14 -->|"fingerprints"| n11
+    n13 -->|"charts"| n11
+    n17 -->|"word lists"| n20
+    n17 -->|"word lists"| n6
+    n20 -->|"word parts"| n6
+    n20 -->|"trees"| n8
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
     classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
     classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
@@ -3117,7 +3200,7 @@ flowchart TD
     n9["Leaf 065bb98f: wacky"]:::branch
     n1 --> n9
     classDef bark fill:#7a4a21,stroke:#3b2411,color:#ffffff
-    classDef branch fill:#a8743f,stroke:#5c3a18,color:#1a1a1a
+    classDef branch fill:#b98650,stroke:#5c3a18,color:#1a1a1a
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
     classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
     classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff

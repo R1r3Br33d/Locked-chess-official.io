@@ -13,10 +13,12 @@ Locked-chess-official.io/
 │   ├── 1.2  Help_in_main().md
 │   ├── 1.3  INDEX.md
 │   ├── 1.4  PERIODIC_TABLE.md
-│   ├── 1.5  README.md
-│   ├── 1.6  REASONING.md
-│   ├── 1.7  TREES.md
-│   └── 1.8  WORD_BONDS.md
+│   ├── 1.5  POLARITY.md
+│   ├── 1.6  README.md
+│   ├── 1.7  REASONING.md
+│   ├── 1.8  trees.html
+│   ├── 1.9  TREES.md
+│   └── 1.10 WORD_BONDS.md
 ├── 2  Python package: locked_chess_game_module/
 │   ├── 2.1  __init__.py
 │   ├── 2.2  locked_chess_game_class.py
@@ -27,20 +29,23 @@ Locked-chess-official.io/
 │   ├── 3.3  cube_quest.py
 │   ├── 3.4  dna_ladder.py
 │   ├── 3.5  inquiry_board.py
-│   ├── 3.6  letter_faces.py
-│   ├── 3.7  logic_gates.py
-│   ├── 3.8  merkle_tree.py
-│   ├── 3.9  mood_furnace.py
-│   ├── 3.10 operations.py
-│   ├── 3.11 point_of_view.py
-│   ├── 3.12 rawling_mates.py
-│   ├── 3.13 sentence_sorter.py
-│   ├── 3.14 string_define.py
-│   ├── 3.15 switchboard.py
-│   ├── 3.16 word_bonds.py
-│   ├── 3.17 word_class.py
-│   ├── 3.18 word_engine.py
-│   └── 3.19 word_garden.py
+│   ├── 3.6  it_function.py
+│   ├── 3.7  letter_faces.py
+│   ├── 3.8  logic_gates.py
+│   ├── 3.9  merkle_tree.py
+│   ├── 3.10 mood_furnace.py
+│   ├── 3.11 operations.py
+│   ├── 3.12 point_of_view.py
+│   ├── 3.13 polarity.py
+│   ├── 3.14 rawling_mates.py
+│   ├── 3.15 sentence_sorter.py
+│   ├── 3.16 string_define.py
+│   ├── 3.17 switchboard.py
+│   ├── 3.18 tree_page.py
+│   ├── 3.19 word_bonds.py
+│   ├── 3.20 word_class.py
+│   ├── 3.21 word_engine.py
+│   └── 3.22 word_garden.py
 ├── 4  English word types: english/
 │   ├── 4.1  adjectives/
 │   ├── 4.2  adverbs/
@@ -62,7 +67,8 @@ Locked-chess-official.io/
 │   ├── 5.7  6_tungsten_HOW/
 │   └── 5.8  README.md
 ├── 6  Data
-│   └── 6.1  elements.csv
+│   ├── 6.1  elements.csv
+│   └── 6.2  fonts/
 └── 7  Atomic May chat app: atomic-may/
     ├── 7.1  .gitignore
     ├── 7.2  assets/
@@ -83,10 +89,12 @@ Locked-chess-official.io/
 | 1.2 | [Help_in_main().md](Help_in_main%28%29.md) | English translations of the text in the `main()` window, and how to use its controls |
 | 1.3 | [INDEX.md](INDEX.md) | This index |
 | 1.4 | [PERIODIC_TABLE.md](PERIODIC_TABLE.md) | All 118 elements at one unit each: weight in metric steps, and place on the cube |
-| 1.5 | [README.md](README.md) | Variables, functions, JSON format, game rules and installation (English and Chinese) |
-| 1.6 | [REASONING.md](REASONING.md) | The logic gates, and flowcharts of seven rules the programs use; `logic_gates.py` writes it |
-| 1.7 | [TREES.md](TREES.md) | The whole cube system as Mermaid trees: cube, 54 rules, grammar, quests, genes, commands, elements and files |
-| 1.8 | [WORD_BONDS.md](WORD_BONDS.md) | How words bond like atoms: the algorithm, the equations, the element of each word class, the junction ruleset for joining words, and worked examples |
+| 1.5 | [POLARITY.md](POLARITY.md) | Plus and minus in a sentence: the workflow, the decision chart, the logic gates, the ruleset and examples |
+| 1.6 | [README.md](README.md) | Variables, functions, JSON format, game rules and installation (English and Chinese) |
+| 1.7 | [REASONING.md](REASONING.md) | The logic gates, and flowcharts of seven rules the programs use; `logic_gates.py` writes it |
+| 1.8 | [trees.html](trees.html) | Every Mermaid diagram on one web page: a web of six clusters, a search, zoom and six fonts. Open it in a browser |
+| 1.9 | [TREES.md](TREES.md) | The whole cube system as Mermaid trees: cube, 54 rules, grammar, quests, genes, commands, elements and files |
+| 1.10 | [WORD_BONDS.md](WORD_BONDS.md) | How words bond like atoms: the algorithm, the equations, the element of each word class, the junction ruleset for joining words, and worked examples |
 
 ## 2 Python package
 
@@ -128,20 +136,23 @@ Locked-chess-official.io/
 | 3.3 | [cube_quest.py](cube_quest.py) | Generates linked chess positions, solves each through eight multiple-choice quests, evolves the traits that solve them, and rewards players with ores, trait coins, trait levels and a genotype of genes on paired-trait chromosomes that can be learned, altered or crossed, with a compass for the next step and `--distribution` for what the purse holds; `--crane` lifts the questions you have missed; `--blocks` adds rounds on five ways to face an attack, including guarding before it comes |
 | 3.4 | [dna_ladder.py](dna_ladder.py) | Builds a DNA ladder from a word or from DNA letters, rung by rung; `--parents` shows how a mother (XX) and a father (XY) each give one, `--trait` works out a gene on the X, and `--line` follows the maternal and paternal lines back |
 | 3.5 | [inquiry_board.py](inquiry_board.py) | Designs a small LED circuit and assembles it through ten task cards, each asking who, what, when, where, why or how, and pays ore for right first answers |
-| 3.6 | [letter_faces.py](letter_faces.py) | Spells words on the 26 outside pieces of the cube, one letter and number to a piece, and reads tags such as `c7 r8` back into words |
-| 3.7 | [logic_gates.py](logic_gates.py) | Turns a thought in plain words into logic gates, a truth table and a flowchart, and checks whether reasons lead to a ruling |
-| 3.8 | [merkle_tree.py](merkle_tree.py) | Joins fingerprints into one root, as a Merkle tree, and proves one leaf is in it; `--seal` and `--check` show which programs and word lists have changed |
-| 3.9 | [mood_furnace.py](mood_furnace.py) | Smelts three elements through a wired circuit into a mood, an emotion and a mood coin; `--road` travels to a chosen emotion by path, trail and road, `--timer` fills a set by the clock, `--lithium` does it at double speed, and `--craft` turns full sets into blobs and lithium; `--year` shares a year out among the elements |
-| 3.10 | [operations.py](operations.py) | Works out + * % / - step by step, as operation, procedure, action and task, with up to 18 decimals, pi, and metric steps from milli to atto; its five word tasks pay tungsten |
-| 3.11 | [point_of_view.py](point_of_view.py) | Names the point of view of a sentence (1st, 2nd or 3rd person) and retells it from the others, with matching pronouns and verbs; `--table` shows every pronoun and `--rules` how it is done |
-| 3.12 | [rawling_mates.py](rawling_mates.py) | Pairs flakes of ore, from .001 to .999 or finer, with the mate that makes 1 whole ore, with an abacus to show how; `--sift` sorts flakes by size on a sift screen, and `--crane` lifts the sizes you have missed |
-| 3.13 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
-| 3.14 | [string_define.py](string_define.py) | Says what any string is, from a character up to a text, with its length, parts, classes, junctions and charge; `word = meaning` saves your own definition, split into its kind and what sets it apart, and spots one that leads back to itself; `--rules` shows the ladder |
-| 3.15 | [switchboard.py](switchboard.py) | Wires every program together: starts any of them from one board, with one purse, and shows what each has waiting; `--wires` lists what flows between them |
-| 3.16 | [word_bonds.py](word_bonds.py) | Bonds the words of a sentence as ionic (one gives, one takes) or covalent (both share), and checks that the sentence is complete; `--talk` does the same for two people, and `--junctions` shows what each joining word instructs |
-| 3.17 | [word_class.py](word_class.py) | Names the class of any word, such as noun or verb, and sets a quiz on all nine; `--crane` lifts the classes you have missed |
-| 3.18 | [word_engine.py](word_engine.py) | Builds words from a prefix, a root and a suffix with the spelling changes between them, and takes words apart; `--tree` draws a word's roots, trunk, branches, twigs, leaves and veins |
-| 3.19 | [word_garden.py](word_garden.py) | Grows those word trees leaf by leaf, spending the ore in the purse; a full tree drops a trait coin |
+| 3.6 | [it_function.py](it_function.py) | Twenty-six functions, A to Z, that you wire together: each does one thing to a sentence and passes it on, such as `"F > Q"` to flip it and then ask it. `--table` lists the letters, `--wires` shows which fit, `--chart` draws a wiring |
+| 3.7 | [letter_faces.py](letter_faces.py) | Spells words on the 26 outside pieces of the cube, one letter and number to a piece, and reads tags such as `c7 r8` back into words |
+| 3.8 | [logic_gates.py](logic_gates.py) | Turns a thought in plain words into logic gates, a truth table and a flowchart, and checks whether reasons lead to a ruling |
+| 3.9 | [merkle_tree.py](merkle_tree.py) | Joins fingerprints into one root, as a Merkle tree, and proves one leaf is in it; `--seal` and `--check` show which programs and word lists have changed |
+| 3.10 | [mood_furnace.py](mood_furnace.py) | Smelts three elements through a wired circuit into a mood, an emotion and a mood coin; `--road` travels to a chosen emotion by path, trail and road, `--timer` fills a set by the clock, `--lithium` does it at double speed, and `--craft` turns full sets into blobs and lithium; `--year` shares a year out among the elements |
+| 3.11 | [operations.py](operations.py) | Works out + * % / - step by step, as operation, procedure, action and task, with up to 18 decimals, pi, and metric steps from milli to atto; its five word tasks pay tungsten |
+| 3.12 | [point_of_view.py](point_of_view.py) | Names the point of view of a sentence (1st, 2nd or 3rd person) and retells it from the others, with matching pronouns and verbs; `--table` shows every pronoun and `--rules` how it is done |
+| 3.13 | [polarity.py](polarity.py) | Says whether each clause of a sentence is plus or minus, which words flip it and why. `--rules` lists the ruleset, `--chart` draws the gates, and `--page` writes `POLARITY.md` |
+| 3.14 | [rawling_mates.py](rawling_mates.py) | Pairs flakes of ore, from .001 to .999 or finer, with the mate that makes 1 whole ore, with an abacus to show how; `--sift` sorts flakes by size on a sift screen, and `--crane` lifts the sizes you have missed |
+| 3.15 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
+| 3.16 | [string_define.py](string_define.py) | Says what any string is, from a character up to a text, with its length, parts, classes, junctions and charge; `word = meaning` saves your own definition, split into its kind and what sets it apart, and spots one that leads back to itself; `--rules` shows the ladder |
+| 3.17 | [switchboard.py](switchboard.py) | Wires every program together: starts any of them from one board, with one purse, and shows what each has waiting; `--wires` lists what flows between them |
+| 3.18 | [tree_page.py](tree_page.py) | Collects every Mermaid diagram into `trees.html`; `--check` says whether that page is up to date |
+| 3.19 | [word_bonds.py](word_bonds.py) | Bonds the words of a sentence as ionic (one gives, one takes) or covalent (both share), and checks that the sentence is complete; `--talk` does the same for two people, and `--junctions` shows what each joining word instructs |
+| 3.20 | [word_class.py](word_class.py) | Names the class of any word, such as noun or verb, and sets a quiz on all nine; `--crane` lifts the classes you have missed |
+| 3.21 | [word_engine.py](word_engine.py) | Builds words from a prefix, a root and a suffix with the spelling changes between them, and takes words apart; `--tree` draws a word's roots, trunk, branches, twigs, leaves and veins |
+| 3.22 | [word_garden.py](word_garden.py) | Grows those word trees leaf by leaf, spending the ore in the purse; a full tree drops a trait coin |
 
 ## 4 English word types
 
@@ -180,6 +191,7 @@ The same language arranged by the question each part answers.
 | No. | File | Contents |
 | --- | --- | --- |
 | 6.1 | [elements.csv](elements.csv) | The periodic table as a spreadsheet file; `inquiry_board.py`, `mood_furnace.py`, `operations.py` and Atomic May read it |
+| 6.2 | [fonts/](fonts) | The font pack: six open fonts, one for each face of the cube, that `trees.html` uses; [README.md](fonts/README.md) shows how to use them elsewhere |
 
 ## 7 Atomic May
 
@@ -253,6 +265,7 @@ A desktop chat app built with Electron.
 | `equations/` | 7.6.2 |
 | `EXCEPTION_EXPLAIN.md` | 1.1 |
 | `flower-gate-engine.js` | 7.3.2 |
+| `fonts/` | 6.2 |
 | `game_start()` | 2.2.1.1, 2.3.1 |
 | `.gitignore` | 7.1, 7.6.1 |
 | `Help_in_main().md` | 1.2 |
@@ -261,53 +274,58 @@ A desktop chat app built with Electron.
 | `__init__.py` | 2.1 |
 | `inquiry_board.py` | 3.5 |
 | `interjections/` | 4.5 |
+| `it_function.py` | 3.6 |
 | `ledger-tree.js` | 7.3.3 |
 | `legal_operation()` | 2.2.1.2, 2.3.2 |
-| `letter_faces.py` | 3.6 |
+| `letter_faces.py` | 3.7 |
 | `loads_game(x)` | 2.2.1.3, 2.3.3 |
 | `locked_chess_game_class.py` | 2.2 |
 | `locked_chess_game_module.py` | 2.3 |
 | `LockedChessClass` | 2.2.1 |
-| `logic_gates.py` | 3.7 |
+| `logic_gates.py` | 3.8 |
 | `main()` | 2.2.2, 2.3.4 |
 | `main.js` | 7.5 |
 | `map-word-groups.js` | 7.3.4 |
 | `memory-etcher.js` | 7.3.5 |
 | `merkle-tree.js` | 7.3.6 |
-| `merkle_tree.py` | 3.8 |
+| `merkle_tree.py` | 3.9 |
 | `mini-wiki-gpt/` | 7.6 |
 | `model.js` | 7.6.3 |
-| `mood_furnace.py` | 3.9 |
+| `mood_furnace.py` | 3.10 |
 | `nouns/` | 4.6 |
 | `operation(x)` | 2.2.1.4, 2.3.5 |
-| `operations.py` | 3.10 |
+| `operations.py` | 3.11 |
 | `package.json` | 7.7 |
 | `PERIODIC_TABLE.md` | 1.4 |
-| `point_of_view.py` | 3.11 |
+| `point_of_view.py` | 3.12 |
+| `POLARITY.md` | 1.5 |
+| `polarity.py` | 3.13 |
 | `preload.js` | 7.8 |
 | `prepositions/` | 4.7 |
 | `prompt-theory-foresight.js` | 7.3.7 |
 | `pronouns/` | 4.8 |
 | `psfs-core.js` | 7.3.8 |
-| `rawling_mates.py` | 3.12 |
+| `rawling_mates.py` | 3.14 |
 | `reaction-trigger-gate.js` | 7.3.9 |
 | `README.md` | 1.5, 4.10, 5.8, 7.6.4, 7.9 |
-| `REASONING.md` | 1.6 |
+| `REASONING.md` | 1.7 |
 | `return_game()` | 2.2.1.5, 2.3.6 |
-| `sentence_sorter.py` | 3.13 |
-| `string_define.py` | 3.14 |
+| `sentence_sorter.py` | 3.15 |
+| `string_define.py` | 3.16 |
 | `subconscious-monologue.js` | 7.3.10 |
-| `switchboard.py` | 3.15 |
+| `switchboard.py` | 3.17 |
 | `text.js` | 7.6.5 |
 | `train.js` | 7.6.6 |
 | `trait-tree-registry.js` | 7.3.11 |
-| `TREES.md` | 1.7 |
+| `tree_page.py` | 3.18 |
+| `trees.html` | 1.8 |
+| `TREES.md` | 1.9 |
 | `verbs/` | 4.9 |
 | `verify-ledger.js` | 7.3.12 |
 | `wiki-corpus-ingestor.js` | 7.3.13 |
-| `word_bonds.py` | 3.16 |
-| `WORD_BONDS.md` | 1.8 |
-| `word_class.py` | 3.17 |
-| `word_engine.py` | 3.18 |
-| `word_garden.py` | 3.19 |
+| `word_bonds.py` | 3.19 |
+| `WORD_BONDS.md` | 1.10 |
+| `word_class.py` | 3.20 |
+| `word_engine.py` | 3.21 |
+| `word_garden.py` | 3.22 |
 | `write.js` | 7.6.7 |
