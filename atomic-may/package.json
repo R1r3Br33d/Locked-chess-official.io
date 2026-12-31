@@ -24,6 +24,12 @@
       "index.html",
       "engine/**/*"
     ],
+    "extraResources": [
+      {
+        "from": "../elements.csv",
+        "to": "elements.csv"
+      }
+    ],
     "win": {
       "target": [
         {

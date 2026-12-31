@@ -10,10 +10,11 @@ const { SimFlowersMemoryEtcher } = require('./engine/memory-etcher.js');
 const { evaluateTraitTree } = require('./engine/trait-tree-registry.js');
 const { verifyLedgerIntegrity } = require('./engine/verify-ledger.js');
 const { WikiCorpusIngestor } = require('./engine/wiki-corpus-ingestor.js');
+const { CubeKnowledge } = require('./engine/cube-knowledge.js');
 
 let mainWindow;
 let vaultDir;
-let psfs, flowerGate, ptfd, monologue, memoryEtcher, wikiIngestor;
+let psfs, flowerGate, ptfd, monologue, memoryEtcher, wikiIngestor, cubeKnowledge;
 
 function initCognitiveEngines() {
   vaultDir = path.join(app.getPath('userData'), 'psfs-vault');
@@ -23,6 +24,10 @@ function initCognitiveEngines() {
   monologue = new SubconsciousMonologueEngine(vaultDir);
   memoryEtcher = new SimFlowersMemoryEtcher(vaultDir);
   wikiIngestor = new WikiCorpusIngestor(vaultDir, psfs, memoryEtcher);
+  cubeKnowledge = new CubeKnowledge([
+    path.join(process.resourcesPath || __dirname, 'elements.csv'),
+    path.join(__dirname, '..', 'elements.csv')
+  ]);
 
   memoryEtcher.on('memory-compiled', (payload) => {
     if (mainWindow && !mainWindow.isDestroyed()) {
@@ -107,6 +112,8 @@ ipcMain.handle('atomic-may:process-turn', async (_event, { targetWho, promptText
   const cluster = speechPlan.lexicalModulation?.clusterApplied;
 
   const responseLines = [];
+  const cubeAnswers = cubeKnowledge.query(promptText);
+  if (cubeAnswers.length > 0) responseLines.push(`Cube recall:\n${cubeAnswers.join('\n')}`);
   if (primary.injectedPhrase) responseLines.push(primary.injectedPhrase);
   if (cluster) {
     responseLines.push(

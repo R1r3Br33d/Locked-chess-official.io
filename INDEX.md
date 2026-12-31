@@ -22,7 +22,8 @@ Locked-chess-official.io/
 ├── 3  Programs
 │   ├── 3.1  cube_quest.py
 │   ├── 3.2  inquiry_board.py
-│   └── 3.3  sentence_sorter.py
+│   ├── 3.3  operations.py
+│   └── 3.4  sentence_sorter.py
 ├── 4  English word types: english/
 │   ├── 4.1  adjectives/
 │   ├── 4.2  adverbs/
@@ -43,8 +44,17 @@ Locked-chess-official.io/
 │   ├── 5.6  5_silver_WHY/
 │   ├── 5.7  6_tungsten_HOW/
 │   └── 5.8  README.md
-└── 6  Data
-    └── 6.1  elements.csv
+├── 6  Data
+│   └── 6.1  elements.csv
+└── 7  Atomic May chat app: atomic-may/
+    ├── 7.1  .gitignore
+    ├── 7.2  assets/
+    ├── 7.3  engine/
+    ├── 7.4  index.html
+    ├── 7.5  main.js
+    ├── 7.6  package.json
+    ├── 7.7  preload.js
+    └── 7.8  README.md
 ```
 
 ## 1 Documentation
@@ -95,7 +105,8 @@ Locked-chess-official.io/
 | --- | --- | --- |
 | 3.1 | [cube_quest.py](cube_quest.py) | Generates linked chess positions, solves each through eight multiple-choice quests, evolves the traits that solve them, and rewards players with ores, trait coins, trait levels and a genotype of genes on paired-trait chromosomes that can be learned, altered or crossed, with a compass for the next step; `--blocks` adds rounds on five ways to face an attack, including guarding before it comes |
 | 3.2 | [inquiry_board.py](inquiry_board.py) | Designs a small LED circuit and assembles it through ten task cards, each asking who, what, when, where, why or how |
-| 3.3 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
+| 3.3 | [operations.py](operations.py) | Works out + * % / - step by step, as operation, procedure, action and task |
+| 3.4 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
 
 ## 4 English word types
 
@@ -133,7 +144,38 @@ The same language arranged by the question each part answers.
 
 | No. | File | Contents |
 | --- | --- | --- |
-| 6.1 | [elements.csv](elements.csv) | The periodic table as a spreadsheet file; `inquiry_board.py` reads it |
+| 6.1 | [elements.csv](elements.csv) | The periodic table as a spreadsheet file; `inquiry_board.py`, `operations.py` and Atomic May read it |
+
+## 7 Atomic May
+
+A desktop chat app built with Electron.
+
+| No. | File | Contents |
+| --- | --- | --- |
+| 7.1 | [.gitignore](atomic-may/.gitignore) | Keeps installed packages and builds out of the repository |
+| 7.2 | [assets/icon.ico](atomic-may/assets/icon.ico) | The app icon |
+| 7.3 | [engine/](atomic-may/engine) | The rules behind each reply, listed below |
+| 7.4 | [index.html](atomic-may/index.html) | The window |
+| 7.5 | [main.js](atomic-may/main.js) | Starts the app and builds each reply |
+| 7.6 | [package.json](atomic-may/package.json) | Name, commands and build settings |
+| 7.7 | [preload.js](atomic-may/preload.js) | Connects the window to `main.js` |
+| 7.8 | [README.md](atomic-may/README.md) | How to run it, what to ask, and known issues |
+
+### 7.3 engine/
+
+| No. | File | Contents |
+| --- | --- | --- |
+| 7.3.1 | [cube-knowledge.js](atomic-may/engine/cube-knowledge.js) | Answers questions about elements, cube places and sums |
+| 7.3.2 | [flower-gate-engine.js](atomic-may/engine/flower-gate-engine.js) | Decides whether to react, and remembers each person |
+| 7.3.3 | [map-word-groups.js](atomic-may/engine/map-word-groups.js) | Word groups for each root |
+| 7.3.4 | [memory-etcher.js](atomic-may/engine/memory-etcher.js) | Seals messages in a signed ledger and awards XP |
+| 7.3.5 | [prompt-theory-foresight.js](atomic-may/engine/prompt-theory-foresight.js) | Scores the three reply routes |
+| 7.3.6 | [psfs-core.js](atomic-may/engine/psfs-core.js) | Creates the vault and saves messages |
+| 7.3.7 | [reaction-trigger-gate.js](atomic-may/engine/reaction-trigger-gate.js) | The rules for reacting |
+| 7.3.8 | [subconscious-monologue.js](atomic-may/engine/subconscious-monologue.js) | Chooses the phrases for a reply |
+| 7.3.9 | [trait-tree-registry.js](atomic-may/engine/trait-tree-registry.js) | The five roots and twelve traits |
+| 7.3.10 | [verify-ledger.js](atomic-may/engine/verify-ledger.js) | Checks the ledger |
+| 7.3.11 | [wiki-corpus-ingestor.js](atomic-may/engine/wiki-corpus-ingestor.js) | Loads and searches Wikipedia archives |
 
 ## A–Z
 
@@ -148,30 +190,49 @@ The same language arranged by the question each part answers.
 | `6_tungsten_HOW/` | 5.7 |
 | `adjectives/` | 4.1 |
 | `adverbs/` | 4.2 |
+| `assets/` | 7.2 |
 | `conjunctions/` | 4.3 |
+| `cube-knowledge.js` | 7.3.1 |
 | `cube_quest.py` | 3.1 |
 | `determiners/` | 4.4 |
 | `elements.csv` | 6.1 |
+| `engine/` | 7.3 |
 | `EXCEPTION_EXPLAIN.md` | 1.1 |
+| `flower-gate-engine.js` | 7.3.2 |
 | `game_start()` | 2.2.1.1, 2.3.1 |
+| `.gitignore` | 7.1 |
 | `Help_in_main().md` | 1.2 |
+| `index.html` | 7.4 |
 | `INDEX.md` | 1.3 |
 | `__init__.py` | 2.1 |
 | `inquiry_board.py` | 3.2 |
 | `interjections/` | 4.5 |
 | `legal_operation()` | 2.2.1.2, 2.3.2 |
 | `loads_game(x)` | 2.2.1.3, 2.3.3 |
-| `LockedChessClass` | 2.2.1 |
 | `locked_chess_game_class.py` | 2.2 |
 | `locked_chess_game_module.py` | 2.3 |
+| `LockedChessClass` | 2.2.1 |
 | `main()` | 2.2.2, 2.3.4 |
+| `main.js` | 7.5 |
+| `map-word-groups.js` | 7.3.3 |
+| `memory-etcher.js` | 7.3.4 |
 | `nouns/` | 4.6 |
 | `operation(x)` | 2.2.1.4, 2.3.5 |
+| `operations.py` | 3.3 |
+| `package.json` | 7.6 |
 | `PERIODIC_TABLE.md` | 1.4 |
+| `preload.js` | 7.7 |
 | `prepositions/` | 4.7 |
+| `prompt-theory-foresight.js` | 7.3.5 |
 | `pronouns/` | 4.8 |
-| `README.md` | 1.5, 4.10, 5.8 |
+| `psfs-core.js` | 7.3.6 |
+| `reaction-trigger-gate.js` | 7.3.7 |
+| `README.md` | 1.5, 4.10, 5.8, 7.8 |
 | `return_game()` | 2.2.1.5, 2.3.6 |
-| `sentence_sorter.py` | 3.3 |
+| `sentence_sorter.py` | 3.4 |
+| `subconscious-monologue.js` | 7.3.8 |
+| `trait-tree-registry.js` | 7.3.9 |
 | `TREES.md` | 1.6 |
 | `verbs/` | 4.9 |
+| `verify-ledger.js` | 7.3.10 |
+| `wiki-corpus-ingestor.js` | 7.3.11 |

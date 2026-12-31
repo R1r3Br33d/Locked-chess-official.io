@@ -14,10 +14,12 @@ The whole cube system as Mermaid diagrams, which GitHub draws on this page. Each
 - [10 Compass, cross and evolution](#10-compass-cross-and-evolution)
 - [11 Commands](#11-commands)
 - [12 Inquiry board](#12-inquiry-board)
-- [13 Elements on the cube](#13-elements-on-the-cube)
-- [14 Repository files](#14-repository-files)
-- [15 English word types](#15-english-word-types)
-- [16 Elemental English](#16-elemental-english)
+- [13 Operations](#13-operations)
+- [14 Atomic May](#14-atomic-may)
+- [15 Elements on the cube](#15-elements-on-the-cube)
+- [16 Repository files](#16-repository-files)
+- [17 English word types](#17-english-word-types)
+- [18 Elemental English](#18-elemental-english)
 
 ## 1 Whole system
 
@@ -72,12 +74,24 @@ flowchart LR
     n22 --> n23
     n24["Inquiry board: 10 task cards"]
     n22 --> n24
-    n25["Locked Chess"]
+    n25["Operations"]
     n1 --> n25
-    n26["locked_chess_game_class.py"]
+    n26["Five symbols: + * % / -"]
     n25 --> n26
-    n27["locked_chess_game_module.py"]
+    n27["Operation, procedure, action, task"]
     n25 --> n27
+    n28["Atomic May"]
+    n1 --> n28
+    n29["Chat app with cube recall"]
+    n28 --> n29
+    n30["5 roots, 12 traits"]
+    n28 --> n30
+    n31["Locked Chess"]
+    n1 --> n31
+    n32["locked_chess_game_class.py"]
+    n31 --> n32
+    n33["locked_chess_game_module.py"]
+    n31 --> n33
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -525,7 +539,7 @@ flowchart LR
 
 ## 4 Grammar
 
-*Design: the word lists in trees 15 and 16 follow it, and the sentence sorter uses its six questions.*
+*Design: the word lists in trees 17 and 18 follow it, and the sentence sorter uses its six questions.*
 
 ```mermaid
 flowchart LR
@@ -1306,7 +1320,203 @@ flowchart LR
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
-## 13 Elements on the cube
+## 13 Operations
+
+*Built: `python operations.py "118 / 10"`*
+
+### 13.1 Four levels
+
+```mermaid
+flowchart TD
+    n1["Operation: one of five symbols"]
+    n2["Procedure: its steps in order"]
+    n1 --> n2
+    n3["Action: one step done with the numbers"]
+    n2 --> n3
+    n4["Task: the finished answer, checked"]
+    n3 --> n4
+```
+
+### 13.2 The five procedures
+
+The symbols are `+`, `*`, `%`, `/` and `-`, in that order.
+
+```mermaid
+flowchart LR
+    n1["Operations"]:::core
+    n2["Plus (add): puts amounts together"]
+    n1 --> n2
+    n3["1 · Line the numbers up by place."]
+    n2 --> n3
+    n4["2 · Add each column, starting with the ones."]
+    n2 --> n4
+    n5["3 · Carry any ten to the next column."]
+    n2 --> n5
+    n6["Times (multiply): counts equal groups"]
+    n1 --> n6
+    n7["1 · Split the second number by place."]
+    n6 --> n7
+    n8["2 · Multiply the first number by each part."]
+    n6 --> n8
+    n9["3 · Add the parts together."]
+    n6 --> n9
+    n10["Percent sign (remainder): finds what is left after equal sharing"]
+    n1 --> n10
+    n11["1 · Take the digits one at a time, from the left."]
+    n10 --> n11
+    n12["2 · See how many times the second number fits."]
+    n10 --> n12
+    n13["3 · Stop after the last digit. What is left is the answer."]
+    n10 --> n13
+    n14["Slash (divide): shares into equal parts"]
+    n1 --> n14
+    n15["1 · Take the digits one at a time, from the left."]
+    n14 --> n15
+    n16["2 · See how many times the second number fits."]
+    n14 --> n16
+    n17["3 · Join what is left to the next digit."]
+    n14 --> n17
+    n18["4 · After the last digit, go on with zeros."]
+    n14 --> n18
+    n19["Minus (subtract): takes one amount from another"]
+    n1 --> n19
+    n20["1 · Line the numbers up by place."]
+    n19 --> n20
+    n21["2 · Subtract each column, starting with the ones."]
+    n19 --> n21
+    n22["3 · Borrow a ten if the top digit is too small."]
+    n19 --> n22
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+## 14 Atomic May
+
+*Built: a desktop chat app in [atomic-may/](atomic-may/README.md).*
+
+### 14.1 One message
+
+```mermaid
+flowchart TD
+    n1["Your message"]
+    n2["Mass: a score from its length and the Synthesis slider"]
+    n1 --> n2
+    n3["Foresight: picks one of three routes"]
+    n2 --> n3
+    n4["Flower gate: decides whether to react"]
+    n3 --> n4
+    n5["Monologue: picks unlocked phrases"]
+    n4 --> n5
+    n6["Saved in the vault"]
+    n5 --> n6
+    n7["Reply"]
+    n6 --> n7
+    n8["Cube recall: elements, places and sums"]
+    n7 --> n8
+    n9["Trait phrases and a joke"]
+    n7 --> n9
+    n10["Wikipedia recall"]
+    n7 --> n10
+    n11["Sealed in the ledger, and 2 traits gain 25 XP"]
+    n6 -->|"mass 0.75 or more"| n11
+```
+
+### 14.2 Flower gate
+
+These directions are the app's own. They differ from the cube faces in tree 2.
+
+```mermaid
+flowchart LR
+    n1(("Center: who")):::core
+    n2["North: when"]
+    n1 --> n2
+    n3["South: why"]
+    n1 --> n3
+    n4["West: where"]
+    n1 --> n4
+    n5["East: what"]
+    n1 --> n5
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+### 14.3 Traits
+
+Five roots hold twelve traits. These are separate from the eight Cube Quest traits.
+
+```mermaid
+flowchart LR
+    n1["Trait tree"]:::core
+    n2["Architect (Ar): Structural Governance & Precision"]
+    n1 --> n2
+    n3["Obedient: unlocks at 175 XP"]
+    n2 --> n3
+    n4["Thrifty: unlocks at 200 XP"]
+    n2 --> n4
+    n5["Clean: unlocks at 225 XP"]
+    n2 --> n5
+    n6["Stoic (Sto): Boundary Protection & Fortitude"]
+    n1 --> n6
+    n7["Trustworthy: unlocks at 100 XP"]
+    n6 --> n7
+    n8["Courteous: unlocks at 150 XP"]
+    n6 --> n8
+    n9["Brave: unlocks at 200 XP"]
+    n6 --> n9
+    n10["Empath (Em): Affective Capacitance & Bonding"]
+    n1 --> n10
+    n11["Loyal: unlocks at 125 XP"]
+    n10 --> n11
+    n12["Kind: unlocks at 150 XP"]
+    n10 --> n12
+    n13["Catalyst (Cat): Kinetic Spark & Acceleration"]
+    n1 --> n13
+    n14["Friendly: unlocks at 100 XP"]
+    n13 --> n14
+    n15["Cheerful: unlocks at 175 XP"]
+    n13 --> n15
+    n16["Synthesist (Sy): Cross-Domain Polymathic Integration"]
+    n1 --> n16
+    n17["Helpful: unlocks at 125 XP"]
+    n16 --> n17
+    n18["Reverent: unlocks at 250 XP"]
+    n16 --> n18
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+### 14.4 Vault
+
+Where the app keeps its files on your computer.
+
+```mermaid
+flowchart LR
+    n1["Vault"]:::core
+    n2["01-episodic-isotopes/"]
+    n1 --> n2
+    n3["Every message"]
+    n2 --> n3
+    n4["02-correlative-notations/"]
+    n1 --> n4
+    n5["Not used yet"]
+    n4 --> n5
+    n6["03-bloomed-phrases/"]
+    n1 --> n6
+    n7["Wikipedia index"]
+    n6 --> n7
+    n8["04-personality-facets/"]
+    n1 --> n8
+    n9["People and trait XP"]
+    n8 --> n9
+    n10["05-archive-amber/"]
+    n1 --> n10
+    n11["Not used yet"]
+    n10 --> n11
+    n12[".admin-lock/"]
+    n1 --> n12
+    n13["Sealed ledger and its keys"]
+    n12 --> n13
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+## 15 Elements on the cube
 
 One element in each place: 64 small cubes and 54 face squares make 118. The weights are in [PERIODIC_TABLE.md](PERIODIC_TABLE.md).
 
@@ -1414,49 +1624,93 @@ flowchart LR
     classDef west fill:#274b8f,stroke:#800000,color:#ffffff
 ```
 
-## 14 Repository files
+## 16 Repository files
 
-The two English folders are drawn in trees 15 and 16.
+The two English folders are drawn in trees 17 and 18.
 
 ```mermaid
 flowchart LR
     n1["Locked-chess-official.io/"]:::core
-    n2["elemental_english/"]
+    n2["atomic-may/"]
     n1 --> n2
-    n3["english/"]
-    n1 --> n3
-    n4["locked_chess_game_module/"]
-    n1 --> n4
-    n5["__init__.py"]
-    n4 --> n5
-    n6["locked_chess_game_class.py"]
-    n4 --> n6
-    n7["locked_chess_game_module.py"]
-    n4 --> n7
-    n8["cube_quest.py"]
-    n1 --> n8
-    n9["elements.csv"]
-    n1 --> n9
-    n10["EXCEPTION_EXPLAIN.md"]
-    n1 --> n10
-    n11["Help_in_main().md"]
-    n1 --> n11
-    n12["INDEX.md"]
-    n1 --> n12
-    n13["inquiry_board.py"]
-    n1 --> n13
-    n14["PERIODIC_TABLE.md"]
-    n1 --> n14
-    n15["README.md"]
-    n1 --> n15
-    n16["sentence_sorter.py"]
-    n1 --> n16
-    n17["TREES.md"]
-    n1 --> n17
+    n3["assets/"]
+    n2 --> n3
+    n4["icon.ico"]
+    n3 --> n4
+    n5["engine/"]
+    n2 --> n5
+    n6["cube-knowledge.js"]
+    n5 --> n6
+    n7["flower-gate-engine.js"]
+    n5 --> n7
+    n8["map-word-groups.js"]
+    n5 --> n8
+    n9["memory-etcher.js"]
+    n5 --> n9
+    n10["prompt-theory-foresight.js"]
+    n5 --> n10
+    n11["psfs-core.js"]
+    n5 --> n11
+    n12["reaction-trigger-gate.js"]
+    n5 --> n12
+    n13["subconscious-monologue.js"]
+    n5 --> n13
+    n14["trait-tree-registry.js"]
+    n5 --> n14
+    n15["verify-ledger.js"]
+    n5 --> n15
+    n16["wiki-corpus-ingestor.js"]
+    n5 --> n16
+    n17[".gitignore"]
+    n2 --> n17
+    n18["index.html"]
+    n2 --> n18
+    n19["main.js"]
+    n2 --> n19
+    n20["package.json"]
+    n2 --> n20
+    n21["preload.js"]
+    n2 --> n21
+    n22["README.md"]
+    n2 --> n22
+    n23["elemental_english/"]
+    n1 --> n23
+    n24["english/"]
+    n1 --> n24
+    n25["locked_chess_game_module/"]
+    n1 --> n25
+    n26["__init__.py"]
+    n25 --> n26
+    n27["locked_chess_game_class.py"]
+    n25 --> n27
+    n28["locked_chess_game_module.py"]
+    n25 --> n28
+    n29["cube_quest.py"]
+    n1 --> n29
+    n30["elements.csv"]
+    n1 --> n30
+    n31["EXCEPTION_EXPLAIN.md"]
+    n1 --> n31
+    n32["Help_in_main().md"]
+    n1 --> n32
+    n33["INDEX.md"]
+    n1 --> n33
+    n34["inquiry_board.py"]
+    n1 --> n34
+    n35["operations.py"]
+    n1 --> n35
+    n36["PERIODIC_TABLE.md"]
+    n1 --> n36
+    n37["README.md"]
+    n1 --> n37
+    n38["sentence_sorter.py"]
+    n1 --> n38
+    n39["TREES.md"]
+    n1 --> n39
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
-## 15 English word types
+## 17 English word types
 
 Words sorted by what they are. Each `.txt` file is one word list.
 
@@ -1586,7 +1840,7 @@ flowchart LR
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
-## 16 Elemental English
+## 18 Elemental English
 
 The same language sorted by the question it answers. Colors match the cube faces.
 
