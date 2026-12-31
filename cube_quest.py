@@ -10,6 +10,13 @@ The circuit is a loop: White makes the move that How decided, Black replies on
 the same board, and that reply becomes the next When-What. The right answers
 are worked out from the board, not stored in advance.
 
+Right first answers earn ore. Three ores smelt into a trait coin, and spending a
+coin removes every wrong option its trait can see. During a quest, type:
+
+    purse          show ores, coins and recipes
+    smelt guard    turn ore into a Guard coin
+    spend guard    use a Guard coin on this question
+
     python cube_quest.py              play one round
     python cube_quest.py --rounds 5   play on; platelet quests patch the cells you miss
     python cube_quest.py --auto       see each quest solved, with reasons
@@ -18,8 +25,11 @@ are worked out from the board, not stored in advance.
 """
 import argparse
 import copy
+import json
+import os
 import random
-from collections import namedtuple
+from collections import Counter, namedtuple
+from pathlib import Path
 
 STRAIGHT = [(0, 1), (0, -1), (1, 0), (-1, 0)]
 DIAGONAL = [(1, 1), (1, -1), (-1, 1), (-1, -1)]
@@ -43,6 +53,17 @@ TRAITS = {'order': 'check which event came first',
 # A habit answers without checking anything.
 HABITS = {'first': 'always pick the first option',
           'longest': 'always pick the longest option'}
+
+# Ore earned by a right first answer in each cell.
+ORES = {'When-What': ('mercury', 'nickel'), 'When-Who': ('mercury', 'gold'),
+        'Why-When': ('silver', 'mercury'), 'Why-Who': ('silver', 'gold'),
+        'Goal': ('titanium',), 'Plan': ('titanium',),
+        'Execute': ('tungsten',), 'How': ('tungsten',)}
+METALS = ('gold', 'silver', 'titanium', 'nickel', 'mercury', 'tungsten')
+RECIPES = {'order': {'mercury': 2, 'silver': 1}, 'record': {'nickel': 2, 'gold': 1},
+           'direction': {'titanium': 2, 'nickel': 1}, 'number': {'tungsten': 2, 'nickel': 1},
+           'line': {'titanium': 2, 'tungsten': 1}, 'guard': {'tungsten': 3},
+           'side': {'gold': 2, 'mercury': 1}, 'purpose': {'silver': 2, 'gold': 1}}
 
 # wrong maps each wrong option to (the reason it is ruled out, the trait that sees it).
 Quest = namedtuple('Quest', 'cell question right wrong')
@@ -234,7 +255,97 @@ def make_quests(p, rng):
     ]
 
 
-def ask(quest, rng, auto=False):
+class Purse:
+    """Ores and trait coins, saved to a file after every change."""
+
+    def __init__(self, path):
+        self.path = Path(path)
+        self.ores, self.coins = Counter(), Counter()
+        if not self.path.exists():
+            return
+        try:
+            data = json.loads(self.path.read_text(encoding='utf-8'))
+            for kind, names, store in (('ores', METALS, self.ores), ('coins', TRAITS, self.coins)):
+                for key, count in data[kind].items():
+                    if key not in names or type(count) is not int or count < 0:
+                        raise ValueError(key)
+                    store[key] = count
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            # Stop rather than overwrite a file that may not be ours.
+            raise SystemExit('{} is not a readable purse. Move it, or choose another '
+                             'file with --purse.'.format(self.path))
+
+    def save(self):
+        data = {'ores': dict(+self.ores), 'coins': dict(+self.coins)}
+        draft = self.path.with_name(self.path.name + '.tmp')
+        draft.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
+        os.replace(draft, self.path)
+
+    def earn(self, cell):
+        self.ores.update(ORES[cell])
+        self.save()
+        return ' + '.join('1 ' + ore for ore in ORES[cell])
+
+    def smelt(self, trait):
+        recipe = RECIPES[trait]
+        short = ['{} {}'.format(n - self.ores[ore], ore)
+                 for ore, n in recipe.items() if self.ores[ore] < n]
+        if short:
+            return 'Not enough ore for a {} coin: you need {} more.'.format(
+                trait, ' and '.join(short))
+        self.ores.subtract(recipe)
+        self.coins[trait] += 1
+        self.save()
+        return 'Smelted 1 {} coin. It can {}.'.format(trait, TRAITS[trait])
+
+    def spend(self, trait):
+        self.coins[trait] -= 1
+        self.save()
+
+    def ready(self):
+        return [t for t, recipe in RECIPES.items()
+                if all(self.ores[ore] >= n for ore, n in recipe.items())]
+
+    def show(self):
+        lines = ['  Ores:  ' + ', '.join('{} {}'.format(self.ores[m], m) for m in METALS)]
+        for trait, recipe in RECIPES.items():
+            cost = ' + '.join('{} {}'.format(n, ore) for ore, n in recipe.items())
+            lines.append('  {:<10}{} coin{}  {:<24}{}'.format(
+                trait, self.coins[trait], ' ' if self.coins[trait] == 1 else 's', cost,
+                '<- ready to smelt' if trait in self.ready() else '').rstrip())
+        return '\n'.join(lines)
+
+
+def command(text, quest, options, removed, purse):
+    """Run a purse command typed during a quest. Return True if text was one."""
+    verb, _, trait = text.partition(' ')
+    trait = trait.strip()
+    if text == 'purse':
+        print(purse.show())
+        return True
+    if verb not in ('smelt', 'spend'):
+        return False
+    if trait not in TRAITS:
+        print('  Choose a coin: ' + ', '.join(TRAITS))
+    elif verb == 'smelt':
+        print('  ' + purse.smelt(trait))
+    elif not purse.coins[trait]:
+        print('  You have no {} coin.'.format(trait))
+    else:
+        seen = [o for o in options if o in quest.wrong and o not in removed
+                and quest.wrong[o][1] == trait]
+        if not seen:
+            print('  A {} coin sees nothing here, so you keep it.'.format(trait))
+            return True
+        purse.spend(trait)
+        for option in seen:
+            removed.add(option)
+            print('  Coin removes {}: {}'.format(
+                'abcd'[options.index(option)], quest.wrong[option][0]))
+    return True
+
+
+def ask(quest, rng, auto=False, purse=None):
     """Repeat a quest until it is solved. Return True if the first answer was right."""
     options = [quest.right] + list(quest.wrong)
     rng.shuffle(options)
@@ -248,22 +359,29 @@ def ask(quest, rng, auto=False):
         print('  => {}) {}'.format('abcd'[options.index(quest.right)], quest.right))
         return True
     first = True
+    removed = set()
     while True:
-        answer = input('  Your answer (a-d, q to quit): ').strip().lower()
+        answer = ' '.join(input('  Your answer (a-d, purse, q to quit): ').lower().split())
         if answer == 'q':
             raise EOFError
+        if purse and command(answer, quest, options, removed, purse):
+            continue
         if len(answer) != 1 or answer not in 'abcd':
             print('  Please type a, b, c or d.')
             continue
         choice = options['abcd'.index(answer)]
         if choice == quest.right:
-            print('  Correct.')
+            earned = purse.earn(quest.cell) if purse and first else ''
+            print('  Correct.' + (' You collect ' + earned + '.' if earned else ''))
             return first
+        if choice in removed:
+            print('  That option has been ruled out.')
+            continue
         print('  Not that one: {}. Try again.'.format(quest.wrong[choice][0]))
         first = False
 
 
-def play(rng, rounds, auto):
+def play(rng, rounds, auto, purse=None):
     """Play linked rounds. A platelet, one extra quest, patches the most-missed cell."""
     missed = {}
     p = None
@@ -275,7 +393,7 @@ def play(rng, rounds, auto):
             p = linked or Position(rng)
             show(p, 'Quest {}{}'.format(number, ' (continued)' if linked else ''))
             for quest in make_quests(p, rng):
-                if not ask(quest, rng, auto):
+                if not ask(quest, rng, auto, purse):
                     missed[quest.cell] = missed.get(quest.cell, 0) + 1
             print('\nQuest solved: the king is safe on {}.'.format(name(p.target)))
             if missed:
@@ -283,11 +401,13 @@ def play(rng, rounds, auto):
                 extra = Position(rng)
                 show(extra, 'Platelet quest: patching {}'.format(cell))
                 quest = next(q for q in make_quests(extra, rng) if q.cell == cell)
-                if ask(quest, rng):
+                if ask(quest, rng, purse=purse):
                     missed[cell] -= 1
                     print('  Sealed one gap in {}.'.format(cell))
                     if not missed[cell]:
                         del missed[cell]
+            if purse:
+                print('\n' + purse.show())
     except (EOFError, KeyboardInterrupt):
         print('\nStopped.')
     if missed:
@@ -368,13 +488,15 @@ def main():
     parser.add_argument('--rounds', type=positive, default=1, help='linked rounds (default 1)')
     parser.add_argument('--evolve', type=positive, nargs='?', const=25, metavar='GENERATIONS',
                         help='evolve minds that solve quests (default 25 generations)')
+    parser.add_argument('--purse', default=str(Path.home() / '.cube_quest_purse.json'),
+                        help='file that keeps your ores and coins (default %(default)s)')
     parser.add_argument('--seed', type=int, help='repeat a particular run')
     args = parser.parse_args()
     rng = random.Random(args.seed)
     if args.evolve:
         evolve(rng, args.evolve)
     else:
-        play(rng, args.rounds, args.auto)
+        play(rng, args.rounds, args.auto, None if args.auto else Purse(args.purse))
 
 
 if __name__ == '__main__':
