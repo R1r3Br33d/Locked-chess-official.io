@@ -44,6 +44,7 @@ carry, and how well a mind with those traits solves each cell.
     python cube_quest.py --auto       see each quest solved, with reasons
     python cube_quest.py --evolve     watch minds evolve the traits that solve quests
     python cube_quest.py --self       show your chromosomes, genes and phenotype
+    python cube_quest.py --compass    see your next step: see, test, earn or check
     python cube_quest.py --learn line practise one gene until you learn it
     python cube_quest.py --alter line see what changing a gene would do (nothing is saved)
     python cube_quest.py --self --evolve   evolve minds that descend from you
@@ -782,15 +783,15 @@ def show_self(purse, rng):
     print('    {:<11}{:>4.0%}'.format('Overall', odds(mind, quests)))
     missing = [t for t in TRAITS if t not in mind]
     if missing:
-        best = next_gene(mind, missing, rng)
+        best = next_gene(mind, missing)
         print('\nThe gene that would help most next: {} ({}).'.format(best, TRAITS[best]))
     else:
         print('\nYou carry every trait, so every pair is bonded.')
 
 
-def next_gene(mind, choices, rng):
-    """The trait that would raise a mind's odds most."""
-    quests = new_quests(rng, 200)
+def next_gene(mind, choices):
+    """The trait that would raise a mind's odds most. The same mind always gets the same answer."""
+    quests = new_quests(random.Random(0), 200)
     return max(choices, key=lambda t: odds(mind | {t}, quests))
 
 
@@ -801,7 +802,7 @@ def practise(purse, trait, rng):
         if not choices:
             print('You have learned every gene.')
             return
-        trait = next_gene(purse.carried(), choices, rng)
+        trait = next_gene(purse.carried(), choices)
     if purse.learned(trait):
         print('You have already learned {}: {}'.format(trait, purse.genotype()))
         return
@@ -842,6 +843,42 @@ def alter(purse, names, rng):
         print('  {:<11}{:>6.0%}{:>8.0%}  {}'.format(
             cell, old[cell], new[cell], '{:+d}'.format(change) if change else ''))
     print('\nThis is only a test: your saved genes have not changed.')
+
+
+def compass(purse):
+    """Show the four steps of growth as compass points, and point to the next one."""
+    mind = purse.carried()
+    quests = new_quests(random.Random(0), 200)
+    now = odds(mind, quests)
+    missing = [t for t in TRAITS if t not in mind]
+    if missing:
+        gene = next_gene(mind, missing)
+        results = purse.genes.get(gene, '')
+        east = '{} would take you to {:.0%}'.format(gene, odds(mind | {gene}, quests))
+        south = '{}: {} right of last {}'.format(gene, results.count('1'), len(results))
+        # Test a gene before starting on it; once started, keep earning it.
+        point = 'S' if results else 'E'
+    else:
+        gene, east, south, point = 'history', 'nothing left to add', 'every gene carried', 'W'
+    steps = {'N': ('SEE', 'you carry {} of {} genes: {:.0%}'.format(len(mind), len(TRAITS), now),
+                   '--self'),
+             'E': ('TEST', east, '--alter ' + gene),
+             'S': ('EARN', south, '--learn ' + gene if missing else '--learn'),
+             'W': ('CHECK', '{} of {} pairs bonded'.format(
+                 sum(map(purse.bonded, PAIRS)), len(PAIRS)), '--self')}
+    needle = {'E': 'o-->', 'S': 'o', 'W': '<--o'}[point]
+    print("""
+                N  see
+                |
+    W  check {:^7} E  test
+                {}
+                S  earn
+""".format(needle, 'v' if point == 'S' else '|'))
+    for key, (step, state, flag) in steps.items():
+        print(' {} {}  {:<6}{:<36}{}'.format('>' if key == point else ' ', key, step, state, flag))
+    print('\nNext: python cube_quest.py ' + steps[point][2])
+    if point == 'E':
+        print('Then: python cube_quest.py ' + steps['S'][2])
 
 
 def evolve(rng, generations, ancestor=None, size=12, keep=4, boards=10):
@@ -900,6 +937,7 @@ def main():
     parser.add_argument('--self', action='store_true', dest='own',
                         help='show your chromosomes, genes and phenotype, '
                              'or evolve from them with --evolve')
+    parser.add_argument('--compass', action='store_true', help='show your next step')
     parser.add_argument('--learn', nargs='?', const='next', choices=['next'] + list(TRAITS),
                         metavar='TRAIT', help='practise one gene (default: the most useful)')
     parser.add_argument('--alter', nargs='+', choices=list(TRAITS) + list(PAIRS),
@@ -912,7 +950,9 @@ def main():
     parser.add_argument('--seed', type=int, help='repeat a particular run')
     args = parser.parse_args()
     rng = random.Random(args.seed)
-    if args.learn:
+    if args.compass:
+        compass(Purse(args.purse))
+    elif args.learn:
         practise(Purse(args.purse), args.learn, rng)
     elif args.alter:
         alter(Purse(args.purse), args.alter, rng)
