@@ -1,19 +1,23 @@
 """Cube Quest: a circuit of self-generated multiple-choice quests.
 
-Each round invents a chess position in which White's king has just been
-attacked, then solves it through eight linked cells:
+Each quest is a chess position in which White's king has just been attacked,
+solved through eight linked cells:
 
     When-What > When-Who > Why-When > Why-Who   (Reason)
     Goal > Plan > Execute > How                 (Ruling)
 
-The right answers are worked out from the board, not stored in advance.
+The circuit is a loop: White makes the move that How decided, Black replies on
+the same board, and that reply becomes the next When-What. The right answers
+are worked out from the board, not stored in advance.
 
     python cube_quest.py              play one round
-    python cube_quest.py --auto       watch the circuit solve itself
-    python cube_quest.py --rounds 3   play several rounds
-    python cube_quest.py --seed 7     repeat a particular round
+    python cube_quest.py --rounds 5   play on; platelet quests patch the cells you miss
+    python cube_quest.py --auto       see each quest solved, with reasons
+    python cube_quest.py --evolve     watch minds evolve the traits that solve quests
+    python cube_quest.py --seed 7     repeat a particular run
 """
 import argparse
+import copy
 import random
 from collections import namedtuple
 
@@ -25,8 +29,22 @@ DIRECTIONS = {(0, 1): 'up', (0, -1): 'down', (1, 0): 'right', (-1, 0): 'left',
               (1, 1): 'up-right', (-1, 1): 'up-left',
               (1, -1): 'down-right', (-1, -1): 'down-left'}
 SQUARES = [(x, y) for x in range(8) for y in range(8)]
+BOARD = frozenset(SQUARES)
 
-# wrong maps each wrong option to the reason it is ruled out.
+# A trait is one check a mind can make. Each wrong option fails exactly one check.
+TRAITS = {'order': 'check which event came first',
+          'record': 'check that it really happened',
+          'direction': 'check which way it moved',
+          'number': 'check how far it moved',
+          'line': 'check the line of attack',
+          'guard': 'check whether a square is taken or guarded',
+          'side': 'check whose move it is',
+          'purpose': 'check that it serves the goal'}
+# A habit answers without checking anything.
+HABITS = {'first': 'always pick the first option',
+          'longest': 'always pick the longest option'}
+
+# wrong maps each wrong option to (the reason it is ruled out, the trait that sees it).
 Quest = namedtuple('Quest', 'cell question right wrong')
 
 
@@ -41,14 +59,14 @@ def reach(kind, start, occupied):
         found = set()
         for dx, dy in SLIDES[kind]:
             square = (x + dx, y + dy)
-            while square in SQUARES:
+            while square in BOARD:
                 found.add(square)
                 if square in occupied:
                     break
                 square = (square[0] + dx, square[1] + dy)
         return found
     steps = JUMPS if kind == 'knight' else STRAIGHT + DIAGONAL
-    return {(x + dx, y + dy) for dx, dy in steps} & set(SQUARES)
+    return {(x + dx, y + dy) for dx, dy in steps} & BOARD
 
 
 def between(a, b):
@@ -61,59 +79,74 @@ def between(a, b):
 
 
 class Position:
-    """Turn 1: White's knight moves. Turn 2: a Black piece attacks White's king."""
+    """Turn 1: a White piece moves. Turn 2: a Black piece attacks White's king."""
 
     def __init__(self, rng):
-        while True:
-            self.kind = rng.choice(['rook', 'bishop', 'queen'])
-            (self.king, self.black_king, self.knight_from,
-             self.attacker_from) = rng.sample(SQUARES, 4)
-            if self._make_moves(rng):
-                return
+        while not self._start(rng):
+            pass
 
-    def _make_moves(self, rng):
-        king, black_king = self.king, self.black_king
-        before = {king, black_king, self.knight_from, self.attacker_from}
-        if (black_king in reach('king', king, before)
-                or black_king in reach('knight', self.knight_from, before)
-                or king in reach(self.kind, self.attacker_from, before)):
+    def _start(self, rng):
+        """Try a random position in which White's knight moves first."""
+        self.kind = rng.choice(['rook', 'bishop', 'queen'])
+        self.king, self.black_king, start, self.attacker = rng.sample(SQUARES, 4)
+        before = {self.king, self.black_king, start, self.attacker}
+        if (self.black_king in reach('king', self.king, before)
+                or self.black_king in reach('knight', start, before)
+                or self.king in reach(self.kind, self.attacker, before)):
             return False
-
-        moves = sorted(reach('knight', self.knight_from, before) - before)
+        moves = sorted(reach('knight', start, before) - before)
         if not moves:
             return False
         self.knight = rng.choice(moves)
-        middle = {king, black_king, self.knight, self.attacker_from}
-        if (black_king in reach('knight', self.knight, middle)
-                or king in reach(self.kind, self.attacker_from, middle)):
+        occupied = {self.king, self.black_king, self.knight, self.attacker}
+        if (self.black_king in reach('knight', self.knight, occupied)
+                or self.king in reach(self.kind, self.attacker, occupied)):
             return False
+        self.first = ('knight', start, self.knight)
+        return self._attack(rng)
 
-        moves = []
-        for square in sorted(reach(self.kind, self.attacker_from, middle) - middle):
-            after = {king, black_king, self.knight, square}
+    def follow(self, rng):
+        """The position after White's escape and Black's next attack, or None."""
+        after = copy.copy(self)
+        after.king = self.target
+        after.first = ('king', self.king, self.target)
+        return after if after._attack(rng) else None
+
+    def _attack(self, rng):
+        """Make a Black move that attacks the king but leaves it an escape."""
+        start = self.attacker
+        others = {self.king, self.black_king, self.knight}
+        choices = []
+        for square in sorted(reach(self.kind, start, others) - others):
             # The attacker's move must be the only cause of the attack.
-            if (king in reach(self.kind, square, after)
-                    and self.knight_from not in between(square, king)):
-                moves.append(square)
-        if not moves:
+            if (self.king not in reach(self.kind, square, others)
+                    or (self.first[0] == 'knight'
+                        and self.first[1] in between(square, self.king))):
+                continue
+            self.attacker = square
+            # Capturing also works, but would blur the "escape" and "attack" motives.
+            safe = [s for s in sorted(reach('king', self.king, others))
+                    if s != square and self.danger(s) is None]
+            if safe:
+                choices.append((square, safe))
+        self.attacker_from = self.attacker = start
+        if not choices:
             return False
-        self.attacker = rng.choice(moves)
-        # Capturing also works, but would blur the "escape" and "attack" motives.
-        self.safe = [s for s in sorted(reach('king', king, set()))
-                     if s != self.attacker and self.danger(s) is None]
-        return bool(self.safe)
+        self.attacker, safe = rng.choice(choices)
+        self.target = rng.choice(safe)
+        return True
 
     def danger(self, square):
-        """Why White's king can't move to square, or None if it is safe."""
-        if square not in reach('king', self.king, set()):
-            return 'the king moves only 1 square'
+        """(reason, trait) if White's king can't move to square, or None if it is safe."""
+        if square not in reach('king', self.king, ()):
+            return 'the king moves only 1 square', 'number'
         if square == self.knight:
-            return "White's own knight is there"
-        if square in reach('king', self.black_king, set()):
-            return "Black's king guards it"
+            return "White's own knight is there", 'guard'
+        if square in reach('king', self.black_king, ()):
+            return "Black's king guards it", 'guard'
         occupied = {square, self.black_king, self.knight, self.attacker}
         if square != self.attacker and square in reach(self.kind, self.attacker, occupied):
-            return "Black's {} still attacks it".format(self.kind)
+            return "Black's {} still attacks it".format(self.kind), 'line'
         return None
 
     def draw(self):
@@ -126,64 +159,82 @@ class Position:
 
 
 def make_quests(p, rng):
-    kind, king = p.kind, name(p.king)
+    kind, king, target = p.kind, name(p.king), name(p.target)
     start, end = name(p.attacker_from), name(p.attacker)
-    target = rng.choice(p.safe)
-    step = (target[0] - p.king[0], target[1] - p.king[1])
-    way = DIRECTIONS[step]
+    mover, first_from, first_to = p.first[0], name(p.first[1]), name(p.first[2])
+    way = DIRECTIONS[(p.target[0] - p.king[0], p.target[1] - p.king[1])]
     others = rng.sample([d for d in DIRECTIONS.values() if d != way], 3)
 
     unsafe = [s for s in SQUARES if s != p.king and p.danger(s)]
-    near = [s for s in unsafe if s in reach('king', p.king, set())]
+    near = [s for s in unsafe if s in reach('king', p.king, ())]
     far = [s for s in unsafe if s not in near
            and max(abs(s[0] - p.king[0]), abs(s[1] - p.king[1])) == 2]
     rng.shuffle(near)
     rng.shuffle(far)
-    bad_squares = (near + far)[:3]
 
-    how = 'Move the {}: {} {} to {}, {}'.format
+    if mover == 'knight':
+        idle = 'king'
+        opened = 'the knight was never on that line', 'line'
+        stepped = 'the king has not moved', 'record'
+    else:
+        idle = 'knight'
+        opened = 'the knight has not moved', 'record'
+        stepped = '{} was safe until Black moved'.format(king), 'line'
+    still = 'it has not moved', 'record'
+
+    how = 'Move the king: {} {} to {}, {}'.format
     escape = "to escape Black's {}".format(kind)
     return [
         Quest('When-What', 'What happened just before the king was attacked?',
               "Black's {} moved {} to {}".format(kind, start, end), {
-                  "White's knight moved {} to {}".format(name(p.knight_from), name(p.knight)):
-                      'that was turn 1, one turn earlier',
+                  "White's {} moved {} to {}".format(mover, first_from, first_to):
+                      ('that was turn 1, one turn earlier', 'order'),
                   "Black's {} moved {} to {}".format(kind, end, start):
-                      'that is the move in reverse',
-                  "White's king moved to {}".format(king): 'the king has not moved'}),
-        Quest('When-Who', 'Who acted first?', "White's knight", {
-            "Black's {}".format(kind): 'it acted on turn 2',
-            "White's king": 'it has not moved',
-            "Black's king": 'it has not moved'}),
+                      ('that is the move in reverse', 'direction'),
+                  "Black's king moved to {}".format(name(p.black_king)):
+                      ("Black's king has not moved", 'record')}),
+        Quest('When-Who', 'Who acted first, on turn 1?', "White's " + mover, {
+            "Black's " + kind: ('it acted on turn 2', 'order'),
+            "White's " + idle: still,
+            "Black's king": still}),
         Quest('Why-When', 'Why is the king attacked now, and not before?',
               'The {} reaches {} from {}, but could not from {}'.format(kind, king, end, start), {
-                  "White's knight moved out of the way": 'the knight was never on that line',
-                  'The king stepped into the attack': 'the king has not moved',
-                  'It was already attacked on turn 1': 'nothing attacked it on turn 1'}),
+                  "White's knight moved out of the way": opened,
+                  'The king stepped into the attack': stepped,
+                  'It was already attacked before Black moved':
+                      ('nothing attacked it at the end of turn 1', 'order')}),
         Quest('Why-Who', 'Whose motive explains the attack?',
               "Black's: to threaten White's king", {
-                  "White's: to threaten Black's king": "White does not attack Black's king",
-                  "White's: to give up its own king": 'White did not make the attacking move',
-                  "Black's: to protect White's king": 'the move attacks that king'}),
+                  "White's: to threaten Black's king":
+                      ('White did not make the attacking move', 'side'),
+                  "White's: to give up its own king":
+                      ('White did not make the attacking move', 'side'),
+                  "Black's: to protect White's king":
+                      ('the move attacks that king', 'purpose')}),
         Quest('Goal', 'What result does White need?', "White's king is no longer attacked", {
-            "Black's {} returns to {}".format(kind, start): "White can't make Black's moves",
-            "White's knight returns to {}".format(name(p.knight_from)):
-                'the king would still be attacked',
-            'Nothing changes': 'the king would still be attacked'}),
-        Quest('Plan', 'Which square is safe for the king?', name(target),
-              {name(s): p.danger(s) for s in bad_squares}),
-        Quest('Execute', 'Which way does the king move from {} to {}?'.format(king, name(target)),
-              '1 ' + way, {'1 ' + d: 'that does not lead to ' + name(target) for d in others}),
+            "Black's {} returns to {}".format(kind, start):
+                ("White can't make Black's moves", 'side'),
+            "White's knight stays on {}".format(name(p.knight)):
+                ('the king would still be attacked', 'purpose'),
+            "White's king stays on {}".format(king):
+                ('the king would still be attacked', 'purpose')}),
+        Quest('Plan', 'Which square is safe for the king?', target,
+              {name(s): p.danger(s) for s in (near + far)[:3]}),
+        Quest('Execute', 'Which way does the king move from {} to {}?'.format(king, target),
+              '1 ' + way,
+              {'1 ' + d: ('that does not lead to ' + target, 'direction') for d in others}),
         Quest('How', 'Which ruling joins the whole circuit?',
-              how('king', '1 square', way, name(target), escape), {
-                  how('king', '2 squares', way, name(target), escape): 'wrong number: a king moves 1',
-                  how('king', '1 square', others[0], name(target), escape): 'wrong direction',
-                  how('king', '1 square', way, name(target), "to attack Black's " + kind):
-                      'wrong reason: the goal was safety'}),
+              how('1 square', way, target, escape), {
+                  how('2 squares', way, target, escape):
+                      ('wrong number: a king moves 1', 'number'),
+                  how('1 square', others[0], target, escape):
+                      ('wrong direction', 'direction'),
+                  how('1 square', way, target, "to attack Black's " + kind):
+                      ('wrong reason: the goal was safety', 'purpose')}),
     ]
 
 
-def ask(quest, rng, auto):
+def ask(quest, rng, auto=False):
     """Repeat a quest until it is solved. Return True if the first answer was right."""
     options = [quest.right] + list(quest.wrong)
     rng.shuffle(options)
@@ -193,7 +244,7 @@ def ask(quest, rng, auto):
     if auto:
         for letter, option in zip('abcd', options):
             if option in quest.wrong:
-                print('     rule out {}: {}'.format(letter, quest.wrong[option]))
+                print('     rule out {}: {}'.format(letter, quest.wrong[option][0]))
         print('  => {}) {}'.format('abcd'[options.index(quest.right)], quest.right))
         return True
     first = True
@@ -208,34 +259,122 @@ def ask(quest, rng, auto):
         if choice == quest.right:
             print('  Correct.')
             return first
-        print('  Not that one: {}. Try again.'.format(quest.wrong[choice]))
+        print('  Not that one: {}. Try again.'.format(quest.wrong[choice][0]))
         first = False
+
+
+def play(rng, rounds, auto):
+    """Play linked rounds. A platelet, one extra quest, patches the most-missed cell."""
+    missed = {}
+    p = None
+    try:
+        for number in range(1, rounds + 1):
+            linked = p.follow(rng) if p else None
+            if p and not linked:
+                print('\nBlack has no new attack that fits, so a new board begins.')
+            p = linked or Position(rng)
+            show(p, 'Quest {}{}'.format(number, ' (continued)' if linked else ''))
+            for quest in make_quests(p, rng):
+                if not ask(quest, rng, auto):
+                    missed[quest.cell] = missed.get(quest.cell, 0) + 1
+            print('\nQuest solved: the king is safe on {}.'.format(name(p.target)))
+            if missed:
+                cell = max(missed, key=missed.get)
+                extra = Position(rng)
+                show(extra, 'Platelet quest: patching {}'.format(cell))
+                quest = next(q for q in make_quests(extra, rng) if q.cell == cell)
+                if ask(quest, rng):
+                    missed[cell] -= 1
+                    print('  Sealed one gap in {}.'.format(cell))
+                    if not missed[cell]:
+                        del missed[cell]
+    except (EOFError, KeyboardInterrupt):
+        print('\nStopped.')
+    if missed:
+        print('Practice next: ' + max(missed, key=missed.get))
+
+
+def show(p, title):
+    print('\n=== {} ===\n{}'.format(title, p.draw()))
+    print("  Turn 1: White's {} {} to {}".format(p.first[0], name(p.first[1]), name(p.first[2])))
+    print("  Turn 2: Black's {} {} to {}".format(p.kind, name(p.attacker_from), name(p.attacker)))
+    print("  Turn 3: White to move. The king on {} is attacked.".format(name(p.king)))
+
+
+def think(mind, quest, rng):
+    """One answer from a mind: a habit if it has one, otherwise its checks, then a guess."""
+    options = [quest.right] + list(quest.wrong)
+    rng.shuffle(options)
+    if 'first' in mind:
+        return options[0]
+    if 'longest' in mind:
+        return max(options, key=len)
+    return rng.choice([o for o in options
+                       if o == quest.right or quest.wrong[o][1] not in mind])
+
+
+def exam(mind, quests, rng):
+    """Share of quests a mind answers correctly."""
+    return sum(think(mind, q, rng) == q.right for q in quests) / len(quests)
+
+
+def evolve(rng, generations, size=12, keep=4, boards=10):
+    """Minds splinter by gaining or losing one trait, and the best solvers survive."""
+    genes = list(TRAITS) + list(HABITS)
+
+    def new_quests(count):
+        return [q for _ in range(count) for q in make_quests(Position(rng), rng)]
+
+    minds = [frozenset(rng.sample(genes, 2)) for _ in range(size)]
+    first = minds[0]
+    print('Each mind starts with 2 random traits. The best {} of {} survive.\n'.format(keep, size))
+    for generation in range(1, generations + 1):
+        quests = new_quests(boards)
+        scored = sorted(((exam(m, quests, rng), i, m) for i, m in enumerate(minds)),
+                        key=lambda entry: (-entry[0], entry[1]))
+        score, _, best = scored[0]
+        if generation == 1:
+            first = best
+        print('Generation {:>2}  {:>4.0%}  {}'.format(
+            generation, score, ' '.join(g for g in genes if g in best) or '(none)'))
+        parents = [m for _, _, m in scored[:keep]]
+        # A splinter copies a survivor and flips one trait.
+        minds = parents + [rng.choice(parents) ^ {rng.choice(genes)}
+                           for _ in range(size - keep)]
+
+    quests = new_quests(100)
+    print('\nFinal exam: {} new quests'.format(len(quests)))
+    for label, mind in [('Pure guessing', frozenset()),
+                        ('Best of generation 1', first),
+                        ('Best of generation {}'.format(generations), best)]:
+        print('  {:<24}{:>4.0%}'.format(label, exam(mind, quests, rng)))
+    print('\nTraits that survived:')
+    for gene in genes:
+        if gene in best:
+            print('  {:<10}{}'.format(gene, TRAITS.get(gene) or HABITS[gene]))
+    return best
+
+
+def positive(text):
+    number = int(text)
+    if number < 1:
+        raise argparse.ArgumentTypeError('must be 1 or more')
+    return number
 
 
 def main():
     parser = argparse.ArgumentParser(description='A circuit of self-generated quests.')
     parser.add_argument('--auto', action='store_true', help='let the circuit solve itself')
-    parser.add_argument('--rounds', type=int, default=1, help='number of rounds (default 1)')
-    parser.add_argument('--seed', type=int, help='repeat a particular set of rounds')
+    parser.add_argument('--rounds', type=positive, default=1, help='linked rounds (default 1)')
+    parser.add_argument('--evolve', type=positive, nargs='?', const=25, metavar='GENERATIONS',
+                        help='evolve minds that solve quests (default 25 generations)')
+    parser.add_argument('--seed', type=int, help='repeat a particular run')
     args = parser.parse_args()
     rng = random.Random(args.seed)
-    missed = {}
-    try:
-        for number in range(1, args.rounds + 1):
-            p = Position(rng)
-            print('\n=== Quest {} ===\n{}'.format(number, p.draw()))
-            print("  Turn 1: White's knight {} to {}".format(name(p.knight_from), name(p.knight)))
-            print("  Turn 2: Black's {} {} to {}".format(
-                p.kind, name(p.attacker_from), name(p.attacker)))
-            print("  Turn 3: White to move. The king on {} is attacked.".format(name(p.king)))
-            for quest in make_quests(p, rng):
-                if not ask(quest, rng, args.auto):
-                    missed[quest.cell] = missed.get(quest.cell, 0) + 1
-            print('\nQuest solved: the king is safe.')
-    except (EOFError, KeyboardInterrupt):
-        print('\nStopped.')
-    if missed:
-        print('Practice next: ' + max(missed, key=missed.get))
+    if args.evolve:
+        evolve(rng, args.evolve)
+    else:
+        play(rng, args.rounds, args.auto)
 
 
 if __name__ == '__main__':

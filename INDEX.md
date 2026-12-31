@@ -65,7 +65,7 @@ Locked-chess-official.io/
 
 | No. | File | Contents |
 | --- | --- | --- |
-| 3.1 | [cube_quest.py](cube_quest.py) | Generates chess positions and solves each through eight linked multiple-choice quests |
+| 3.1 | [cube_quest.py](cube_quest.py) | Generates linked chess positions, solves each through eight multiple-choice quests, and evolves the traits that solve them |
 
 ## A–Z
 
