@@ -17,17 +17,25 @@ coin removes every wrong option its trait can see. During a quest, type:
     smelt guard    turn ore into a Guard coin
     spend guard    use a Guard coin on this question
     craft guard    use Guard coins to raise the trait a level, for good
+    self           show your genotype
     use guard      use the trait's level, without spending a coin
 
 Levels cost 1, 2, then 3 coins. Level 1 counts the wrong options a trait can see,
 level 2 removes one of them, and level 3 removes them all. Levels 2 and 3 remove
 options once per round for each trait.
 
+Your genotype has one gene per trait, written as two letters such as Oo. The
+first is a capital once you have learned the trait by playing (7 of your last 8
+chances), and the second once you have crafted it. One capital is enough to
+carry the trait. Learned genes can be lost again.
+
     python cube_quest.py              play one round
     python cube_quest.py --rounds 5   play on; platelet quests patch the cells you miss
     python cube_quest.py --blocks     choose how to answer an attack, then weigh it up
     python cube_quest.py --auto       see each quest solved, with reasons
     python cube_quest.py --evolve     watch minds evolve the traits that solve quests
+    python cube_quest.py --self       show your genotype and what it can solve
+    python cube_quest.py --self --evolve   evolve minds that descend from you
     python cube_quest.py --seed 7     repeat a particular run
 """
 import argparse
@@ -76,6 +84,9 @@ RECIPES = {'order': {'mercury': 2, 'silver': 1}, 'record': {'nickel': 2, 'gold':
 # What each trait level does. Reaching level n costs n coins of that trait.
 LEVELS = ('not crafted', 'counts what it sees', 'removes one, once per round',
           'removes all it sees, once per round')
+
+# A gene is learned after HITS right answers in the last CHANCES that tested it.
+CHANCES, HITS = 8, 7
 
 # Ways to answer an attack: (argument for, argument against, question to ask).
 # These are opinions, so the game never scores them.
@@ -419,6 +430,7 @@ class Purse:
     def __init__(self, path):
         self.path = Path(path)
         self.ores, self.coins, self.levels = Counter(), Counter(), Counter()
+        self.genes = {}     # trait: recent results, such as '1101'
         self.used = set()   # traits that have removed options this round
         if not self.path.exists():
             return
@@ -433,6 +445,10 @@ class Purse:
                     if kind == 'levels' and count >= len(LEVELS):
                         raise ValueError(key)
                     store[key] = count
+            for trait, results in data.get('genes', {}).items():
+                if trait not in TRAITS or set(results) - set('01') or len(results) > CHANCES:
+                    raise ValueError(trait)
+                self.genes[trait] = str(results)
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             # Stop rather than overwrite a file that may not be ours.
             raise SystemExit('{} is not a readable purse. Move it, or choose another '
@@ -440,7 +456,7 @@ class Purse:
 
     def save(self):
         data = {'ores': dict(+self.ores), 'coins': dict(+self.coins),
-                'levels': dict(+self.levels)}
+                'levels': dict(+self.levels), 'genes': self.genes}
         draft = self.path.with_name(self.path.name + '.tmp')
         draft.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
         os.replace(draft, self.path)
@@ -449,6 +465,34 @@ class Purse:
         self.ores.update(ORES[cell])
         self.save()
         return ' + '.join('1 ' + ore for ore in ORES[cell])
+
+    def learned(self, trait):
+        return self.genes.get(trait, '').count('1') >= HITS
+
+    def carried(self):
+        """The traits this player carries, as a mind that can be tested or evolved."""
+        return frozenset(t for t in TRAITS if self.learned(t) or self.levels[t])
+
+    def genotype(self):
+        return ' '.join((t[0].upper() if self.learned(t) else t[0])
+                        + (t[0].upper() if self.levels[t] else t[0]) for t in TRAITS)
+
+    def record(self, quest, removed, chosen=None):
+        """Note what a first answer shows. Options removed by a coin or level don't count."""
+        if chosen:
+            tested, result = {quest.wrong[chosen][1]}, '0'
+        else:
+            tested = {trait for o, (_, trait) in quest.wrong.items() if o not in removed}
+            result = '1'
+        changes = []
+        for trait in sorted(tested):
+            before = self.learned(trait)
+            self.genes[trait] = (self.genes.get(trait, '') + result)[-CHANCES:]
+            if self.learned(trait) != before:
+                changes.append('  Gene {}: {}. You are now {}'.format(
+                    'lost' if before else 'learned', trait, self.genotype()))
+        self.save()
+        return changes
 
     def smelt(self, trait):
         recipe = RECIPES[trait]
@@ -499,6 +543,9 @@ def command(text, quest, options, removed, purse):
     trait = trait.strip()
     if text == 'purse':
         print(purse.show())
+        return True
+    if text == 'self':
+        print('  Your genotype: ' + purse.genotype())
         return True
     if verb not in ('smelt', 'spend', 'craft', 'use'):
         return False
@@ -566,11 +613,17 @@ def ask(quest, rng, auto=False, purse=None):
         if choice == quest.right:
             earned = purse.earn(quest.cell) if purse and first else ''
             print('  Correct.' + (' You collect ' + earned + '.' if earned else ''))
+            if purse and first:
+                for change in purse.record(quest, removed):
+                    print(change)
             return first
         if choice in removed:
             print('  That option has been ruled out.')
             continue
         print('  Not that one: {}. Try again.'.format(quest.wrong[choice][0]))
+        if purse and first:
+            for change in purse.record(quest, removed, choice):
+                print(change)
         first = False
 
 
@@ -639,18 +692,45 @@ def exam(mind, quests, rng):
     return sum(think(mind, q, rng) == q.right for q in quests) / len(quests)
 
 
-def evolve(rng, generations, size=12, keep=4, boards=10):
+def new_quests(rng, boards):
+    return [q for _ in range(boards) for q in make_quests(Position(rng), rng)]
+
+
+def show_self(purse, rng):
+    """Print the player's genotype and what a mind with those traits would score."""
+    mind = purse.carried()
+    print('Your genotype: {}\n'.format(purse.genotype()))
+    for trait, code in zip(TRAITS, purse.genotype().split()):
+        results = purse.genes.get(trait, '')
+        print('  {}  {:<10}{:<9}{:<9}{} right of last {}'.format(
+            code, trait, 'learned' if purse.learned(trait) else '-',
+            'crafted' if purse.levels[trait] else '-', results.count('1'), len(results)))
+    quests = new_quests(rng, 100)
+    score = exam(mind, quests, rng)
+    print('\nA mind with only these traits solves {:.0%} of {} new quests.'.format(
+        score, len(quests)))
+    missing = [t for t in TRAITS if t not in mind]
+    if missing:
+        best = max(missing, key=lambda t: exam(mind | {t}, quests, rng))
+        print('The gene that would help most next: {} ({}).'.format(best, TRAITS[best]))
+    else:
+        print('You carry every trait.')
+
+
+def evolve(rng, generations, ancestor=None, size=12, keep=4, boards=10):
     """Minds splinter by gaining or losing one trait, and the best solvers survive."""
     genes = list(TRAITS) + list(HABITS)
 
-    def new_quests(count):
-        return [q for _ in range(count) for q in make_quests(Position(rng), rng)]
-
-    minds = [frozenset(rng.sample(genes, 2)) for _ in range(size)]
+    if ancestor is None:
+        minds = [frozenset(rng.sample(genes, 2)) for _ in range(size)]
+        print('Each mind starts with 2 random traits.', end=' ')
+    else:
+        minds = [ancestor] + [ancestor ^ {rng.choice(genes)} for _ in range(size - 1)]
+        print('Every mind descends from you, with one trait changed.', end=' ')
     first = minds[0]
-    print('Each mind starts with 2 random traits. The best {} of {} survive.\n'.format(keep, size))
+    print('The best {} of {} survive.\n'.format(keep, size))
     for generation in range(1, generations + 1):
-        quests = new_quests(boards)
+        quests = new_quests(rng, boards)
         scored = sorted(((exam(m, quests, rng), i, m) for i, m in enumerate(minds)),
                         key=lambda entry: (-entry[0], entry[1]))
         score, _, best = scored[0]
@@ -663,9 +743,10 @@ def evolve(rng, generations, size=12, keep=4, boards=10):
         minds = parents + [rng.choice(parents) ^ {rng.choice(genes)}
                            for _ in range(size - keep)]
 
-    quests = new_quests(100)
+    quests = new_quests(rng, 100)
     print('\nFinal exam: {} new quests'.format(len(quests)))
-    for label, mind in [('Pure guessing', frozenset()),
+    you = [] if ancestor is None else [('Your genotype', ancestor)]
+    for label, mind in [('Pure guessing', frozenset())] + you + [
                         ('Best of generation 1', first),
                         ('Best of generation {}'.format(generations), best)]:
         print('  {:<24}{:>4.0%}'.format(label, exam(mind, quests, rng)))
@@ -689,15 +770,20 @@ def main():
     parser.add_argument('--rounds', type=positive, default=1, help='linked rounds (default 1)')
     parser.add_argument('--blocks', action='store_true',
                         help='rounds about ways to answer an attack')
+    parser.add_argument('--self', action='store_true', dest='own',
+                        help='show your genotype, or evolve from it with --evolve')
     parser.add_argument('--evolve', type=positive, nargs='?', const=25, metavar='GENERATIONS',
                         help='evolve minds that solve quests (default 25 generations)')
     parser.add_argument('--purse', default=str(Path.home() / '.cube_quest_purse.json'),
-                        help='file that keeps your ores, coins and levels (default %(default)s)')
+                        help='file that keeps your ores, coins, levels and genes '
+                             '(default %(default)s)')
     parser.add_argument('--seed', type=int, help='repeat a particular run')
     args = parser.parse_args()
     rng = random.Random(args.seed)
     if args.evolve:
-        evolve(rng, args.evolve)
+        evolve(rng, args.evolve, Purse(args.purse).carried() if args.own else None)
+    elif args.own:
+        show_self(Purse(args.purse), rng)
     else:
         play(rng, args.rounds, args.auto, None if args.auto else Purse(args.purse), args.blocks)
 
