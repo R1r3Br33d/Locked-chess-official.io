@@ -12,15 +12,17 @@ Locked-chess-official.io/
 │   ├── 1.1  EXCEPTION_EXPLAIN.md
 │   ├── 1.2  Help_in_main().md
 │   ├── 1.3  INDEX.md
-│   ├── 1.4  README.md
-│   └── 1.5  TREES.md
+│   ├── 1.4  PERIODIC_TABLE.md
+│   ├── 1.5  README.md
+│   └── 1.6  TREES.md
 ├── 2  Python package: locked_chess_game_module/
 │   ├── 2.1  __init__.py
 │   ├── 2.2  locked_chess_game_class.py
 │   └── 2.3  locked_chess_game_module.py
 ├── 3  Programs
 │   ├── 3.1  cube_quest.py
-│   └── 3.2  sentence_sorter.py
+│   ├── 3.2  inquiry_board.py
+│   └── 3.3  sentence_sorter.py
 ├── 4  English word types: english/
 │   ├── 4.1  adjectives/
 │   ├── 4.2  adverbs/
@@ -32,15 +34,17 @@ Locked-chess-official.io/
 │   ├── 4.8  pronouns/
 │   ├── 4.9  verbs/
 │   └── 4.10  README.md
-└── 5  Elemental English: elemental_english/
-    ├── 5.1  0_core/
-    ├── 5.2  1_gold_WHO/
-    ├── 5.3  2_nickel_WHAT/
-    ├── 5.4  3_mercury_WHEN/
-    ├── 5.5  4_titanium_WHERE/
-    ├── 5.6  5_silver_WHY/
-    ├── 5.7  6_tungsten_HOW/
-    └── 5.8  README.md
+├── 5  Elemental English: elemental_english/
+│   ├── 5.1  0_core/
+│   ├── 5.2  1_gold_WHO/
+│   ├── 5.3  2_nickel_WHAT/
+│   ├── 5.4  3_mercury_WHEN/
+│   ├── 5.5  4_titanium_WHERE/
+│   ├── 5.6  5_silver_WHY/
+│   ├── 5.7  6_tungsten_HOW/
+│   └── 5.8  README.md
+└── 6  Data
+    └── 6.1  elements.csv
 ```
 
 ## 1 Documentation
@@ -50,8 +54,9 @@ Locked-chess-official.io/
 | 1.1 | [EXCEPTION_EXPLAIN.md](EXCEPTION_EXPLAIN.md) | Exceptions the game can raise, and what each one means (English and Chinese) |
 | 1.2 | [Help_in_main().md](Help_in_main%28%29.md) | English translations of the text in the `main()` window, and how to use its controls |
 | 1.3 | [INDEX.md](INDEX.md) | This index |
-| 1.4 | [README.md](README.md) | Variables, functions, JSON format, game rules and installation (English and Chinese) |
-| 1.5 | [TREES.md](TREES.md) | The whole cube system as Mermaid trees: cube, 54 rules, grammar, quests, genes, commands and files |
+| 1.4 | [PERIODIC_TABLE.md](PERIODIC_TABLE.md) | All 118 elements at one unit each: weight in metric steps, and place on the cube |
+| 1.5 | [README.md](README.md) | Variables, functions, JSON format, game rules and installation (English and Chinese) |
+| 1.6 | [TREES.md](TREES.md) | The whole cube system as Mermaid trees: cube, 54 rules, grammar, quests, genes, commands, elements and files |
 
 ## 2 Python package
 
@@ -89,7 +94,8 @@ Locked-chess-official.io/
 | No. | File | Contents |
 | --- | --- | --- |
 | 3.1 | [cube_quest.py](cube_quest.py) | Generates linked chess positions, solves each through eight multiple-choice quests, evolves the traits that solve them, and rewards players with ores, trait coins, trait levels and a genotype of genes on paired-trait chromosomes that can be learned, altered or crossed, with a compass for the next step; `--blocks` adds rounds on five ways to face an attack, including guarding before it comes |
-| 3.2 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
+| 3.2 | [inquiry_board.py](inquiry_board.py) | Designs a small LED circuit and assembles it through ten task cards, each asking who, what, when, where, why or how |
+| 3.3 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
 
 ## 4 English word types
 
@@ -123,6 +129,12 @@ The same language arranged by the question each part answers.
 | 5.7 | [6_tungsten_HOW/](elemental_english/6_tungsten_HOW) | [verbs/action](elemental_english/6_tungsten_HOW/verbs/action.txt), [verbs/being](elemental_english/6_tungsten_HOW/verbs/being.txt), [verbs/helping](elemental_english/6_tungsten_HOW/verbs/helping.txt), [manner](elemental_english/6_tungsten_HOW/manner.txt), [joiners](elemental_english/6_tungsten_HOW/joiners.txt), [sentences/statement](elemental_english/6_tungsten_HOW/sentences/statement.txt), [sentences/question](elemental_english/6_tungsten_HOW/sentences/question.txt), [sentences/command](elemental_english/6_tungsten_HOW/sentences/command.txt), [sentences/exclamation](elemental_english/6_tungsten_HOW/sentences/exclamation.txt), [punctuation](elemental_english/6_tungsten_HOW/punctuation.txt) |
 | 5.8 | [README.md](elemental_english/README.md) | The full tree, and notes on the lists |
 
+## 6 Data
+
+| No. | File | Contents |
+| --- | --- | --- |
+| 6.1 | [elements.csv](elements.csv) | The periodic table as a spreadsheet file; `inquiry_board.py` reads it |
+
 ## A–Z
 
 | Name | No. |
@@ -139,11 +151,13 @@ The same language arranged by the question each part answers.
 | `conjunctions/` | 4.3 |
 | `cube_quest.py` | 3.1 |
 | `determiners/` | 4.4 |
+| `elements.csv` | 6.1 |
 | `EXCEPTION_EXPLAIN.md` | 1.1 |
 | `game_start()` | 2.2.1.1, 2.3.1 |
 | `Help_in_main().md` | 1.2 |
 | `INDEX.md` | 1.3 |
 | `__init__.py` | 2.1 |
+| `inquiry_board.py` | 3.2 |
 | `interjections/` | 4.5 |
 | `legal_operation()` | 2.2.1.2, 2.3.2 |
 | `loads_game(x)` | 2.2.1.3, 2.3.3 |
@@ -153,10 +167,11 @@ The same language arranged by the question each part answers.
 | `main()` | 2.2.2, 2.3.4 |
 | `nouns/` | 4.6 |
 | `operation(x)` | 2.2.1.4, 2.3.5 |
+| `PERIODIC_TABLE.md` | 1.4 |
 | `prepositions/` | 4.7 |
 | `pronouns/` | 4.8 |
-| `README.md` | 1.4, 4.10, 5.8 |
+| `README.md` | 1.5, 4.10, 5.8 |
 | `return_game()` | 2.2.1.5, 2.3.6 |
-| `sentence_sorter.py` | 3.2 |
-| `TREES.md` | 1.5 |
+| `sentence_sorter.py` | 3.3 |
+| `TREES.md` | 1.6 |
 | `verbs/` | 4.9 |

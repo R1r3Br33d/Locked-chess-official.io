@@ -13,9 +13,11 @@ The whole cube system as Mermaid diagrams, which GitHub draws on this page. Each
 - [9 Ores, coins and levels](#9-ores-coins-and-levels)
 - [10 Compass, cross and evolution](#10-compass-cross-and-evolution)
 - [11 Commands](#11-commands)
-- [12 Repository files](#12-repository-files)
-- [13 English word types](#13-english-word-types)
-- [14 Elemental English](#14-elemental-english)
+- [12 Inquiry board](#12-inquiry-board)
+- [13 Elements on the cube](#13-elements-on-the-cube)
+- [14 Repository files](#14-repository-files)
+- [15 English word types](#15-english-word-types)
+- [16 Elemental English](#16-elemental-english)
 
 ## 1 Whole system
 
@@ -32,42 +34,50 @@ flowchart LR
     n2 --> n4
     n5["3 time layers"]
     n2 --> n5
-    n6["Mind"]
-    n1 --> n6
-    n7["54 rules"]
-    n6 --> n7
-    n8["Reason splinter: 16 questions"]
-    n6 --> n8
-    n9["Ruling splinter: 12 questions"]
-    n6 --> n9
-    n10["Language"]
-    n1 --> n10
-    n11["Grammar: 6 questions"]
-    n10 --> n11
-    n12["english/: 9 word types"]
-    n10 --> n12
-    n13["elemental_english/: 7 folders"]
-    n10 --> n13
-    n14["sentence_sorter.py"]
-    n10 --> n14
-    n15["Cube Quest"]
-    n1 --> n15
-    n16["Circuit: 8 cells"]
-    n15 --> n16
-    n17["5 block behaviors"]
-    n15 --> n17
-    n18["8 traits, 4 chromosomes"]
-    n15 --> n18
-    n19["6 ores, 8 coins, 3 levels"]
-    n15 --> n19
-    n20["Compass, cross and evolution"]
-    n15 --> n20
-    n21["Locked Chess"]
-    n1 --> n21
-    n22["locked_chess_game_class.py"]
-    n21 --> n22
-    n23["locked_chess_game_module.py"]
-    n21 --> n23
+    n6["64 tags"]
+    n2 --> n6
+    n7["Mind"]
+    n1 --> n7
+    n8["54 rules"]
+    n7 --> n8
+    n9["Reason splinter: 16 questions"]
+    n7 --> n9
+    n10["Ruling splinter: 12 questions"]
+    n7 --> n10
+    n11["Language"]
+    n1 --> n11
+    n12["Grammar: 6 questions"]
+    n11 --> n12
+    n13["english/: 9 word types"]
+    n11 --> n13
+    n14["elemental_english/: 7 folders"]
+    n11 --> n14
+    n15["sentence_sorter.py"]
+    n11 --> n15
+    n16["Cube Quest"]
+    n1 --> n16
+    n17["Circuit: 8 cells"]
+    n16 --> n17
+    n18["5 block behaviors"]
+    n16 --> n18
+    n19["8 traits, 4 chromosomes"]
+    n16 --> n19
+    n20["6 ores, 8 coins, 3 levels"]
+    n16 --> n20
+    n21["Compass, cross and evolution"]
+    n16 --> n21
+    n22["Matter"]
+    n1 --> n22
+    n23["118 elements on the cube"]
+    n22 --> n23
+    n24["Inquiry board: 10 task cards"]
+    n22 --> n24
+    n25["Locked Chess"]
+    n1 --> n25
+    n26["locked_chess_game_class.py"]
+    n25 --> n26
+    n27["locked_chess_game_module.py"]
+    n25 --> n27
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -258,6 +268,62 @@ flowchart LR
     n12 --> n16
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
     classDef east fill:#f6d32d,stroke:#d9730d,color:#1a1a1a
+    classDef west fill:#274b8f,stroke:#800000,color:#ffffff
+```
+
+### 2.4 The 64 tags
+
+The larger cube has four layers of 16 small cubes, tagged like a chessboard. Layer 1 is A–D 1–4, layer 2 is E–H 1–4, layer 3 is A–D 5–8 and layer 4 is E–H 5–8.
+
+```mermaid
+flowchart LR
+    n1["4×4×4 cube: 64 tags"]:::core
+    n2["Up center (4)"]:::up
+    n1 --> n2
+    n3["B2 B3 C2 C3"]
+    n2 --> n3
+    n4["Down center (4)"]:::down
+    n1 --> n4
+    n5["F6 F7 G6 G7"]
+    n4 --> n5
+    n6["West center (4)"]:::west
+    n1 --> n6
+    n7["A6 A7 E2 E3"]
+    n6 --> n7
+    n8["East center (4)"]:::east
+    n1 --> n8
+    n9["D6 D7 H2 H3"]
+    n8 --> n9
+    n10["South center (4)"]:::south
+    n1 --> n10
+    n11["B5 C5 F1 G1"]
+    n10 --> n11
+    n12["North center (4)"]:::north
+    n1 --> n12
+    n13["B8 C8 F4 G4"]
+    n12 --> n13
+    n14["Corners (8)"]
+    n1 --> n14
+    n15["A1 A4 D1 D4 E5 E8 H5 H8"]
+    n14 --> n15
+    n16["Edges (24)"]
+    n1 --> n16
+    n17["A2 A3 A5 A8 B1 B4 C1 C4"]
+    n16 --> n17
+    n18["D2 D3 D5 D8 E1 E4 E6 E7"]
+    n16 --> n18
+    n19["F5 F8 G5 G8 H1 H4 H6 H7"]
+    n16 --> n19
+    n20["Node 0: hidden inside (8)"]
+    n1 --> n20
+    n21["B6 B7 C6 C7 F2 F3 G2 G3"]
+    n20 --> n21
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef down fill:#1e6b34,stroke:#7a4a21,color:#ffffff
+    classDef east fill:#f6d32d,stroke:#d9730d,color:#1a1a1a
+    classDef north fill:#b3261e,stroke:#ffffff,color:#ffffff
+    classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
     classDef west fill:#274b8f,stroke:#800000,color:#ffffff
 ```
 
@@ -459,7 +525,7 @@ flowchart LR
 
 ## 4 Grammar
 
-*Design: the word lists in trees 13 and 14 follow it, and the sentence sorter uses its six questions.*
+*Design: the word lists in trees 15 and 16 follow it, and the sentence sorter uses its six questions.*
 
 ```mermaid
 flowchart LR
@@ -1142,9 +1208,215 @@ flowchart LR
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
-## 12 Repository files
+## 12 Inquiry board
 
-The two English folders are drawn in trees 13 and 14.
+*Built: `python inquiry_board.py`*
+
+### 12.1 Task cards
+
+An arrow means the first card unlocks the second. Colors match the cube face of each question.
+
+```mermaid
+flowchart TD
+    n1["1 · Why: the resistor"]:::down
+    n2["2 · What: least resistance"]:::west
+    n3["3 · What: standard value"]:::west
+    n4["4 · What: color bands"]:::west
+    n5["5 · Who: eye protection"]:::up
+    n6["6 · When: fit the resistor"]:::south
+    n7["7 · Where: LED direction"]:::east
+    n8["8 · Where: capacitor direction"]:::east
+    n9["9 · When: connect the battery"]:::south
+    n10["10 · How: current to expect"]:::north
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    n4 --> n6
+    n5 --> n6
+    n6 --> n7
+    n6 --> n8
+    n7 --> n9
+    n8 --> n9
+    n9 --> n10
+    n11["Fits: resistor"]
+    n6 --> n11
+    n12["Fits: LED"]
+    n7 --> n12
+    n13["Fits: capacitor"]
+    n8 --> n13
+    n14["Fits: switch, battery"]
+    n9 --> n14
+    classDef down fill:#1e6b34,stroke:#7a4a21,color:#ffffff
+    classDef east fill:#f6d32d,stroke:#d9730d,color:#1a1a1a
+    classDef north fill:#b3261e,stroke:#ffffff,color:#ffffff
+    classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
+    classDef west fill:#274b8f,stroke:#800000,color:#ffffff
+```
+
+### 12.2 Parts
+
+The main element that does each part's job, and its place on the cube.
+
+```mermaid
+flowchart LR
+    n1["Electronic parts"]:::core
+    n2["Circuit board"]
+    n1 --> n2
+    n3["Copper (Cu) at E4"]
+    n2 --> n3
+    n4["Carries the current between parts"]
+    n3 --> n4
+    n5["Solder"]
+    n1 --> n5
+    n6["Tin (Sn) at F5"]
+    n5 --> n6
+    n7["Joins each part to the board"]
+    n6 --> n7
+    n8["Battery"]
+    n1 --> n8
+    n9["Zinc (Zn) at F4"]
+    n8 --> n9
+    n10["Gives up the electrons that flow"]
+    n9 --> n10
+    n11["Switch"]
+    n1 --> n11
+    n12["Silver (Ag) at C8"]
+    n11 --> n12
+    n13["Makes the contacts that open and close"]
+    n12 --> n13
+    n14["Resistor"]
+    n1 --> n14
+    n15["Carbon (C) at B2"]
+    n14 --> n15
+    n16["Limits the current"]
+    n15 --> n16
+    n17["Capacitor"]
+    n1 --> n17
+    n18["Aluminum (Al) at A4"]
+    n17 --> n18
+    n19["Stores a little charge"]
+    n18 --> n19
+    n20["LED"]
+    n1 --> n20
+    n21["Gallium (Ga) at G4"]
+    n20 --> n21
+    n22["Gives off the light"]
+    n21 --> n22
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+## 13 Elements on the cube
+
+One element in each place: 64 small cubes and 54 face squares make 118. The weights are in [PERIODIC_TABLE.md](PERIODIC_TABLE.md).
+
+```mermaid
+flowchart LR
+    n1["118 elements"]:::core
+    n2["64 small cubes"]
+    n1 --> n2
+    n3["Layer 1 (Up): elements 1–16"]
+    n2 --> n3
+    n4["A1 H, B1 He, C1 Li, D1 Be"]
+    n3 --> n4
+    n5["A2 B, B2 C, C2 N, D2 O"]
+    n3 --> n5
+    n6["A3 F, B3 Ne, C3 Na, D3 Mg"]
+    n3 --> n6
+    n7["A4 Al, B4 Si, C4 P, D4 S"]
+    n3 --> n7
+    n8["Layer 2: elements 17–32"]
+    n2 --> n8
+    n9["E1 Cl, F1 Ar, G1 K, H1 Ca"]
+    n8 --> n9
+    n10["E2 Sc, F2 Ti, G2 V, H2 Cr"]
+    n8 --> n10
+    n11["E3 Mn, F3 Fe, G3 Co, H3 Ni"]
+    n8 --> n11
+    n12["E4 Cu, F4 Zn, G4 Ga, H4 Ge"]
+    n8 --> n12
+    n13["Layer 3: elements 33–48"]
+    n2 --> n13
+    n14["A5 As, B5 Se, C5 Br, D5 Kr"]
+    n13 --> n14
+    n15["A6 Rb, B6 Sr, C6 Y, D6 Zr"]
+    n13 --> n15
+    n16["A7 Nb, B7 Mo, C7 Tc, D7 Ru"]
+    n13 --> n16
+    n17["A8 Rh, B8 Pd, C8 Ag, D8 Cd"]
+    n13 --> n17
+    n18["Layer 4 (Down): elements 49–64"]
+    n2 --> n18
+    n19["E5 In, F5 Sn, G5 Sb, H5 Te"]
+    n18 --> n19
+    n20["E6 I, F6 Xe, G6 Cs, H6 Ba"]
+    n18 --> n20
+    n21["E7 La, F7 Ce, G7 Pr, H7 Nd"]
+    n18 --> n21
+    n22["E8 Pm, F8 Sm, G8 Eu, H8 Gd"]
+    n18 --> n22
+    n23["54 face squares"]
+    n1 --> n23
+    n24["Up: elements 65–73"]:::up
+    n23 --> n24
+    n25["1 Tb, 2 Dy, 3 Ho"]
+    n24 --> n25
+    n26["4 Er, 5 Tm, 6 Yb"]
+    n24 --> n26
+    n27["7 Lu, 8 Hf, 9 Ta"]
+    n24 --> n27
+    n28["West: elements 74–82"]:::west
+    n23 --> n28
+    n29["1 W, 2 Re, 3 Os"]
+    n28 --> n29
+    n30["4 Ir, 5 Pt, 6 Au"]
+    n28 --> n30
+    n31["7 Hg, 8 Tl, 9 Pb"]
+    n28 --> n31
+    n32["South: elements 83–91"]:::south
+    n23 --> n32
+    n33["1 Bi, 2 Po, 3 At"]
+    n32 --> n33
+    n34["4 Rn, 5 Fr, 6 Ra"]
+    n32 --> n34
+    n35["7 Ac, 8 Th, 9 Pa"]
+    n32 --> n35
+    n36["East: elements 92–100"]:::east
+    n23 --> n36
+    n37["1 U, 2 Np, 3 Pu"]
+    n36 --> n37
+    n38["4 Am, 5 Cm, 6 Bk"]
+    n36 --> n38
+    n39["7 Cf, 8 Es, 9 Fm"]
+    n36 --> n39
+    n40["Down: elements 101–109"]:::down
+    n23 --> n40
+    n41["1 Md, 2 No, 3 Lr"]
+    n40 --> n41
+    n42["4 Rf, 5 Db, 6 Sg"]
+    n40 --> n42
+    n43["7 Bh, 8 Hs, 9 Mt"]
+    n40 --> n43
+    n44["North: elements 110–118"]:::north
+    n23 --> n44
+    n45["1 Ds, 2 Rg, 3 Cn"]
+    n44 --> n45
+    n46["4 Nh, 5 Fl, 6 Mc"]
+    n44 --> n46
+    n47["7 Lv, 8 Ts, 9 Og"]
+    n44 --> n47
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef down fill:#1e6b34,stroke:#7a4a21,color:#ffffff
+    classDef east fill:#f6d32d,stroke:#d9730d,color:#1a1a1a
+    classDef north fill:#b3261e,stroke:#ffffff,color:#ffffff
+    classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
+    classDef west fill:#274b8f,stroke:#800000,color:#ffffff
+```
+
+## 14 Repository files
+
+The two English folders are drawn in trees 15 and 16.
 
 ```mermaid
 flowchart LR
@@ -1163,22 +1435,28 @@ flowchart LR
     n4 --> n7
     n8["cube_quest.py"]
     n1 --> n8
-    n9["EXCEPTION_EXPLAIN.md"]
+    n9["elements.csv"]
     n1 --> n9
-    n10["Help_in_main().md"]
+    n10["EXCEPTION_EXPLAIN.md"]
     n1 --> n10
-    n11["INDEX.md"]
+    n11["Help_in_main().md"]
     n1 --> n11
-    n12["README.md"]
+    n12["INDEX.md"]
     n1 --> n12
-    n13["sentence_sorter.py"]
+    n13["inquiry_board.py"]
     n1 --> n13
-    n14["TREES.md"]
+    n14["PERIODIC_TABLE.md"]
     n1 --> n14
+    n15["README.md"]
+    n1 --> n15
+    n16["sentence_sorter.py"]
+    n1 --> n16
+    n17["TREES.md"]
+    n1 --> n17
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
-## 13 English word types
+## 15 English word types
 
 Words sorted by what they are. Each `.txt` file is one word list.
 
@@ -1308,7 +1586,7 @@ flowchart LR
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
-## 14 Elemental English
+## 16 Elemental English
 
 The same language sorted by the question it answers. Colors match the cube faces.
 
