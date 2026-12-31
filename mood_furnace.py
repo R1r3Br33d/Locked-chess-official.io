@@ -24,6 +24,7 @@ You can also travel to an emotion you choose. Each step has three stages:
     python mood_furnace.py --road               travel to an emotion you have not found
     python mood_furnace.py --timer              let the clock fill a set in 30 minutes
     python mood_furnace.py --timer 30           run the clock for 30 seconds, or one coin
+    python mood_furnace.py --lithium            burn 1 lithium to fill a set in 15 minutes
     python mood_furnace.py --auto               watch a random mix (the coin is not kept)
     python mood_furnace.py --road --auto        watch the furnace find its own way
     python mood_furnace.py --craft              turn full sets of coins into blobs
@@ -36,6 +37,7 @@ toward a full set of 1800: five coins of each of the twelve emotions, at 30 a co
 A full set crafts into a blob, and 8 blobs set into lithium: 1440 elements in all.
 On the timer one point is one second. Its smallest part is a bite, which is one atto,
 or .000000000000000001. A bite is a bit, and 8 bites are a chew, which is a byte.
+Lithium runs the timer at double speed, two points a second, for one full set.
 The moods are rules of this game, not facts about the elements.
 """
 import argparse
@@ -58,6 +60,7 @@ SET = 5                 # coins of each emotion in a full set, which is worth 18
 BLOBS = 8               # blobs in one lithium
 BITES, CHEW = 10 ** 18, 8    # bites in one point, and bites in a chew
 DAY = 86400             # seconds, the longest the timer runs
+BOOST = 2               # points a second on lithium
 LOOK = 20               # elements to look through for three paths
 LIMIT = 440             # grams; about half of all possible mixes are lighter
 OTHER_SPELLINGS = {'aluminium': 'aluminum', 'caesium': 'cesium', 'sulphur': 'sulfur'}
@@ -355,17 +358,28 @@ def clock(seconds):
     return '{:02}:{:02}:{:02}'.format(seconds // 3600, seconds // 60 % 60, seconds % 60)
 
 
-def bites(seconds, size=1):
-    """How many bites are in a time, or how many pieces of size bites, in words."""
-    return in_words(seconds * BITES // size) or '0'
+def bites(points, size=1, speed=1):
+    """How many bites of time some points take, or how many pieces of size bites, in words."""
+    return in_words(points * BITES // size // speed) or '0'
 
 
-def run_timer(length, elements, rng, purse=None):
-    """Feed the furnace an element every WORTH seconds, aiming for the emotions with the
-    fewest coins, so that a set fills evenly."""
-    print('One point is one second: an element every {}, a coin every {}, a full set in {}.'.format(
-        WORTH, FULL, clock(len(EMOTIONS) * SET * FULL)))
-    print('Running for {}. Press Ctrl+C to stop.\n'.format(clock(length)), flush=True)
+def run_lithium(elements, rng, purse):
+    """Burn 1 lithium to run the timer at double speed for one full set."""
+    if not purse.burn():
+        print('You have no lithium. {} full sets of mood coins craft into 1.'.format(BLOBS))
+        show_crafts(purse)
+        return
+    print('1 lithium burned. It lasts for one full set, and stopping early won\'t bring it back.')
+    run_timer(len(EMOTIONS) * SET * FULL, elements, rng, purse, BOOST)
+
+
+def run_timer(length, elements, rng, purse=None, speed=1):
+    """Feed the furnace an element every WORTH points, aiming for the emotions with the fewest
+    coins, so that a set fills evenly. The length is in points, at speed points a second."""
+    print('{}: an element every {}, a coin every {}, a full set in {}.'.format(
+        'One point is one second' if speed == 1 else '{} points a second'.format(speed),
+        WORTH // speed, FULL // speed, clock(len(EMOTIONS) * SET * FULL // speed)))
+    print('Running for {}. Press Ctrl+C to stop.\n'.format(clock(length // speed)), flush=True)
     furnace, made, mix, passed = Furnace(), Counter(), (), 0
     live = sys.stdout.isatty()
     start = time.monotonic()
@@ -374,9 +388,10 @@ def run_timer(length, elements, rng, purse=None):
             width = shutil.get_terminal_size().columns - 1
             if live:
                 print('\r' + '{}  next in {:>2}  {} chews'.format(
-                    clock(passed), WORTH - passed % WORTH, bites(passed, CHEW)
+                    clock(passed // speed), -(-(WORTH - passed % WORTH) // speed),
+                    bites(passed, CHEW, speed)
                     )[:width].ljust(width), end='', flush=True)
-            time.sleep(max(0, start + passed + 1 - time.monotonic()))
+            time.sleep(max(0, start + (passed + 1) / speed - time.monotonic()))
             passed += 1
             if passed % WORTH:
                 continue
@@ -387,7 +402,7 @@ def run_timer(length, elements, rng, purse=None):
                                elements, rng)
             element = mix[len(furnace.mix)]
             _, emotion = furnace.send(element)
-            text = '{}  {:<14}{} of {}'.format(clock(passed), element.name,
+            text = '{}  {:<14}{} of {}'.format(clock(passed // speed), element.name,
                                              furnace.heat or FULL, FULL)
             if emotion:
                 made[emotion] += 1
@@ -398,7 +413,7 @@ def run_timer(length, elements, rng, purse=None):
     except KeyboardInterrupt:
         print('\nStopped.')
     print('\nTIME  {}: {} bites, or {} chews'.format(
-        clock(passed), bites(passed), bites(passed, CHEW)))
+        clock(passed // speed), bites(passed, 1, speed), bites(passed, CHEW, speed)))
     print('  Elements: {}. Coins: {}.'.format(passed // WORTH, sum(made.values())))
     if furnace.mix:
         print('  The {} left in the furnace made no coin.'.format(
@@ -468,6 +483,8 @@ def main():
     parser.add_argument('--timer', nargs='?', type=int, const=len(EMOTIONS) * SET * FULL,
                         metavar='SECONDS', help='let the clock feed the furnace '
                                                 '(default %(const)s seconds, a full set)')
+    parser.add_argument('--lithium', action='store_true',
+                        help='burn 1 lithium to run the timer at double speed for a full set')
     parser.add_argument('--auto', action='store_true',
                         help='let the furnace choose, without keeping the coin')
     parser.add_argument('--craft', action='store_true',
@@ -491,8 +508,10 @@ def main():
     if args.moods or args.craft:
         (craft if args.craft else show_moods)(Purse(args.purse))
         return
-    if bool(args.road) + bool(args.elements) + (args.timer is not None) > 1:
-        parser.error('use only one of these: three elements, --road or --timer')
+    if bool(args.road) + bool(args.elements) + (args.timer is not None) + args.lithium > 1:
+        parser.error('use only one of these: three elements, --road, --timer or --lithium')
+    if args.lithium and args.auto:
+        parser.error('--auto keeps no coins, so it would waste the lithium')
     if args.timer is not None and not 1 <= args.timer <= DAY:
         parser.error('the timer runs for 1 to {} seconds'.format(DAY))
     elements, rng = load_elements(), random.Random(args.seed)
@@ -505,6 +524,8 @@ def main():
     try:
         if args.timer:
             run_timer(args.timer, elements, rng, purse)
+        elif args.lithium:
+            run_lithium(elements, rng, purse)
         elif args.road:
             new = [e for e in EMOTIONS if not (purse and purse.moods[e])]
             goal = rng.choice(new or EMOTIONS) if args.road == 'new' else args.road

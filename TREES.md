@@ -21,6 +21,8 @@ The whole cube system as Mermaid diagrams, which GitHub draws on this page. Each
 - [17 Repository files](#17-repository-files)
 - [18 English word types](#18-english-word-types)
 - [19 Elemental English](#19-elemental-english)
+- [20 Switchboard](#20-switchboard)
+- [21 Merkle tree](#21-merkle-tree)
 
 ## 1 Whole system
 
@@ -109,18 +111,26 @@ flowchart LR
     n36 --> n40
     n41["Craft: blobs and lithium"]
     n36 --> n41
-    n42["Atomic May"]
+    n42["Switchboard"]
     n1 --> n42
-    n43["Chat app with cube recall"]
+    n43["11 programs, one purse"]
     n42 --> n43
-    n44["5 roots, 12 traits"]
+    n44["16 wires"]
     n42 --> n44
-    n45["Locked Chess"]
-    n1 --> n45
-    n46["locked_chess_game_class.py"]
-    n45 --> n46
-    n47["locked_chess_game_module.py"]
-    n45 --> n47
+    n45["Merkle tree: one root for every file"]
+    n42 --> n45
+    n46["Atomic May"]
+    n1 --> n46
+    n47["Chat app with cube recall"]
+    n46 --> n47
+    n48["5 roots, 12 traits"]
+    n46 --> n48
+    n49["Locked Chess"]
+    n1 --> n49
+    n50["locked_chess_game_class.py"]
+    n49 --> n50
+    n51["locked_chess_game_module.py"]
+    n49 --> n51
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -1549,7 +1559,7 @@ flowchart LR
 
 ### 12.1 Task cards
 
-An arrow means the first card unlocks the second. Colors match the cube face of each question.
+An arrow means the first card unlocks the second. Colors match the cube face of each question, and a right first answer pays 1 ore of that face's metal.
 
 ```mermaid
 flowchart TD
@@ -1983,9 +1993,9 @@ flowchart TD
 
 ### 15.5 Blobs and lithium
 
-*Built: `python mood_furnace.py --craft`*
+*Built: `python mood_furnace.py --craft`, then `--lithium`*
 
-Crafting uses only full sets, so spare coins stay in the purse.
+Crafting uses only full sets, so spare coins stay in the purse. Burning a lithium runs the timer at double speed for one full set.
 
 ```mermaid
 flowchart TD
@@ -1994,6 +2004,8 @@ flowchart TD
     n1 -->|"60 coins, or 180 elements"| n2
     n3["Lithium"]
     n2 -->|"8 blobs, or 1,440 elements"| n3
+    n4["Full set in 15 minutes, not 30"]
+    n3 -->|"burn 1 with --lithium"| n4
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -2180,28 +2192,32 @@ flowchart LR
     n1 --> n34
     n35["logic_gates.py"]
     n1 --> n35
-    n36["mood_furnace.py"]
+    n36["merkle_tree.py"]
     n1 --> n36
-    n37["operations.py"]
+    n37["mood_furnace.py"]
     n1 --> n37
-    n38["PERIODIC_TABLE.md"]
+    n38["operations.py"]
     n1 --> n38
-    n39["rawling_mates.py"]
+    n39["PERIODIC_TABLE.md"]
     n1 --> n39
-    n40["README.md"]
+    n40["rawling_mates.py"]
     n1 --> n40
-    n41["REASONING.md"]
+    n41["README.md"]
     n1 --> n41
-    n42["sentence_sorter.py"]
+    n42["REASONING.md"]
     n1 --> n42
-    n43["TREES.md"]
+    n43["sentence_sorter.py"]
     n1 --> n43
-    n44["word_class.py"]
+    n44["switchboard.py"]
     n1 --> n44
-    n45["word_engine.py"]
+    n45["TREES.md"]
     n1 --> n45
-    n46["word_garden.py"]
+    n46["word_class.py"]
     n1 --> n46
+    n47["word_engine.py"]
+    n1 --> n47
+    n48["word_garden.py"]
+    n1 --> n48
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -2469,4 +2485,78 @@ flowchart LR
     classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
     classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
     classDef west fill:#274b8f,stroke:#800000,color:#ffffff
+```
+
+## 20 Switchboard
+
+*Built: `python switchboard.py`, or `--wires` for this list.*
+
+Blue programs earn ore, green ones grow something, and black ones are tools. Logic Gates and the Merkle Tree start from the board but need nothing from the others.
+
+```mermaid
+flowchart LR
+    n1["Purse"]:::core
+    n2["Cube Quest"]:::up
+    n3["Inquiry Board"]:::up
+    n4["Operations"]:::up
+    n5["Rawling Mates"]:::up
+    n6["Word Class"]:::up
+    n7["Mood Furnace"]:::leaf
+    n8["Word Garden"]:::leaf
+    n9["Logic Gates"]:::south
+    n10["Merkle Tree"]:::south
+    n11["Sentence Sorter"]:::south
+    n12["Word Engine"]:::south
+    n2 -->|"ore"| n1
+    n3 -->|"ore"| n1
+    n4 -->|"ore"| n1
+    n5 -->|"ore"| n1
+    n6 -->|"ore"| n1
+    n1 -->|"ore"| n2
+    n2 -->|"trait coins, levels and genes"| n1
+    n1 -->|"ore"| n8
+    n8 -->|"leaves and trait coins"| n1
+    n7 -->|"mood coins, blobs and lithium"| n1
+    n1 -->|"lithium, to run the timer faster"| n7
+    n4 -->|"sums"| n7
+    n11 -->|"word lists"| n12
+    n11 -->|"word lists"| n6
+    n12 -->|"word parts"| n6
+    n12 -->|"trees"| n8
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
+    classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
+```
+
+## 21 Merkle tree
+
+*Built: `python merkle_tree.py crane lift laugh family wacky --prove lift`*
+
+Each box above the leaves is the fingerprint of the two below it. To prove the blue leaf is in the tree, you need only the three tan fingerprints. `--seal` grows a tree like this from every program and word list, and `--check` shows which have changed.
+
+```mermaid
+flowchart TD
+    n1["Root 8fecf9e4"]:::core
+    n2["Branch 392b2009"]:::bark
+    n1 --> n2
+    n3["Branch b4d7d298"]:::bark
+    n2 --> n3
+    n4["Leaf 5322301d: crane"]:::branch
+    n3 --> n4
+    n5["Leaf e33c0801: lift"]:::up
+    n3 --> n5
+    n6["Branch 86cb00c7"]:::branch
+    n2 --> n6
+    n7["Leaf c9239a89: laugh"]:::leaf
+    n6 --> n7
+    n8["Leaf 68c9b78d: family"]:::leaf
+    n6 --> n8
+    n9["Leaf 065bb98f: wacky"]:::branch
+    n1 --> n9
+    classDef bark fill:#7a4a21,stroke:#3b2411,color:#ffffff
+    classDef branch fill:#a8743f,stroke:#5c3a18,color:#1a1a1a
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
 ```

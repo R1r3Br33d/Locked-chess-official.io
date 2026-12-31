@@ -121,6 +121,9 @@ FLAKES = ('chunks', 'grains', 'fines', 'dust')
 LIFTABLE = tuple(ORES) + CLASSES + FLAKES
 DEEPEST = 5     # how far a missed question can sink
 CRAFTS = ('blob', 'lithium')    # what the furnace makes from full sets of mood coins
+# The metal each question pays, from the faces of the cube.
+ASKS = {'Who': 'gold', 'What': 'nickel', 'When': 'mercury', 'Where': 'titanium',
+        'Why': 'silver', 'How': 'tungsten'}
 PURSE_FILE = Path.home() / '.cube_quest_purse.json'
 
 # A gene is learned after HITS right answers in the last CHANCES that tested it.
@@ -690,6 +693,15 @@ class Purse:
         self.load()
         self.ores[metal] += 1
         self.write()
+
+    def burn(self):
+        """Use up 1 lithium. Return False if there is none."""
+        self.load()
+        if not self.crafts['lithium']:
+            return False
+        self.crafts['lithium'] -= 1
+        self.write()
+        return True
 
     def sink(self, name):
         """Lower a missed name in LIFTABLE by one level."""

@@ -24,13 +24,15 @@ Locked-chess-official.io/
 │   ├── 3.1  cube_quest.py
 │   ├── 3.2  inquiry_board.py
 │   ├── 3.3  logic_gates.py
-│   ├── 3.4  mood_furnace.py
-│   ├── 3.5  operations.py
-│   ├── 3.6  rawling_mates.py
-│   ├── 3.7  sentence_sorter.py
-│   ├── 3.8  word_class.py
-│   ├── 3.9  word_engine.py
-│   └── 3.10 word_garden.py
+│   ├── 3.4  merkle_tree.py
+│   ├── 3.5  mood_furnace.py
+│   ├── 3.6  operations.py
+│   ├── 3.7  rawling_mates.py
+│   ├── 3.8  sentence_sorter.py
+│   ├── 3.9  switchboard.py
+│   ├── 3.10 word_class.py
+│   ├── 3.11 word_engine.py
+│   └── 3.12 word_garden.py
 ├── 4  English word types: english/
 │   ├── 4.1  adjectives/
 │   ├── 4.2  adverbs/
@@ -112,15 +114,17 @@ Locked-chess-official.io/
 | No. | File | Contents |
 | --- | --- | --- |
 | 3.1 | [cube_quest.py](cube_quest.py) | Generates linked chess positions, solves each through eight multiple-choice quests, evolves the traits that solve them, and rewards players with ores, trait coins, trait levels and a genotype of genes on paired-trait chromosomes that can be learned, altered or crossed, with a compass for the next step and `--distribution` for what the purse holds; `--crane` lifts the questions you have missed; `--blocks` adds rounds on five ways to face an attack, including guarding before it comes |
-| 3.2 | [inquiry_board.py](inquiry_board.py) | Designs a small LED circuit and assembles it through ten task cards, each asking who, what, when, where, why or how |
+| 3.2 | [inquiry_board.py](inquiry_board.py) | Designs a small LED circuit and assembles it through ten task cards, each asking who, what, when, where, why or how, and pays ore for right first answers |
 | 3.3 | [logic_gates.py](logic_gates.py) | Turns a thought in plain words into logic gates, a truth table and a flowchart, and checks whether reasons lead to a ruling |
-| 3.4 | [mood_furnace.py](mood_furnace.py) | Smelts three elements through a wired circuit into a mood, an emotion and a mood coin; `--road` travels to a chosen emotion by path, trail and road, `--timer` fills a set by the clock, and `--craft` turns full sets into blobs and lithium; `--year` shares a year out among the elements |
-| 3.5 | [operations.py](operations.py) | Works out + * % / - step by step, as operation, procedure, action and task, with up to 18 decimals, pi, and metric steps from milli to atto |
-| 3.6 | [rawling_mates.py](rawling_mates.py) | Pairs flakes of ore, from .001 to .999 or finer, with the mate that makes 1 whole ore, with an abacus to show how; `--sift` sorts flakes by size on a sift screen, and `--crane` lifts the sizes you have missed |
-| 3.7 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
-| 3.8 | [word_class.py](word_class.py) | Names the class of any word, such as noun or verb, and sets a quiz on all nine; `--crane` lifts the classes you have missed |
-| 3.9 | [word_engine.py](word_engine.py) | Builds words from a prefix, a root and a suffix with the spelling changes between them, and takes words apart; `--tree` draws a word's roots, trunk, branches, twigs, leaves and veins |
-| 3.10 | [word_garden.py](word_garden.py) | Grows those word trees leaf by leaf, spending the ore in the purse; a full tree drops a trait coin |
+| 3.4 | [merkle_tree.py](merkle_tree.py) | Joins fingerprints into one root, as a Merkle tree, and proves one leaf is in it; `--seal` and `--check` show which programs and word lists have changed |
+| 3.5 | [mood_furnace.py](mood_furnace.py) | Smelts three elements through a wired circuit into a mood, an emotion and a mood coin; `--road` travels to a chosen emotion by path, trail and road, `--timer` fills a set by the clock, `--lithium` does it at double speed, and `--craft` turns full sets into blobs and lithium; `--year` shares a year out among the elements |
+| 3.6 | [operations.py](operations.py) | Works out + * % / - step by step, as operation, procedure, action and task, with up to 18 decimals, pi, and metric steps from milli to atto; its five word tasks pay tungsten |
+| 3.7 | [rawling_mates.py](rawling_mates.py) | Pairs flakes of ore, from .001 to .999 or finer, with the mate that makes 1 whole ore, with an abacus to show how; `--sift` sorts flakes by size on a sift screen, and `--crane` lifts the sizes you have missed |
+| 3.8 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
+| 3.9 | [switchboard.py](switchboard.py) | Wires every program together: starts any of them from one board, with one purse, and shows what each has waiting; `--wires` lists what flows between them |
+| 3.10 | [word_class.py](word_class.py) | Names the class of any word, such as noun or verb, and sets a quiz on all nine; `--crane` lifts the classes you have missed |
+| 3.11 | [word_engine.py](word_engine.py) | Builds words from a prefix, a root and a suffix with the spelling changes between them, and takes words apart; `--tree` draws a word's roots, trunk, branches, twigs, leaves and veins |
+| 3.12 | [word_garden.py](word_garden.py) | Grows those word trees leaf by leaf, spending the ore in the purse; a full tree drops a trait coin |
 
 ## 4 English word types
 
@@ -231,10 +235,11 @@ A desktop chat app built with Electron.
 | `main.js` | 7.5 |
 | `map-word-groups.js` | 7.3.3 |
 | `memory-etcher.js` | 7.3.4 |
-| `mood_furnace.py` | 3.4 |
+| `merkle_tree.py` | 3.4 |
+| `mood_furnace.py` | 3.5 |
 | `nouns/` | 4.6 |
 | `operation(x)` | 2.2.1.4, 2.3.5 |
-| `operations.py` | 3.5 |
+| `operations.py` | 3.6 |
 | `package.json` | 7.6 |
 | `PERIODIC_TABLE.md` | 1.4 |
 | `preload.js` | 7.7 |
@@ -242,18 +247,19 @@ A desktop chat app built with Electron.
 | `prompt-theory-foresight.js` | 7.3.5 |
 | `pronouns/` | 4.8 |
 | `psfs-core.js` | 7.3.6 |
-| `rawling_mates.py` | 3.6 |
+| `rawling_mates.py` | 3.7 |
 | `reaction-trigger-gate.js` | 7.3.7 |
 | `README.md` | 1.5, 4.10, 5.8, 7.8 |
 | `REASONING.md` | 1.6 |
 | `return_game()` | 2.2.1.5, 2.3.6 |
-| `sentence_sorter.py` | 3.7 |
+| `sentence_sorter.py` | 3.8 |
 | `subconscious-monologue.js` | 7.3.8 |
+| `switchboard.py` | 3.9 |
 | `trait-tree-registry.js` | 7.3.9 |
 | `TREES.md` | 1.7 |
 | `verbs/` | 4.9 |
 | `verify-ledger.js` | 7.3.10 |
 | `wiki-corpus-ingestor.js` | 7.3.11 |
-| `word_class.py` | 3.8 |
-| `word_engine.py` | 3.9 |
-| `word_garden.py` | 3.10 |
+| `word_class.py` | 3.10 |
+| `word_engine.py` | 3.11 |
+| `word_garden.py` | 3.12 |

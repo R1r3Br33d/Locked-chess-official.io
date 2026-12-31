@@ -9,6 +9,9 @@ is the finished answer.
     python operations.py              solve five tasks, one for each operation
     python operations.py --seed 7     repeat a particular set of tasks
 
+A task that is right first time pays 1 tungsten, the metal for How. It goes in the same purse
+as Cube Quest.
+
 Numbers run from 0 up to 12 digits, with up to 18 more after a decimal point. You can
 write pi for a number. milli, micro, nano, pico, femto and atto each take one small part
 of a number: a thousandth, a millionth, and so on down to a quintillionth.
@@ -18,6 +21,8 @@ import csv
 import random
 import re
 from pathlib import Path
+
+from cube_quest import ASKS, PURSE_FILE, Purse
 
 DIGITS, SMALLEST = 12, 18    # the most digits a number has before and after its point
 DECIMALS = 4                 # how many decimals a division works out
@@ -253,7 +258,7 @@ def read(prompt):
     return answer
 
 
-def play(rng):
+def play(rng, purse=None):
     with open(Path(__file__).with_name('elements.csv'), encoding='utf-8', newline='') as f:
         elements = [row['name'].lower() for row in csv.DictReader(f)]
     print('Five tasks, one for each operation. Type q to quit.')
@@ -274,6 +279,9 @@ def play(rng):
             reply = read('  {} {} {} = '.format(a, symbol, b))
             if reply == answer:
                 print('  Right.')
+                if first and purse:
+                    purse.gain(ASKS['How'])
+                    print('  You collect 1 {}.'.format(ASKS['How']))
             else:
                 first = False
                 print('  Not quite. Here is how it works:')
@@ -287,10 +295,12 @@ def play(rng):
 def main():
     parser = argparse.ArgumentParser(description='Work out + * %% / - one step at a time.')
     parser.add_argument('sum', nargs='*', help='a sum in quotes, such as "118 / 10" or "micro(pi)"')
+    parser.add_argument('--purse', default=str(PURSE_FILE),
+                        help='file that keeps your ore (default %(default)s)')
     parser.add_argument('--seed', type=int, help='repeat a particular set of tasks')
     args = parser.parse_args()
     if not args.sum:
-        play(random.Random(args.seed))
+        play(random.Random(args.seed), Purse(args.purse))
         return
     text = ' '.join(args.sum).strip().lower()
     part = re.fullmatch(r'({})\s*\(\s*(\S+)\s*\)'.format('|'.join(METRIC)), text)

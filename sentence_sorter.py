@@ -362,11 +362,11 @@ def main():
     if len(sys.argv) > 1:
         report(sorter, ' '.join(sys.argv[1:]))
         return
-    print('Type a sentence, or press Enter to stop.')
+    print('Type a sentence, or q to quit.')
     try:
         while True:
             sentence = input('> ').strip()
-            if not sentence:
+            if sentence.lower() in ('', 'q'):
                 return
             report(sorter, sentence)
     except (EOFError, KeyboardInterrupt):

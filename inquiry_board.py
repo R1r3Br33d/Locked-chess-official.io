@@ -9,6 +9,9 @@ the task and fits its part. Some cards stay locked until others are done.
     python inquiry_board.py --auto     see every task answered, with reasons
     python inquiry_board.py --seed 7   repeat a particular circuit
 
+A right first answer pays 1 ore of the metal for its question, such as gold for Who. The ore
+goes in the same purse as Cube Quest.
+
 The numbers are worked out for each circuit with Ohm's law. LED voltages are
 typical values, so check the data sheet of a real part before you build.
 """
@@ -17,6 +20,8 @@ import csv
 import random
 from collections import namedtuple
 from pathlib import Path
+
+from cube_quest import ASKS, PURSE_FILE, Purse
 
 BATTERIES = {3: 'two AA cells', 4.5: 'three AA cells', 6: 'four AA cells',
              9: 'one 9 V block', 12: 'eight AA cells'}
@@ -229,7 +234,7 @@ def read(prompt):
     return answer
 
 
-def play(rng, auto):
+def play(rng, auto, purse=None):
     c = Circuit(rng)
     cards = make_cards(c, rng)
     done, firsts = set(), 0
@@ -250,7 +255,12 @@ def play(rng, auto):
                         print('  That card is not open.')
                         continue
                     number = int(answer) - 1
-            firsts += ask(cards[number], rng, auto)
+            first = ask(cards[number], rng, auto)
+            firsts += first
+            if first and purse and not auto:
+                ore = ASKS[cards[number].asks]
+                purse.gain(ore)
+                print('  You collect 1 {}.'.format(ore))
             done.add(number)
         show_board(c, cards, done)
         print('\nAssembled: the {} LED is lit.'.format(c.color))
@@ -263,9 +273,11 @@ def play(rng, auto):
 def main():
     parser = argparse.ArgumentParser(description='Assemble a circuit by answering questions.')
     parser.add_argument('--auto', action='store_true', help='let the board answer itself')
+    parser.add_argument('--purse', default=str(PURSE_FILE),
+                        help='file that keeps your ore (default %(default)s)')
     parser.add_argument('--seed', type=int, help='repeat a particular circuit')
     args = parser.parse_args()
-    play(random.Random(args.seed), args.auto)
+    play(random.Random(args.seed), args.auto, None if args.auto else Purse(args.purse))
 
 
 if __name__ == '__main__':
