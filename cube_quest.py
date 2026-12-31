@@ -45,6 +45,7 @@ carry, and how well a mind with those traits solves each cell.
     python cube_quest.py --evolve     watch minds evolve the traits that solve quests
     python cube_quest.py --self       show your chromosomes, genes and phenotype
     python cube_quest.py --compass    see your next step: see, test, earn or check
+    python cube_quest.py --cross      breed with a random partner, or with another purse file
     python cube_quest.py --learn line practise one gene until you learn it
     python cube_quest.py --alter line see what changing a gene would do (nothing is saved)
     python cube_quest.py --self --evolve   evolve minds that descend from you
@@ -52,6 +53,7 @@ carry, and how well a mind with those traits solves each cell.
 """
 import argparse
 import copy
+import itertools
 import json
 import os
 import random
@@ -439,6 +441,19 @@ def _how_quest(kind, target, way, other, rng):
         ruling(one, two): (false[one][1], one)})
 
 
+def write_gene(trait, first, second):
+    return ''.join(trait[0].upper() if trait in strand else trait[0]
+                   for strand in (first, second))
+
+
+def write_genotype(first, second):
+    """Two strands as genes, with = joining the pairs that are bonded."""
+    return '  '.join(
+        ('=' if set(traits) <= first | second else '-').join(
+            write_gene(t, first, second) for t in traits)
+        for traits in PAIRS.values())
+
+
 class Purse:
     """Ores, trait coins and trait levels, saved to a file after every change."""
 
@@ -488,16 +503,19 @@ class Purse:
         """The traits this player carries, as a mind that can be tested or evolved."""
         return frozenset(t for t in TRAITS if self.learned(t) or self.levels[t])
 
+    def strands(self):
+        """The learned strand and the crafted strand, each as a set of capital genes."""
+        return (frozenset(t for t in TRAITS if self.learned(t)),
+                frozenset(t for t in TRAITS if self.levels[t]))
+
     def gene(self, trait):
-        low, high = trait[0], trait[0].upper()
-        return (high if self.learned(trait) else low) + (high if self.levels[trait] else low)
+        return write_gene(trait, *self.strands())
 
     def bonded(self, pair):
         return set(PAIRS[pair]) <= self.carried()
 
     def genotype(self):
-        return '  '.join(('=' if self.bonded(pair) else '-').join(map(self.gene, traits))
-                         for pair, traits in PAIRS.items())
+        return write_genotype(*self.strands())
 
     def record(self, quest, removed, chosen=None):
         """Note what a first answer shows. Options removed by a coin or level don't count."""
@@ -881,6 +899,65 @@ def compass(purse):
         print('Then: python cube_quest.py ' + steps['S'][2])
 
 
+def cross(you, partner):
+    """The four children of two parents, keyed by compass diagonal.
+
+    Your strands lie north and south, your partner's east and west. Each child
+    takes one strand from each parent.
+    """
+    north, south = you
+    east, west = partner
+    return {'NW': (north, west), 'NE': (north, east), 'SW': (south, west), 'SE': (south, east)}
+
+
+def mixed_children(you, partner):
+    """Every child possible when each chromosome is passed on separately."""
+    children = set()
+    for picks in itertools.product(range(2), repeat=2 * len(PAIRS)):
+        child = []
+        for parent, choice in ((you, picks[:len(PAIRS)]), (partner, picks[len(PAIRS):])):
+            child.append(frozenset(t for traits, side in zip(PAIRS.values(), choice)
+                                   for t in traits if t in parent[side]))
+        children.add(tuple(child))
+    return children
+
+
+def show_cross(you, partner, partner_name):
+    """Print a cross on the compass. Saves nothing."""
+    quests = new_quests(random.Random(0), 200)
+    known = {}
+
+    def score(strands):
+        mind = strands[0] | strands[1]
+        if mind not in known:
+            known[mind] = odds(mind, quests)
+        return known[mind]
+
+    children = cross(you, partner)
+    label = {point: '{} {:.0%}'.format(point, score(child)) for point, child in children.items()}
+    print("""
+    {NW:>8}   N   {NE}
+             \\  |  /
+          W --  x  -- E
+             /  |  \\
+    {SW:>8}   S   {SE}
+""".format(**label))
+    print('PARENTS')
+    for who, strands, points in (('you', you, 'N learned, S crafted'),
+                                 (partner_name, partner, 'E and W')):
+        print('  {}  {:>4.0%}  {} ({})'.format(
+            write_genotype(*strands), score(strands), who, points))
+    print('\nCHILDREN')
+    for point, child in children.items():
+        print('  {}  {:>4.0%}  {} ({} + {})'.format(
+            write_genotype(*child), score(child), point, point[0], point[1]))
+    mixed = mixed_children(you, partner)
+    best = max(sorted(mixed, key=lambda c: write_genotype(*c)), key=score)
+    print('\nBEST POSSIBLE CHILD, if each chromosome is passed on separately')
+    print('  {}  {:>4.0%}'.format(write_genotype(*best), score(best)))
+    print('\nThis is only a test: no purse has changed.')
+
+
 def evolve(rng, generations, ancestor=None, size=12, keep=4, boards=10):
     """Minds splinter by gaining or losing one trait, and the best solvers survive."""
     genes = list(TRAITS) + list(HABITS)
@@ -938,6 +1015,8 @@ def main():
                         help='show your chromosomes, genes and phenotype, '
                              'or evolve from them with --evolve')
     parser.add_argument('--compass', action='store_true', help='show your next step')
+    parser.add_argument('--cross', nargs='?', const='', metavar='PURSE',
+                        help='breed with another purse file (default: a random partner)')
     parser.add_argument('--learn', nargs='?', const='next', choices=['next'] + list(TRAITS),
                         metavar='TRAIT', help='practise one gene (default: the most useful)')
     parser.add_argument('--alter', nargs='+', choices=list(TRAITS) + list(PAIRS),
@@ -952,6 +1031,13 @@ def main():
     rng = random.Random(args.seed)
     if args.compass:
         compass(Purse(args.purse))
+    elif args.cross is not None:
+        if args.cross and not Path(args.cross).exists():
+            parser.error('no purse file at ' + args.cross)
+        partner = Purse(args.cross).strands() if args.cross else tuple(
+            frozenset(t for t in TRAITS if rng.random() < 0.5) for _ in range(2))
+        show_cross(Purse(args.purse).strands(), partner,
+                   'partner' if args.cross else 'random partner')
     elif args.learn:
         practise(Purse(args.purse), args.learn, rng)
     elif args.alter:
