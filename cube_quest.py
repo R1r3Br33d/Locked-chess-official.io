@@ -103,6 +103,12 @@ LEVELS = ('not crafted', 'counts what it sees', 'removes one, once per round',
 PAIRS = {'history': ('order', 'record'), 'movement': ('direction', 'number'),
          'threat': ('line', 'guard'), 'will': ('side', 'purpose')}
 
+# Emotions by mood. mood_furnace.py smelts these coins, and the purse keeps them.
+MOODS = {'bright': ('excited', 'happy'), 'steady': ('brave', 'calm', 'proud'),
+         'tense': ('afraid', 'angry', 'nervous'), 'low': ('bored', 'lonely', 'sad', 'tired')}
+EMOTIONS = tuple(emotion for emotions in MOODS.values() for emotion in emotions)
+PURSE_FILE = Path.home() / '.cube_quest_purse.json'
+
 # A gene is learned after HITS right answers in the last CHANCES that tested it.
 CHANCES, HITS = 8, 7
 
@@ -595,11 +601,12 @@ def write_genotype(first, second):
 
 
 class Purse:
-    """Ores, trait coins and trait levels, saved to a file after every change."""
+    """Ores, trait coins, levels, genes and mood coins, saved to a file after every change."""
 
     def __init__(self, path):
         self.path = Path(path)
         self.ores, self.coins, self.levels = Counter(), Counter(), Counter()
+        self.moods = Counter()  # mood coins by emotion
         self.genes = {}     # trait: recent results, such as '1101'
         self.used = set()   # traits and pairs that have removed options this round
         if not self.path.exists():
@@ -607,8 +614,10 @@ class Purse:
         try:
             data = json.loads(self.path.read_text(encoding='utf-8'))
             data.setdefault('levels', {})   # purses saved before levels existed
+            data.setdefault('moods', {})    # or before mood coins
             for kind, names, store in (('ores', METALS, self.ores), ('coins', TRAITS, self.coins),
-                                       ('levels', TRAITS, self.levels)):
+                                       ('levels', TRAITS, self.levels),
+                                       ('moods', EMOTIONS, self.moods)):
                 for key, count in data[kind].items():
                     if key not in names or type(count) is not int or count < 0:
                         raise ValueError(key)
@@ -626,7 +635,7 @@ class Purse:
 
     def save(self):
         data = {'ores': dict(+self.ores), 'coins': dict(+self.coins),
-                'levels': dict(+self.levels), 'genes': self.genes}
+                'levels': dict(+self.levels), 'moods': dict(+self.moods), 'genes': self.genes}
         draft = self.path.with_name(self.path.name + '.tmp')
         draft.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
         os.replace(draft, self.path)
@@ -635,6 +644,10 @@ class Purse:
         self.ores.update(ORES[cell])
         self.save()
         return ' + '.join('1 ' + ore for ore in ORES[cell])
+
+    def feel(self, emotion):
+        self.moods[emotion] += 1
+        self.save()
 
     def learned(self, trait):
         return self.genes.get(trait, '').count('1') >= HITS
@@ -714,6 +727,9 @@ class Purse:
                 trait, self.levels[trait], self.coins[trait],
                 ' ' if self.coins[trait] == 1 else 's', cost,
                 '<- ready to smelt' if trait in self.ready() else '').rstrip())
+        if +self.moods:
+            lines.append('  Moods: ' + ', '.join(
+                '{} {}'.format(self.moods[e], e) for e in EMOTIONS if self.moods[e]))
         return '\n'.join(lines)
 
 
@@ -1170,7 +1186,7 @@ def main():
                         metavar='TRAIT', help='test flipping traits or pairs, without saving')
     parser.add_argument('--evolve', type=positive, nargs='?', const=25, metavar='GENERATIONS',
                         help='evolve minds that solve quests (default 25 generations)')
-    parser.add_argument('--purse', default=str(Path.home() / '.cube_quest_purse.json'),
+    parser.add_argument('--purse', default=str(PURSE_FILE),
                         help='file that keeps your ores, coins, levels and genes '
                              '(default %(default)s)')
     parser.add_argument('--seed', type=int, help='repeat a particular run')
