@@ -30,6 +30,7 @@ COMPONENTS = (
     Component('EARN ORE', 'Word Class', 'word_class.py', True, 'name the class of a word'),
     Component('GROW', 'Mood Furnace', 'mood_furnace.py', True, 'smelt elements into moods'),
     Component('GROW', 'Word Garden', 'word_garden.py', True, 'grow word trees from ore'),
+    Component('TOOLS', 'Letter Faces', 'letter_faces.py', False, 'spell words on the cube'),
     Component('TOOLS', 'Logic Gates', 'logic_gates.py', False, 'test a thought or an argument'),
     Component('TOOLS', 'Merkle Tree', 'merkle_tree.py', False, 'join fingerprints into a root'),
     Component('TOOLS', 'Sentence Sorter', 'sentence_sorter.py', False, 'sort who, what and when'),

@@ -41,96 +41,98 @@ flowchart LR
     n2 --> n5
     n6["64 tags"]
     n2 --> n6
-    n7["Mind"]
-    n1 --> n7
-    n8["54 rules"]
-    n7 --> n8
-    n9["Reason splinter: 16 questions"]
-    n7 --> n9
-    n10["Ruling splinter: 12 questions"]
-    n7 --> n10
-    n11["Language"]
-    n1 --> n11
-    n12["Grammar: 6 questions"]
-    n11 --> n12
-    n13["english/: 9 word types"]
-    n11 --> n13
-    n14["elemental_english/: 7 folders"]
-    n11 --> n14
-    n15["sentence_sorter.py"]
-    n11 --> n15
-    n16["word_engine.py: 28 prefixes, 26 suffixes"]
-    n11 --> n16
-    n17["Word trees: 367 trunks"]
-    n11 --> n17
-    n18["Word garden: grown from ore"]
-    n11 --> n18
-    n19["Rawling mates: flakes that make 1"]
-    n11 --> n19
-    n20["Word class: 9 classes"]
-    n11 --> n20
-    n21["Reasoning"]
-    n1 --> n21
-    n22["logic_gates.py: 8 gates"]
-    n21 --> n22
-    n23["REASONING.md: 7 flowcharts"]
-    n21 --> n23
-    n24["Cube Quest"]
-    n1 --> n24
-    n25["Circuit: 8 cells"]
-    n24 --> n25
-    n26["5 block behaviors"]
-    n24 --> n26
-    n27["8 traits, 4 chromosomes"]
-    n24 --> n27
-    n28["6 ores, 8 coins, 3 levels"]
-    n24 --> n28
-    n29["Compass, cross and evolution"]
-    n24 --> n29
-    n30["Matter"]
-    n1 --> n30
-    n31["118 elements on the cube"]
-    n30 --> n31
-    n32["Inquiry board: 10 task cards"]
-    n30 --> n32
-    n33["Operations"]
-    n1 --> n33
-    n34["Five symbols: + * % / -"]
-    n33 --> n34
-    n35["Operation, procedure, action, task"]
-    n33 --> n35
-    n36["Mood Furnace"]
-    n1 --> n36
-    n37["Wired parts: function to coin"]
-    n36 --> n37
-    n38["4 moods, 12 emotions"]
-    n36 --> n38
-    n39["Path, trail, road"]
-    n36 --> n39
-    n40["Timer: bites and chews"]
-    n36 --> n40
-    n41["Craft: blobs and lithium"]
-    n36 --> n41
-    n42["Switchboard"]
-    n1 --> n42
-    n43["11 programs, one purse"]
-    n42 --> n43
-    n44["16 wires"]
-    n42 --> n44
-    n45["Merkle tree: one root for every file"]
-    n42 --> n45
-    n46["Atomic May"]
-    n1 --> n46
-    n47["Chat app with cube recall"]
-    n46 --> n47
-    n48["5 roots, 12 traits"]
-    n46 --> n48
-    n49["Locked Chess"]
-    n1 --> n49
-    n50["locked_chess_game_class.py"]
-    n49 --> n50
-    n51["locked_chess_game_module.py"]
-    n49 --> n51
+    n7["Letter faces: 18 letters"]
+    n2 --> n7
+    n8["Mind"]
+    n1 --> n8
+    n9["54 rules"]
+    n8 --> n9
+    n10["Reason splinter: 16 questions"]
+    n8 --> n10
+    n11["Ruling splinter: 12 questions"]
+    n8 --> n11
+    n12["Language"]
+    n1 --> n12
+    n13["Grammar: 6 questions"]
+    n12 --> n13
+    n14["english/: 9 word types"]
+    n12 --> n14
+    n15["elemental_english/: 7 folders"]
+    n12 --> n15
+    n16["sentence_sorter.py"]
+    n12 --> n16
+    n17["word_engine.py: 28 prefixes, 26 suffixes"]
+    n12 --> n17
+    n18["Word trees: 367 trunks"]
+    n12 --> n18
+    n19["Word garden: grown from ore"]
+    n12 --> n19
+    n20["Rawling mates: flakes that make 1"]
+    n12 --> n20
+    n21["Word class: 9 classes"]
+    n12 --> n21
+    n22["Reasoning"]
+    n1 --> n22
+    n23["logic_gates.py: 8 gates"]
+    n22 --> n23
+    n24["REASONING.md: 7 flowcharts"]
+    n22 --> n24
+    n25["Cube Quest"]
+    n1 --> n25
+    n26["Circuit: 8 cells"]
+    n25 --> n26
+    n27["5 block behaviors"]
+    n25 --> n27
+    n28["8 traits, 4 chromosomes"]
+    n25 --> n28
+    n29["6 ores, 8 coins, 3 levels"]
+    n25 --> n29
+    n30["Compass, cross and evolution"]
+    n25 --> n30
+    n31["Matter"]
+    n1 --> n31
+    n32["118 elements on the cube"]
+    n31 --> n32
+    n33["Inquiry board: 10 task cards"]
+    n31 --> n33
+    n34["Operations"]
+    n1 --> n34
+    n35["Five symbols: + * % / -"]
+    n34 --> n35
+    n36["Operation, procedure, action, task"]
+    n34 --> n36
+    n37["Mood Furnace"]
+    n1 --> n37
+    n38["Wired parts: function to coin"]
+    n37 --> n38
+    n39["4 moods, 12 emotions"]
+    n37 --> n39
+    n40["Path, trail, road"]
+    n37 --> n40
+    n41["Timer: bites and chews"]
+    n37 --> n41
+    n42["Craft: blobs and lithium"]
+    n37 --> n42
+    n43["Switchboard"]
+    n1 --> n43
+    n44["12 programs, one purse"]
+    n43 --> n44
+    n45["16 wires"]
+    n43 --> n45
+    n46["Merkle tree: one root for every file"]
+    n43 --> n46
+    n47["Atomic May"]
+    n1 --> n47
+    n48["Chat app with cube recall"]
+    n47 --> n48
+    n49["5 roots, 12 traits"]
+    n47 --> n49
+    n50["Locked Chess"]
+    n1 --> n50
+    n51["locked_chess_game_class.py"]
+    n50 --> n51
+    n52["locked_chess_game_module.py"]
+    n50 --> n52
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -378,6 +380,82 @@ flowchart LR
     classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
     classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
     classDef west fill:#274b8f,stroke:#800000,color:#ffffff
+```
+
+### 2.5 Letter faces
+
+*Built: `python letter_faces.py crane`*
+
+Two faces hold the letters a to r. A letter's place in the alphabet and its number make 10, so each number has one letter on each face. The letter j is the turn: it would be 0, and has 9 instead. The letters s to z are not placed yet.
+
+```mermaid
+flowchart LR
+    n1["First face: place + number = 10"]:::core
+    n2["a9"]
+    n1 --> n2
+    n3["Number 9"]
+    n2 --> n3
+    n4["j9"]
+    n3 --> n4
+    n5["b8"]
+    n1 --> n5
+    n6["Number 8"]
+    n5 --> n6
+    n7["r8"]
+    n6 --> n7
+    n8["c7"]
+    n1 --> n8
+    n9["Number 7"]
+    n8 --> n9
+    n10["q7"]
+    n9 --> n10
+    n11["d6"]
+    n1 --> n11
+    n12["Number 6"]
+    n11 --> n12
+    n13["p6"]
+    n12 --> n13
+    n14["e5"]
+    n1 --> n14
+    n15["Number 5"]
+    n14 --> n15
+    n16["o5"]
+    n15 --> n16
+    n17["f4"]
+    n1 --> n17
+    n18["Number 4"]
+    n17 --> n18
+    n19["n4"]
+    n18 --> n19
+    n20["g3"]
+    n1 --> n20
+    n21["Number 3"]
+    n20 --> n21
+    n22["m3"]
+    n21 --> n22
+    n23["h2"]
+    n1 --> n23
+    n24["Number 2"]
+    n23 --> n24
+    n25["l2"]
+    n24 --> n25
+    n26["i1"]
+    n1 --> n26
+    n27["Number 1"]
+    n26 --> n27
+    n28["k1"]
+    n27 --> n28
+    n29["Second face: place - number = 10"]:::core
+    n4 -->|"the turn"| n29
+    n7 --> n29
+    n10 --> n29
+    n13 --> n29
+    n16 --> n29
+    n19 --> n29
+    n22 --> n29
+    n25 --> n29
+    n28 --> n29
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
 ## 3 Mind: the 54 rules
@@ -2196,34 +2274,36 @@ flowchart LR
     n1 --> n35
     n36["inquiry_board.py"]
     n1 --> n36
-    n37["logic_gates.py"]
+    n37["letter_faces.py"]
     n1 --> n37
-    n38["merkle_tree.py"]
+    n38["logic_gates.py"]
     n1 --> n38
-    n39["mood_furnace.py"]
+    n39["merkle_tree.py"]
     n1 --> n39
-    n40["operations.py"]
+    n40["mood_furnace.py"]
     n1 --> n40
-    n41["PERIODIC_TABLE.md"]
+    n41["operations.py"]
     n1 --> n41
-    n42["rawling_mates.py"]
+    n42["PERIODIC_TABLE.md"]
     n1 --> n42
-    n43["README.md"]
+    n43["rawling_mates.py"]
     n1 --> n43
-    n44["REASONING.md"]
+    n44["README.md"]
     n1 --> n44
-    n45["sentence_sorter.py"]
+    n45["REASONING.md"]
     n1 --> n45
-    n46["switchboard.py"]
+    n46["sentence_sorter.py"]
     n1 --> n46
-    n47["TREES.md"]
+    n47["switchboard.py"]
     n1 --> n47
-    n48["word_class.py"]
+    n48["TREES.md"]
     n1 --> n48
-    n49["word_engine.py"]
+    n49["word_class.py"]
     n1 --> n49
-    n50["word_garden.py"]
+    n50["word_engine.py"]
     n1 --> n50
+    n51["word_garden.py"]
+    n1 --> n51
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -2497,7 +2577,7 @@ flowchart LR
 
 *Built: `python switchboard.py`, or `--wires` for this list.*
 
-Blue programs earn ore, green ones grow something, and black ones are tools. Logic Gates and the Merkle Tree start from the board but need nothing from the others.
+Blue programs earn ore, green ones grow something, and black ones are tools. Letter Faces, Logic Gates and the Merkle Tree start from the board but need nothing from the others.
 
 ```mermaid
 flowchart LR
@@ -2509,10 +2589,11 @@ flowchart LR
     n6["Word Class"]:::up
     n7["Mood Furnace"]:::leaf
     n8["Word Garden"]:::leaf
-    n9["Logic Gates"]:::south
-    n10["Merkle Tree"]:::south
-    n11["Sentence Sorter"]:::south
-    n12["Word Engine"]:::south
+    n9["Letter Faces"]:::south
+    n10["Logic Gates"]:::south
+    n11["Merkle Tree"]:::south
+    n12["Sentence Sorter"]:::south
+    n13["Word Engine"]:::south
     n2 -->|"ore"| n1
     n3 -->|"ore"| n1
     n4 -->|"ore"| n1
@@ -2525,10 +2606,10 @@ flowchart LR
     n7 -->|"mood coins, blobs and lithium"| n1
     n1 -->|"lithium, to run the timer faster"| n7
     n4 -->|"sums"| n7
-    n11 -->|"word lists"| n12
-    n11 -->|"word lists"| n6
-    n12 -->|"word parts"| n6
-    n12 -->|"trees"| n8
+    n12 -->|"word lists"| n13
+    n12 -->|"word lists"| n6
+    n13 -->|"word parts"| n6
+    n13 -->|"trees"| n8
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
     classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
     classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
