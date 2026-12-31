@@ -16,6 +16,12 @@ coin removes every wrong option its trait can see. During a quest, type:
     purse          show ores, coins and recipes
     smelt guard    turn ore into a Guard coin
     spend guard    use a Guard coin on this question
+    craft guard    use Guard coins to raise the trait a level, for good
+    use guard      use the trait's level, without spending a coin
+
+Levels cost 1, 2, then 3 coins. Level 1 counts the wrong options a trait can see,
+level 2 removes one of them, and level 3 removes them all. Levels 2 and 3 remove
+options once per round for each trait.
 
     python cube_quest.py              play one round
     python cube_quest.py --rounds 5   play on; platelet quests patch the cells you miss
@@ -64,6 +70,10 @@ RECIPES = {'order': {'mercury': 2, 'silver': 1}, 'record': {'nickel': 2, 'gold':
            'direction': {'titanium': 2, 'nickel': 1}, 'number': {'tungsten': 2, 'nickel': 1},
            'line': {'titanium': 2, 'tungsten': 1}, 'guard': {'tungsten': 3},
            'side': {'gold': 2, 'mercury': 1}, 'purpose': {'silver': 2, 'gold': 1}}
+
+# What each trait level does. Reaching level n costs n coins of that trait.
+LEVELS = ('not crafted', 'counts what it sees', 'removes one, once per round',
+          'removes all it sees, once per round')
 
 # wrong maps each wrong option to (the reason it is ruled out, the trait that sees it).
 Quest = namedtuple('Quest', 'cell question right wrong')
@@ -256,18 +266,23 @@ def make_quests(p, rng):
 
 
 class Purse:
-    """Ores and trait coins, saved to a file after every change."""
+    """Ores, trait coins and trait levels, saved to a file after every change."""
 
     def __init__(self, path):
         self.path = Path(path)
-        self.ores, self.coins = Counter(), Counter()
+        self.ores, self.coins, self.levels = Counter(), Counter(), Counter()
+        self.used = set()   # traits that have removed options this round
         if not self.path.exists():
             return
         try:
             data = json.loads(self.path.read_text(encoding='utf-8'))
-            for kind, names, store in (('ores', METALS, self.ores), ('coins', TRAITS, self.coins)):
+            data.setdefault('levels', {})   # purses saved before levels existed
+            for kind, names, store in (('ores', METALS, self.ores), ('coins', TRAITS, self.coins),
+                                       ('levels', TRAITS, self.levels)):
                 for key, count in data[kind].items():
                     if key not in names or type(count) is not int or count < 0:
+                        raise ValueError(key)
+                    if kind == 'levels' and count >= len(LEVELS):
                         raise ValueError(key)
                     store[key] = count
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
@@ -276,7 +291,8 @@ class Purse:
                              'file with --purse.'.format(self.path))
 
     def save(self):
-        data = {'ores': dict(+self.ores), 'coins': dict(+self.coins)}
+        data = {'ores': dict(+self.ores), 'coins': dict(+self.coins),
+                'levels': dict(+self.levels)}
         draft = self.path.with_name(self.path.name + '.tmp')
         draft.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
         os.replace(draft, self.path)
@@ -298,6 +314,18 @@ class Purse:
         self.save()
         return 'Smelted 1 {} coin. It can {}.'.format(trait, TRAITS[trait])
 
+    def craft(self, trait):
+        level = self.levels[trait] + 1
+        if level == len(LEVELS):
+            return '{} is already at the top level.'.format(trait)
+        if self.coins[trait] < level:
+            return 'Level {} needs {} {} coin{}: you have {}.'.format(
+                level, level, trait, '' if level == 1 else 's', self.coins[trait])
+        self.coins[trait] -= level
+        self.levels[trait] = level
+        self.save()
+        return '{} is now level {}: {}.'.format(trait, level, LEVELS[level])
+
     def spend(self, trait):
         self.coins[trait] -= 1
         self.save()
@@ -310,8 +338,9 @@ class Purse:
         lines = ['  Ores:  ' + ', '.join('{} {}'.format(self.ores[m], m) for m in METALS)]
         for trait, recipe in RECIPES.items():
             cost = ' + '.join('{} {}'.format(n, ore) for ore, n in recipe.items())
-            lines.append('  {:<10}{} coin{}  {:<24}{}'.format(
-                trait, self.coins[trait], ' ' if self.coins[trait] == 1 else 's', cost,
+            lines.append('  {:<10}level {}  {} coin{}  {:<24}{}'.format(
+                trait, self.levels[trait], self.coins[trait],
+                ' ' if self.coins[trait] == 1 else 's', cost,
                 '<- ready to smelt' if trait in self.ready() else '').rstrip())
         return '\n'.join(lines)
 
@@ -323,25 +352,41 @@ def command(text, quest, options, removed, purse):
     if text == 'purse':
         print(purse.show())
         return True
-    if verb not in ('smelt', 'spend'):
+    if verb not in ('smelt', 'spend', 'craft', 'use'):
         return False
     if trait not in TRAITS:
-        print('  Choose a coin: ' + ', '.join(TRAITS))
+        print('  Choose a trait: ' + ', '.join(TRAITS))
     elif verb == 'smelt':
         print('  ' + purse.smelt(trait))
-    elif not purse.coins[trait]:
+    elif verb == 'craft':
+        print('  ' + purse.craft(trait))
+    elif verb == 'spend' and not purse.coins[trait]:
         print('  You have no {} coin.'.format(trait))
+    elif verb == 'use' and not purse.levels[trait]:
+        print('  {} has no level yet. Craft 1 {} coin to reach level 1.'.format(trait, trait))
     else:
+        level = purse.levels[trait]
         seen = [o for o in options if o in quest.wrong and o not in removed
                 and quest.wrong[o][1] == trait]
+        if verb == 'use' and (level == 1 or not seen):
+            print('  {} sees {} wrong option{} here.'.format(
+                trait, len(seen), '' if len(seen) == 1 else 's'))
+            return True
         if not seen:
             print('  A {} coin sees nothing here, so you keep it.'.format(trait))
             return True
-        purse.spend(trait)
+        if verb == 'spend':
+            purse.spend(trait)
+        elif trait in purse.used:
+            print('  {} has already removed options this round.'.format(trait))
+            return True
+        else:
+            purse.used.add(trait)
+            seen = seen[:1] if level == 2 else seen
         for option in seen:
             removed.add(option)
-            print('  Coin removes {}: {}'.format(
-                'abcd'[options.index(option)], quest.wrong[option][0]))
+            print('  {} removes {}: {}'.format(
+                trait, 'abcd'[options.index(option)], quest.wrong[option][0]))
     return True
 
 
@@ -391,6 +436,8 @@ def play(rng, rounds, auto, purse=None):
             if p and not linked:
                 print('\nBlack has no new attack that fits, so a new board begins.')
             p = linked or Position(rng)
+            if purse:
+                purse.used.clear()
             show(p, 'Quest {}{}'.format(number, ' (continued)' if linked else ''))
             for quest in make_quests(p, rng):
                 if not ask(quest, rng, auto, purse):
@@ -489,7 +536,7 @@ def main():
     parser.add_argument('--evolve', type=positive, nargs='?', const=25, metavar='GENERATIONS',
                         help='evolve minds that solve quests (default 25 generations)')
     parser.add_argument('--purse', default=str(Path.home() / '.cube_quest_purse.json'),
-                        help='file that keeps your ores and coins (default %(default)s)')
+                        help='file that keeps your ores, coins and levels (default %(default)s)')
     parser.add_argument('--seed', type=int, help='repeat a particular run')
     args = parser.parse_args()
     rng = random.Random(args.seed)
