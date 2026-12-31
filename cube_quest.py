@@ -44,6 +44,8 @@ carry, and how well a mind with those traits solves each cell.
     python cube_quest.py --auto       see each quest solved, with reasons
     python cube_quest.py --evolve     watch minds evolve the traits that solve quests
     python cube_quest.py --self       show your chromosomes, genes and phenotype
+    python cube_quest.py --learn line practise one gene until you learn it
+    python cube_quest.py --alter line see what changing a gene would do (nothing is saved)
     python cube_quest.py --self --evolve   evolve minds that descend from you
     python cube_quest.py --seed 7     repeat a particular run
 """
@@ -624,7 +626,7 @@ def use_pair(pair, quest, options, removed, purse):
             pair, 'abcd'[options.index(seen[0])], quest.wrong[seen[0]][0]))
 
 
-def ask(quest, rng, auto=False, purse=None):
+def ask(quest, rng, auto=False, purse=None, ore=True):
     """Repeat a quest until it is solved. Return True if the first answer was right."""
     options = [quest.right] + list(quest.wrong)
     rng.shuffle(options)
@@ -650,7 +652,7 @@ def ask(quest, rng, auto=False, purse=None):
             continue
         choice = options['abcd'.index(answer)]
         if choice == quest.right:
-            earned = purse.earn(quest.cell) if purse and first else ''
+            earned = purse.earn(quest.cell) if purse and first and ore else ''
             print('  Correct.' + (' You collect ' + earned + '.' if earned else ''))
             if purse and first:
                 for change in purse.record(quest, removed):
@@ -780,10 +782,66 @@ def show_self(purse, rng):
     print('    {:<11}{:>4.0%}'.format('Overall', odds(mind, quests)))
     missing = [t for t in TRAITS if t not in mind]
     if missing:
-        best = max(missing, key=lambda t: odds(mind | {t}, quests))
+        best = next_gene(mind, missing, rng)
         print('\nThe gene that would help most next: {} ({}).'.format(best, TRAITS[best]))
     else:
         print('\nYou carry every trait, so every pair is bonded.')
+
+
+def next_gene(mind, choices, rng):
+    """The trait that would raise a mind's odds most."""
+    quests = new_quests(rng, 200)
+    return max(choices, key=lambda t: odds(mind | {t}, quests))
+
+
+def practise(purse, trait, rng):
+    """Ask quests that test one trait until its gene is learned. Practice earns no ore."""
+    if trait == 'next':
+        choices = [t for t in TRAITS if not purse.learned(t)]
+        if not choices:
+            print('You have learned every gene.')
+            return
+        trait = next_gene(purse.carried(), choices, rng)
+    if purse.learned(trait):
+        print('You have already learned {}: {}'.format(trait, purse.genotype()))
+        return
+    print('Learning {}: {}.'.format(trait, TRAITS[trait]))
+    print('You need {} right of your last {}. Practice earns no ore.'.format(HITS, CHANCES))
+    number = 0
+    try:
+        while not purse.learned(trait):
+            p = Position(rng)
+            fits = [q for q in make_quests(p, rng)
+                    if trait in {seen for _, seen in q.wrong.values()}]
+            if not fits:
+                continue
+            number += 1
+            show(p, 'Practice {}: {}'.format(number, trait))
+            ask(rng.choice(fits), rng, purse=purse, ore=False)
+            results = purse.genes.get(trait, '')
+            print('  {}: {} right of last {}'.format(trait, results.count('1'), len(results)))
+    except (EOFError, KeyboardInterrupt):
+        print('\nStopped. Your progress is saved.')
+
+
+def alter(purse, names, rng):
+    """Flip genes in a copy of the player's traits and compare the odds. Saves nothing."""
+    before = purse.carried()
+    flips = {t for n in names for t in PAIRS.get(n, (n,))}
+    after = before ^ flips
+    print('Your genotype: {}\n'.format(purse.genotype()))
+    for trait in TRAITS:
+        if trait in flips:
+            print('  {}: {}'.format(trait, 'switched off' if trait in before else 'switched on'))
+    quests = new_quests(rng, 200)
+    old, new = phenotype(before, quests), phenotype(after, quests)
+    old['Overall'], new['Overall'] = odds(before, quests), odds(after, quests)
+    print('\n  {:<11}{:>6}{:>8}'.format('Odds', 'now', 'altered'))
+    for cell in old:
+        change = round(100 * new[cell]) - round(100 * old[cell])
+        print('  {:<11}{:>6.0%}{:>8.0%}  {}'.format(
+            cell, old[cell], new[cell], '{:+d}'.format(change) if change else ''))
+    print('\nThis is only a test: your saved genes have not changed.')
 
 
 def evolve(rng, generations, ancestor=None, size=12, keep=4, boards=10):
@@ -842,6 +900,10 @@ def main():
     parser.add_argument('--self', action='store_true', dest='own',
                         help='show your chromosomes, genes and phenotype, '
                              'or evolve from them with --evolve')
+    parser.add_argument('--learn', nargs='?', const='next', choices=['next'] + list(TRAITS),
+                        metavar='TRAIT', help='practise one gene (default: the most useful)')
+    parser.add_argument('--alter', nargs='+', choices=list(TRAITS) + list(PAIRS),
+                        metavar='TRAIT', help='test flipping traits or pairs, without saving')
     parser.add_argument('--evolve', type=positive, nargs='?', const=25, metavar='GENERATIONS',
                         help='evolve minds that solve quests (default 25 generations)')
     parser.add_argument('--purse', default=str(Path.home() / '.cube_quest_purse.json'),
@@ -850,7 +912,11 @@ def main():
     parser.add_argument('--seed', type=int, help='repeat a particular run')
     args = parser.parse_args()
     rng = random.Random(args.seed)
-    if args.evolve:
+    if args.learn:
+        practise(Purse(args.purse), args.learn, rng)
+    elif args.alter:
+        alter(Purse(args.purse), args.alter, rng)
+    elif args.evolve:
         evolve(rng, args.evolve, Purse(args.purse).carried() if args.own else None)
     elif args.own:
         show_self(Purse(args.purse), rng)
