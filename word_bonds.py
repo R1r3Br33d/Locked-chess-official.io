@@ -4,6 +4,7 @@
     python word_bonds.py --talk "Where is the cat?" "In the garden."     bond two speakers
     python word_bonds.py --equations                          the five equations
     python word_bonds.py --classes                            the element of each word class
+    python word_bonds.py --junctions                          what each joining word instructs
     python word_bonds.py                                      type sentences one at a time
 
 IONIC     one word gives and the other takes. A verb gives a part to play: chases + cat.
@@ -11,6 +12,9 @@ COVALENT  two words share. "Small" and "mouse" are both about the same mouse.
 
 A verb has hands, and each hand must hold one word: sleep has 1, chase has 2, give has up to 3.
 A sentence is complete when its charge is 0: every hand is full and no word is left over.
+
+A JUNCTION is a joining word, such as "and", "but" or "because". It has two sides and gives one
+instruction. A side that is empty adds 1 to the charge.
 
 The pulls are real Pauling electronegativities. Which class gets which element is a choice made
 here, to match how the words behave, so this is a model of English and not a law of chemistry.
@@ -54,6 +58,27 @@ PAST = {past: verb for verb, *pasts in (line.split() for line in '''become becam
 lend lent|meet met|sell sold|show shown|sing sang sung|sleep slept|
 teach taught|throw threw thrown'''.replace('\n', '').split('|')) for past in pasts}
 LINKING = {'be', 'become', 'feel', 'look', 'seem', 'smell', 'taste'}     # can hold an adjective
+
+Rule = namedtuple('Rule', 'name words instruct needs')
+LIKE, VERB = 'like with like', 'a verb on both sides'
+RULES = tuple(Rule(name, words.split(), instruct, needs) for name, words, instruct, needs in (
+    ('JOIN', 'and', 'take both sides', LIKE),
+    ('JOIN', 'nor', 'take neither side', LIKE),
+    ('CHOOSE', 'or', 'pick a side', LIKE),
+    ('TURN', 'but yet', 'take both sides, though this side goes against the other', LIKE),
+    ('TURN', 'although though whereas',
+     'take both sides, though this side goes against the other', VERB),
+    ('REASON', 'because since as', 'this side is the cause of the other', VERB),
+    ('RESULT', 'so', 'this side is the result of the other', VERB),
+    ('CONDITION', 'if provided', 'when this side is true, so is the other', VERB),
+    ('CONDITION', 'unless', 'when this side is not true, the other is', VERB),
+    ('TIME', 'when while', 'both sides happen together', VERB),
+    ('TIME', 'after once', 'this side happens first', VERB),
+    ('TIME', 'before', 'this side happens second', VERB),
+    ('TIME', 'until', 'the other side stops when this side starts', VERB),
+    ('HOLD', 'that whether', 'this whole side fills a hand of the verb before it', VERB)))
+JUNCTIONS = {word: rule for rule in RULES for word in rule.words}
+Junction = namedtuple('Junction', 'word rule before after empty note')
 
 Bond = namedtuple('Bond', 'left right gap')
 Clause = namedtuple('Clause', 'verb hands held charge')
@@ -127,6 +152,8 @@ class Molecule:
                 main, helper = main and joins, False
             elif word.type == 'verbs' and last.type == 'mark' and after.group == 'being':
                 words[i] = word._replace(type='nouns', group='ideas')           # love is
+            elif unsure and word.text.lower().endswith(('able', 'ible', 'ful', 'ous')):
+                words[i] = word._replace(type='adjectives', group='quality')    # if possible
             elif unsure and last.group == 'being' and word.text.lower().endswith('ed'):
                 words[i] = word._replace(type='verbs', group='action')          # was chased
                 main = True
@@ -257,7 +284,9 @@ class Molecule:
                 self.loose.append(self.atom(word))
                 i += 1
             elif word.type == 'conjunctions':
-                joins = word.group in ('joining', 'contrast')
+                joins = word.group in ('joining', 'contrast') and word.text.lower() != 'that'
+                if self.verb and word.text.lower() in ('that', 'whether'):
+                    self.held.append(None)                  # said that he left
                 self.finish(adverbs)
                 adverbs = []
                 self.shared = joins and self.next_type(i + 1) in ('verbs', 'adverbs')
@@ -288,7 +317,11 @@ class Molecule:
                 atom, main, after = self.phrase(i)
                 if atom:
                     i = self.pair(after, atom)
-                    if (self.verb and self.verb.group == 'movement' and main.group == 'places'
+                    if self.verb and self.next_type(i) == 'verbs':
+                        self.held.append(None)              # said he left, help him run
+                        self.finish(adverbs)
+                        adverbs, self.waiting = [], [atom]
+                    elif (self.verb and self.verb.group == 'movement' and main.group == 'places'
                             and after == i and self.words[after - 2] is self.verb):
                         adverbs.append(Atom(main, CLASSES['adverbs']))         # go home
                     else:
@@ -362,6 +395,67 @@ class Molecule:
         self.start()
 
 
+def has_verb(words):
+    """An adjective alone will do: if possible, when ready."""
+    return any(word.type in ('verbs', 'adjectives') for word in words)
+
+
+def side_kind(words, first):
+    """What the side of a junction is made of, read from the end that touches the junction."""
+    kinds = {'nouns': 'thing', 'pronouns': 'thing', 'adjectives': 'quality', 'verbs': 'action',
+             'adverbs': 'manner', 'determiners': 'count', 'prepositions': 'place'}
+    found = [kinds[word.type] for word in words if word.type in kinds]
+    if not first:
+        return found[-1] if found else None
+    while len(found) > 1 and found[0] in ('count', 'manner') or found[:2] == ['quality', 'thing']:
+        found = found[1:]
+    return found[0] if found else None
+
+
+def split_front(words):
+    """If you leave, I will cry: the first side ends at the comma, or before the next doer."""
+    comma = next((i for i, word in enumerate(words) if word.text == ','), None)
+    if comma is not None:
+        return words[:comma], words[comma + 1:]
+    verbs = [i for i, word in enumerate(words) if word.type == 'verbs' and word.group != 'helping']
+    if len(verbs) < 2:
+        return words, []
+    cut = verbs[1]
+    doer = ('determiners', 'adjectives', 'nouns', 'pronouns')
+    while cut - 1 > verbs[0] and (words[cut - 1].type in doer or words[cut - 1].group == 'helping'):
+        cut -= 1
+    return words[:cut], words[cut:]
+
+
+def junctions(words):
+    """Find every junction, with the words on each side and how many sides are empty."""
+    found = []
+    ends = [i for i, word in enumerate(words) if word.type == 'mark' and word.text != ',']
+    for i, word in enumerate(words):
+        rule = JUNCTIONS.get(word.text.lower())
+        if word.type != 'conjunctions' or not rule:
+            continue
+        start = max([end + 1 for end in ends if end < i], default=0)
+        stop = min([end for end in ends if end > i], default=len(words))
+        others = [j for j in range(start, stop) if words[j].type == 'conjunctions' and j != i]
+        before = words[max([start] + [j + 1 for j in others if j < i]):i]
+        after = words[i + 1:min([stop] + [j for j in others if j > i])]
+        if i == start and rule.needs == VERB:
+            after, before = split_front(words[i + 1:stop])
+        before, after = ([w for w in side if w.type != 'mark'] for side in (before, after))
+        note = None
+        if before and after:
+            if rule.needs == VERB:
+                if not has_verb(before) or not has_verb(after):
+                    note = 'needs a verb on both sides'
+            elif side_kind(before, False) != side_kind(after, True) and not (
+                    has_verb(before) and any(w.type in ('verbs', 'prepositions') for w in after)):
+                note = 'joins two different kinds: {} and {}'.format(
+                    side_kind(before, False), side_kind(after, True))
+        found.append(Junction(word, rule, before, after, (not before) + (not after), note))
+    return found
+
+
 def bond(sentence, lists=sorter.Sorter()):
     return Molecule(lists.label(sentence))
 
@@ -399,6 +493,23 @@ def show(sentence):
         print('            ' + verdict(clause))
     if not molecule.clauses:
         print('  CHARGE    there is no verb, so this is a phrase and not a sentence')
+    joints = junctions(molecule.words)
+    for joint in joints:
+        before, after = (' '.join(word.text for word in side) or '(empty)'
+                         for side in (joint.before, joint.after))
+        print('  JUNCTION  {}  =  {}: {}'.format(
+            joint.word.text, joint.rule.name, joint.rule.instruct))
+        print('            this side: {}  |  the other: {}{}'.format(
+            after, before, '  =  +{}'.format(joint.empty) if joint.empty else ''))
+        if joint.note:
+            print('            check it: ' + joint.note)
+    if joints or len(molecule.clauses) > 1:
+        missing = sum(joint.empty for joint in joints)
+        missing += sum(max(clause.charge, 0) for clause in molecule.clauses)
+        extra = -sum(min(clause.charge, 0) for clause in molecule.clauses)
+        print('  TOTAL     ' + (', '.join(filter(None, (
+            missing and '{} missing'.format(missing), extra and '{} too many'.format(extra))))
+            or '0, complete'))
     if molecule.formula:
         print('  FORMULA   ' + '  +  '.join(molecule.formula))
     if molecule.bonds:
@@ -483,6 +594,21 @@ def show_equations():
     print('  not evenly), and over 1.7 it is ionic.')
 
 
+def show_junctions():
+    print('\n  A junction has two sides. "This side" is the one after the joining word.\n')
+    print('  {:<11}{:<27}{}'.format('JUNCTION', 'words', 'instruction'))
+    for rule in RULES:
+        print('  {:<11}{:<27}{}'.format(rule.name, ', '.join(rule.words), rule.instruct))
+    print("""
+  THE RULESET
+  1. Find the joining word and read its two sides.
+  2. An empty side adds 1 to the charge.
+  3. And, nor, or, but and yet join like with like: a thing with a thing, a verb with a verb.
+  4. The others need a verb on both sides.
+  5. Do what the junction instructs.
+  6. A full stop closes every junction. The total charge should then be 0.""")
+
+
 def show_classes():
     print('\n  {:<16}{:<15}{:>5}   {}'.format('CLASS', 'element', 'pull', 'why'))
     rows = [('verb, {} hand{}'.format(n, 's' if n > 1 else ''), e) for n, e in VERBS.items()]
@@ -490,7 +616,7 @@ def show_classes():
         pull = '-' if element.pull is None else '{:.2f}'.format(element.pull)
         print('  {:<16}{:<15}{:>5}   {}'.format(
             name, '{} {}'.format(element.symbol, element.name), pull, element.why))
-    print('\n  A conjunction has no element: it is the bridge between the two words it joins.')
+    print('\n  A conjunction has no element: it is a junction. See --junctions.')
 
 
 def main():
@@ -499,6 +625,7 @@ def main():
     parser.add_argument('--talk', nargs=2, metavar=('A', 'B'), help='two people, one line each')
     parser.add_argument('--equations', action='store_true', help='show the five equations')
     parser.add_argument('--classes', action='store_true', help='show the element of each class')
+    parser.add_argument('--junctions', action='store_true', help='show the junction ruleset')
     args = parser.parse_args()
     if args.talk:
         talk(*args.talk)
@@ -506,6 +633,8 @@ def main():
         show_equations()
     elif args.classes:
         show_classes()
+    elif args.junctions:
+        show_junctions()
     elif args.sentence:
         text = ' '.join(args.sentence)
         if not re.search(r'\w', text):

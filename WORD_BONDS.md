@@ -71,7 +71,7 @@ A gap under 0.4 is covalent. From 0.4 to 1.7 it is polar covalent: shared, but n
 | Verb with 2 hands | Mg magnesium | 1.31 | chase |
 | Verb with 3 hands | Sc scandium | 1.36 | give |
 
-A conjunction has no element. It is the bridge between the two words it joins.
+A conjunction has no element. It is a [junction](#junctions).
 
 ## Worked example
 
@@ -94,6 +94,63 @@ The cat chases a small mouse.
 | The cat chases. | +1, a word is missing | MgF |
 | He sleeps the book. | -1, a word too many | NaClF |
 
+## Junctions
+
+A junction is a joining word. It has two sides and gives one instruction. "This side" is the one after the joining word, so in "we won because she helped him", *because* says that her help is the cause of the win.
+
+```mermaid
+flowchart TD
+    a["Find a joining word"] --> b["Read this side and the other side"]
+    b --> c{"Is a side empty?"}
+    c -->|"yes"| d["Add 1 to the charge for each empty side"]
+    c -->|"no"| e{"Which word is it?"}
+    e -->|"and, nor, or, but, yet"| f["Both sides must be the same kind"]
+    e -->|"any other"| g["Both sides need a verb"]
+    f --> h["Do what the junction instructs"]
+    g --> h
+    d --> i["Full stop: add up the total charge"]
+    h --> i
+```
+
+| Junction | Words | Instruction |
+| --- | --- | --- |
+| JOIN | and | take both sides |
+| JOIN | nor | take neither side |
+| CHOOSE | or | pick a side |
+| TURN | but, yet | take both sides, though this side goes against the other |
+| TURN | although, though, whereas | take both sides, though this side goes against the other |
+| REASON | because, since, as | this side is the cause of the other |
+| RESULT | so | this side is the result of the other |
+| CONDITION | if, provided | when this side is true, so is the other |
+| CONDITION | unless | when this side is not true, the other is |
+| TIME | when, while | both sides happen together |
+| TIME | after, once | this side happens first |
+| TIME | before | this side happens second |
+| TIME | until | the other side stops when this side starts |
+| HOLD | that, whether | this whole side fills a hand of the verb before it |
+
+### The ruleset
+
+1. Find the joining word and read its two sides.
+2. An empty side adds 1 to the charge.
+3. *And, nor, or, but* and *yet* join like with like: a thing with a thing, a verb with a verb.
+4. The others need a verb on both sides.
+5. Do what the junction instructs.
+6. A full stop closes every junction. The total charge should then be 0.
+
+**Total charge:** add the charge of every verb to the number of empty sides. A missing word and an extra word are counted apart, so that one can't hide the other.
+
+```math
+\text{total} = \sum_{\text{verbs}} (\text{hands} - \text{words held}) + \text{empty sides}
+```
+
+| Sentence | Junction | Total |
+| --- | --- | --- |
+| If you leave, I will cry. | CONDITION | 0, complete |
+| Tea or coffee? | CHOOSE | 0, complete |
+| We won because. | REASON, this side is empty | 1 missing |
+| I like tea and quickly. | JOIN, a thing and a manner | 0, but marked "check it" |
+
 ## Two people talking
 
 A question opens a place, which is a charge of +1. An answer of the right kind fills it.
@@ -107,4 +164,5 @@ A question opens a place, which is a charge of +1. An answer of the right kind f
 
 - It works best on short, plain sentences.
 - Words outside the lists in [english/](english/README.md) are guesses, marked with a question mark.
+- Many joining words have more than one meaning. *Since* and *as* can be about time, and *while* can mean *although*. Each word gets its most usual instruction here.
 - It checks that the parts fit, not that the sentence makes sense or that an answer is true.

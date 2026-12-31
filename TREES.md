@@ -1127,6 +1127,64 @@ flowchart LR
     classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
 ```
 
+### 4.8 Junctions
+
+*Built: `python word_bonds.py --junctions`*
+
+A joining word has two sides, and "this side" is the one after it. Each gives one instruction. The words in blue boxes join like with like. The words in green boxes need a verb on both sides. The ruleset is in [WORD_BONDS.md](WORD_BONDS.md#junctions).
+
+```mermaid
+flowchart LR
+    n1["Joining word"]:::core
+    n2["JOIN"]
+    n1 --> n2
+    n3["and: take both sides"]:::up
+    n2 --> n3
+    n4["nor: take neither side"]:::up
+    n2 --> n4
+    n5["CHOOSE"]
+    n1 --> n5
+    n6["or: pick a side"]:::up
+    n5 --> n6
+    n7["TURN"]
+    n1 --> n7
+    n8["but, yet: take both sides, though this side goes against the other"]:::up
+    n7 --> n8
+    n9["although, though, whereas: take both sides, though this side goes against the other"]:::leaf
+    n7 --> n9
+    n10["REASON"]
+    n1 --> n10
+    n11["because, since, as: this side is the cause of the other"]:::leaf
+    n10 --> n11
+    n12["RESULT"]
+    n1 --> n12
+    n13["so: this side is the result of the other"]:::leaf
+    n12 --> n13
+    n14["CONDITION"]
+    n1 --> n14
+    n15["if, provided: when this side is true, so is the other"]:::leaf
+    n14 --> n15
+    n16["unless: when this side is not true, the other is"]:::leaf
+    n14 --> n16
+    n17["TIME"]
+    n1 --> n17
+    n18["when, while: both sides happen together"]:::leaf
+    n17 --> n18
+    n19["after, once: this side happens first"]:::leaf
+    n17 --> n19
+    n20["before: this side happens second"]:::leaf
+    n17 --> n20
+    n21["until: the other side stops when this side starts"]:::leaf
+    n17 --> n21
+    n22["HOLD"]
+    n1 --> n22
+    n23["that, whether: this whole side fills a hand of the verb before it"]:::leaf
+    n22 --> n23
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
+```
+
 ## 5 Splinter questions
 
 *Design: Cube Quest uses the cells, but asks its own chess questions in them.*
