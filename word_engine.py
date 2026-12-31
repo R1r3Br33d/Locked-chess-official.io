@@ -156,7 +156,7 @@ rise=rose seek=sought sell=sold shake=shook shine=shone shoot=shot shrink=shrank
 sink=sank sleep=slept slide=slid sling=slung spend=spent spin=spun spring=sprang steal=stole
 stick=stuck sting=stung strike=struck swear=swore sweep=swept swing=swung teach=taught tear=tore
 throw=threw undo=undid wake=woke wear=wore weep=wept wind=wound'''.split())})
-ODD.update({(root, 'ed'): root for root in UNCHANGED})
+ODD.update({(root, 'ed'): root for root in sorted(UNCHANGED)})
 ODD.update({tuple(key.split('+')): word for key, word in (pair.split('=') for pair in '''
 have+s=has be+ing=being person+s=people foot+s=feet tooth+s=teeth
 goose+s=geese mouse+s=mice good+er=better good+est=best bad+er=worse bad+est=worst good+ly=well

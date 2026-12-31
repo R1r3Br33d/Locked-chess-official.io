@@ -1275,7 +1275,7 @@ flowchart TD
 
 *Built: `python it_function.py "F > Q" "The king moved."`*
 
-Twenty-six functions, A to Z. Each does one thing to "it", the sentence you type, and passes it on. A wire carries what comes out of one letter into the next, so a wire fits only when the next letter takes that kind of thing. A sentence also fits where words are wanted. *F flip, then Q question* turns "The king moved." into "Did the king not move?"
+Twenty-six functions, A to Z. Each does one thing to "it", the sentence you type, and passes it on. A wire carries what comes out of one letter into the next, so a wire fits only when the next letter takes that kind of thing. A sentence also fits where words are wanted. *F flip, then Q question* turns "The king moved." into "Did the king not move?" You can try it on the web page, [trees.html](trees.html#wire-a-to-z).
 
 ```mermaid
 flowchart LR
@@ -2782,54 +2782,58 @@ flowchart LR
     n1 --> n62
     n63["inquiry_board.py"]
     n1 --> n63
-    n64["it_function.py"]
+    n64["it_function.js"]
     n1 --> n64
-    n65["letter_faces.py"]
+    n65["it_function.py"]
     n1 --> n65
-    n66["logic_gates.py"]
+    n66["it_words.js"]
     n1 --> n66
-    n67["merkle_tree.py"]
+    n67["letter_faces.py"]
     n1 --> n67
-    n68["mood_furnace.py"]
+    n68["logic_gates.py"]
     n1 --> n68
-    n69["operations.py"]
+    n69["merkle_tree.py"]
     n1 --> n69
-    n70["PERIODIC_TABLE.md"]
+    n70["mood_furnace.py"]
     n1 --> n70
-    n71["point_of_view.py"]
+    n71["operations.py"]
     n1 --> n71
-    n72["POLARITY.md"]
+    n72["PERIODIC_TABLE.md"]
     n1 --> n72
-    n73["polarity.py"]
+    n73["point_of_view.py"]
     n1 --> n73
-    n74["rawling_mates.py"]
+    n74["POLARITY.md"]
     n1 --> n74
-    n75["README.md"]
+    n75["polarity.py"]
     n1 --> n75
-    n76["REASONING.md"]
+    n76["rawling_mates.py"]
     n1 --> n76
-    n77["sentence_sorter.py"]
+    n77["README.md"]
     n1 --> n77
-    n78["string_define.py"]
+    n78["REASONING.md"]
     n1 --> n78
-    n79["switchboard.py"]
+    n79["sentence_sorter.py"]
     n1 --> n79
-    n80["tree_page.py"]
+    n80["string_define.py"]
     n1 --> n80
-    n81["trees.html"]
+    n81["switchboard.py"]
     n1 --> n81
-    n82["TREES.md"]
+    n82["tree_page.py"]
     n1 --> n82
-    n83["WORD_BONDS.md"]
+    n83["trees.html"]
     n1 --> n83
-    n84["word_bonds.py"]
+    n84["TREES.md"]
     n1 --> n84
-    n85["word_class.py"]
+    n85["WORD_BONDS.md"]
     n1 --> n85
-    n86["word_engine.py"]
+    n86["word_bonds.py"]
     n1 --> n86
-    n87["word_garden.py"]
+    n87["word_class.py"]
     n1 --> n87
+    n88["word_engine.py"]
+    n1 --> n88
+    n89["word_garden.py"]
+    n1 --> n89
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
