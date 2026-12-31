@@ -45,6 +45,7 @@ carry, and how well a mind with those traits solves each cell.
     python cube_quest.py --auto       see each quest solved, with reasons
     python cube_quest.py --evolve     watch minds evolve the traits that solve quests
     python cube_quest.py --self       show your chromosomes, genes and phenotype
+    python cube_quest.py --distribution    see what your purse holds, and each item's share
     python cube_quest.py --compass    see your next step: see, test, earn or check
     python cube_quest.py --cross      breed with a random partner, or with another purse file
     python cube_quest.py --learn line practise one gene until you learn it
@@ -992,6 +993,25 @@ def show_self(purse, rng):
         print('\nYou carry every trait, so every pair is bonded.')
 
 
+def show_distribution(purse):
+    """Print each kind of item in the purse, most first, with its share of that kind."""
+    print('PURSE DISTRIBUTION')
+    for kind, names, store in (('Ores', METALS, purse.ores), ('Trait coins', TRAITS, purse.coins),
+                               ('Trait levels', TRAITS, purse.levels),
+                               ('Mood coins', EMOTIONS, purse.moods),
+                               ('Crafts', CRAFTS, purse.crafts)):
+        total = sum(store.values())
+        print('\n{}: {}'.format(kind, total or 'none yet'))
+        for item in sorted(names, key=lambda n: -store[n]):
+            if store[item]:
+                share = store[item] / total
+                print('  {:<11}{:>5}{:>6.0%}  {}'.format(
+                    item, store[item], share, '#' * round(share * 20)))
+        missing = [n for n in names if not store[n]]
+        if total and missing:
+            print('  None of: ' + ', '.join(missing))
+
+
 def next_gene(mind, choices):
     """The trait that would raise a mind's odds most. The same mind always gets the same answer."""
     quests = new_quests(random.Random(0), 200)
@@ -1200,6 +1220,8 @@ def main():
     parser.add_argument('--self', action='store_true', dest='own',
                         help='show your chromosomes, genes and phenotype, '
                              'or evolve from them with --evolve')
+    parser.add_argument('--distribution', action='store_true',
+                        help='show what your purse holds, and the share of each item')
     parser.add_argument('--compass', action='store_true', help='show your next step')
     parser.add_argument('--cross', nargs='?', const='', metavar='PURSE',
                         help='breed with another purse file (default: a random partner)')
@@ -1215,7 +1237,9 @@ def main():
     parser.add_argument('--seed', type=int, help='repeat a particular run')
     args = parser.parse_args()
     rng = random.Random(args.seed)
-    if args.compass:
+    if args.distribution:
+        show_distribution(Purse(args.purse))
+    elif args.compass:
         compass(Purse(args.purse))
     elif args.cross is not None:
         if args.cross and not Path(args.cross).exists():

@@ -268,7 +268,8 @@ def show_moods(purse):
             '{} {}'.format(purse.moods[e], e) for e in emotions)))
     print('  Found {} of {} emotions.'.format(sum(purse.moods[e] > 0 for e in EMOTIONS),
                                               len(EMOTIONS)))
-    print('  {} ({} coins of each emotion, each worth {})'.format(full_set(purse), SET, FULL))
+    print('  A set is {} coins of each emotion, each worth {}.'.format(SET, FULL))
+    print('  ' + full_set(purse))
     show_crafts(purse)
 
 
