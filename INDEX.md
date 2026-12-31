@@ -20,17 +20,26 @@ Locked-chess-official.io/
 ├── 3  Programs
 │   ├── 3.1  cube_quest.py
 │   └── 3.2  sentence_sorter.py
-└── 4  English word types: english/
-    ├── 4.1  adjectives/
-    ├── 4.2  adverbs/
-    ├── 4.3  conjunctions/
-    ├── 4.4  determiners/
-    ├── 4.5  interjections/
-    ├── 4.6  nouns/
-    ├── 4.7  prepositions/
-    ├── 4.8  pronouns/
-    ├── 4.9  verbs/
-    └── 4.10  README.md
+├── 4  English word types: english/
+│   ├── 4.1  adjectives/
+│   ├── 4.2  adverbs/
+│   ├── 4.3  conjunctions/
+│   ├── 4.4  determiners/
+│   ├── 4.5  interjections/
+│   ├── 4.6  nouns/
+│   ├── 4.7  prepositions/
+│   ├── 4.8  pronouns/
+│   ├── 4.9  verbs/
+│   └── 4.10  README.md
+└── 5  Elemental English: elemental_english/
+    ├── 5.1  0_core/
+    ├── 5.2  1_gold_WHO/
+    ├── 5.3  2_nickel_WHAT/
+    ├── 5.4  3_mercury_WHEN/
+    ├── 5.5  4_titanium_WHERE/
+    ├── 5.6  5_silver_WHY/
+    ├── 5.7  6_tungsten_HOW/
+    └── 5.8  README.md
 ```
 
 ## 1 Documentation
@@ -97,10 +106,32 @@ Each folder holds plain word lists, one word per line.
 | 4.9 | [verbs/](english/verbs) | [action](english/verbs/action.txt), [being](english/verbs/being.txt), [helping](english/verbs/helping.txt), [movement](english/verbs/movement.txt), [sensing](english/verbs/sensing.txt), [speaking](english/verbs/speaking.txt), [thinking](english/verbs/thinking.txt) |
 | 4.10 | [README.md](english/README.md) | What each word type does, and which question it answers |
 
+## 5 Elemental English
+
+The same language arranged by the question each part answers.
+
+| No. | Folder or file | Contents |
+| --- | --- | --- |
+| 5.1 | [0_core/](elemental_english/0_core) | [letters/vowels](elemental_english/0_core/letters/vowels.txt), [letters/consonants](elemental_english/0_core/letters/consonants.txt), [sounds/consonants](elemental_english/0_core/sounds/consonants.txt), [sounds/vowels](elemental_english/0_core/sounds/vowels.txt), [word_parts/prefix](elemental_english/0_core/word_parts/prefix.txt), [word_parts/root](elemental_english/0_core/word_parts/root.txt), [word_parts/suffix](elemental_english/0_core/word_parts/suffix.txt) |
+| 5.2 | [1_gold_WHO/](elemental_english/1_gold_WHO) | [names](elemental_english/1_gold_WHO/names.txt), [person_nouns](elemental_english/1_gold_WHO/person_nouns.txt), [pronouns/subject](elemental_english/1_gold_WHO/pronouns/subject.txt), [pronouns/object](elemental_english/1_gold_WHO/pronouns/object.txt), [pronouns/possessive](elemental_english/1_gold_WHO/pronouns/possessive.txt) |
+| 5.3 | [2_nickel_WHAT/](elemental_english/2_nickel_WHAT) | [thing_nouns/concrete](elemental_english/2_nickel_WHAT/thing_nouns/concrete.txt), [thing_nouns/abstract](elemental_english/2_nickel_WHAT/thing_nouns/abstract.txt), [determiners](elemental_english/2_nickel_WHAT/determiners.txt), [numbers](elemental_english/2_nickel_WHAT/numbers.txt), [adjectives](elemental_english/2_nickel_WHAT/adjectives.txt) |
+| 5.4 | [3_mercury_WHEN/](elemental_english/3_mercury_WHEN) | [tense/past](elemental_english/3_mercury_WHEN/tense/past.txt), [tense/present](elemental_english/3_mercury_WHEN/tense/present.txt), [tense/future](elemental_english/3_mercury_WHEN/tense/future.txt), [time_words](elemental_english/3_mercury_WHEN/time_words.txt), [time_links](elemental_english/3_mercury_WHEN/time_links.txt), [conditions](elemental_english/3_mercury_WHEN/conditions.txt) |
+| 5.5 | [4_titanium_WHERE/](elemental_english/4_titanium_WHERE) | [place_nouns](elemental_english/4_titanium_WHERE/place_nouns.txt), [position](elemental_english/4_titanium_WHERE/position.txt), [direction](elemental_english/4_titanium_WHERE/direction.txt), [place_words](elemental_english/4_titanium_WHERE/place_words.txt) |
+| 5.6 | [5_silver_WHY/](elemental_english/5_silver_WHY) | [cause](elemental_english/5_silver_WHY/cause.txt), [result](elemental_english/5_silver_WHY/result.txt), [purpose](elemental_english/5_silver_WHY/purpose.txt), [contrast](elemental_english/5_silver_WHY/contrast.txt), [relation](elemental_english/5_silver_WHY/relation.txt) |
+| 5.7 | [6_tungsten_HOW/](elemental_english/6_tungsten_HOW) | [verbs/action](elemental_english/6_tungsten_HOW/verbs/action.txt), [verbs/being](elemental_english/6_tungsten_HOW/verbs/being.txt), [verbs/helping](elemental_english/6_tungsten_HOW/verbs/helping.txt), [manner](elemental_english/6_tungsten_HOW/manner.txt), [joiners](elemental_english/6_tungsten_HOW/joiners.txt), [sentences/statement](elemental_english/6_tungsten_HOW/sentences/statement.txt), [sentences/question](elemental_english/6_tungsten_HOW/sentences/question.txt), [sentences/command](elemental_english/6_tungsten_HOW/sentences/command.txt), [sentences/exclamation](elemental_english/6_tungsten_HOW/sentences/exclamation.txt), [punctuation](elemental_english/6_tungsten_HOW/punctuation.txt) |
+| 5.8 | [README.md](elemental_english/README.md) | The full tree, and notes on the lists |
+
 ## A–Z
 
 | Name | No. |
 | --- | --- |
+| `0_core/` | 5.1 |
+| `1_gold_WHO/` | 5.2 |
+| `2_nickel_WHAT/` | 5.3 |
+| `3_mercury_WHEN/` | 5.4 |
+| `4_titanium_WHERE/` | 5.5 |
+| `5_silver_WHY/` | 5.6 |
+| `6_tungsten_HOW/` | 5.7 |
 | `adjectives/` | 4.1 |
 | `adverbs/` | 4.2 |
 | `conjunctions/` | 4.3 |
@@ -122,7 +153,7 @@ Each folder holds plain word lists, one word per line.
 | `operation(x)` | 2.2.1.4, 2.3.5 |
 | `prepositions/` | 4.7 |
 | `pronouns/` | 4.8 |
-| `README.md` | 1.4, 4.10 |
+| `README.md` | 1.4, 4.10, 5.8 |
 | `return_game()` | 2.2.1.5, 2.3.6 |
 | `sentence_sorter.py` | 3.2 |
 | `verbs/` | 4.9 |
