@@ -21,19 +21,20 @@ Locked-chess-official.io/
 │   ├── 2.2  locked_chess_game_class.py
 │   └── 2.3  locked_chess_game_module.py
 ├── 3  Programs
-│   ├── 3.1  cube_quest.py
-│   ├── 3.2  inquiry_board.py
-│   ├── 3.3  letter_faces.py
-│   ├── 3.4  logic_gates.py
-│   ├── 3.5  merkle_tree.py
-│   ├── 3.6  mood_furnace.py
-│   ├── 3.7  operations.py
-│   ├── 3.8  rawling_mates.py
-│   ├── 3.9  sentence_sorter.py
-│   ├── 3.10 switchboard.py
-│   ├── 3.11 word_class.py
-│   ├── 3.12 word_engine.py
-│   └── 3.13 word_garden.py
+│   ├── 3.1  chess_pillars.py
+│   ├── 3.2  cube_quest.py
+│   ├── 3.3  inquiry_board.py
+│   ├── 3.4  letter_faces.py
+│   ├── 3.5  logic_gates.py
+│   ├── 3.6  merkle_tree.py
+│   ├── 3.7  mood_furnace.py
+│   ├── 3.8  operations.py
+│   ├── 3.9  rawling_mates.py
+│   ├── 3.10  sentence_sorter.py
+│   ├── 3.11 switchboard.py
+│   ├── 3.12 word_class.py
+│   ├── 3.13 word_engine.py
+│   └── 3.14 word_garden.py
 ├── 4  English word types: english/
 │   ├── 4.1  adjectives/
 │   ├── 4.2  adverbs/
@@ -62,9 +63,10 @@ Locked-chess-official.io/
     ├── 7.3  engine/
     ├── 7.4  index.html
     ├── 7.5  main.js
-    ├── 7.6  package.json
-    ├── 7.7  preload.js
-    └── 7.8  README.md
+    ├── 7.6  mini-wiki-gpt/
+    ├── 7.7  package.json
+    ├── 7.8  preload.js
+    └── 7.9  README.md
 ```
 
 ## 1 Documentation
@@ -83,7 +85,7 @@ Locked-chess-official.io/
 
 | No. | File | Contents |
 | --- | --- | --- |
-| 2.1 | [\_\_init\_\_.py](locked_chess_game_module/__init__.py) | Raises `ImportError` on Python versions below 3.8 |
+| 2.1 | [\_\_init\_\_.py](locked_chess_game_module/__init__.py) | Raises `ImportError` on Python versions below 3.9 |
 | 2.2 | [locked_chess_game_class.py](locked_chess_game_module/locked_chess_game_class.py) | The game as a class, with state held on each instance |
 | 2.3 | [locked_chess_game_module.py](locked_chess_game_module/locked_chess_game_module.py) | The game as functions, with state held in global variables |
 
@@ -114,19 +116,20 @@ Locked-chess-official.io/
 
 | No. | File | Contents |
 | --- | --- | --- |
-| 3.1 | [cube_quest.py](cube_quest.py) | Generates linked chess positions, solves each through eight multiple-choice quests, evolves the traits that solve them, and rewards players with ores, trait coins, trait levels and a genotype of genes on paired-trait chromosomes that can be learned, altered or crossed, with a compass for the next step and `--distribution` for what the purse holds; `--crane` lifts the questions you have missed; `--blocks` adds rounds on five ways to face an attack, including guarding before it comes |
-| 3.2 | [inquiry_board.py](inquiry_board.py) | Designs a small LED circuit and assembles it through ten task cards, each asking who, what, when, where, why or how, and pays ore for right first answers |
-| 3.3 | [letter_faces.py](letter_faces.py) | Spells words on two faces of the cube, one letter and number to a square, and reads tags such as `c7 r8` back into words |
-| 3.4 | [logic_gates.py](logic_gates.py) | Turns a thought in plain words into logic gates, a truth table and a flowchart, and checks whether reasons lead to a ruling |
-| 3.5 | [merkle_tree.py](merkle_tree.py) | Joins fingerprints into one root, as a Merkle tree, and proves one leaf is in it; `--seal` and `--check` show which programs and word lists have changed |
-| 3.6 | [mood_furnace.py](mood_furnace.py) | Smelts three elements through a wired circuit into a mood, an emotion and a mood coin; `--road` travels to a chosen emotion by path, trail and road, `--timer` fills a set by the clock, `--lithium` does it at double speed, and `--craft` turns full sets into blobs and lithium; `--year` shares a year out among the elements |
-| 3.7 | [operations.py](operations.py) | Works out + * % / - step by step, as operation, procedure, action and task, with up to 18 decimals, pi, and metric steps from milli to atto; its five word tasks pay tungsten |
-| 3.8 | [rawling_mates.py](rawling_mates.py) | Pairs flakes of ore, from .001 to .999 or finer, with the mate that makes 1 whole ore, with an abacus to show how; `--sift` sorts flakes by size on a sift screen, and `--crane` lifts the sizes you have missed |
-| 3.9 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
-| 3.10 | [switchboard.py](switchboard.py) | Wires every program together: starts any of them from one board, with one purse, and shows what each has waiting; `--wires` lists what flows between them |
-| 3.11 | [word_class.py](word_class.py) | Names the class of any word, such as noun or verb, and sets a quiz on all nine; `--crane` lifts the classes you have missed |
-| 3.12 | [word_engine.py](word_engine.py) | Builds words from a prefix, a root and a suffix with the spelling changes between them, and takes words apart; `--tree` draws a word's roots, trunk, branches, twigs, leaves and veins |
-| 3.13 | [word_garden.py](word_garden.py) | Grows those word trees leaf by leaf, spending the ore in the purse; a full tree drops a trait coin |
+| 3.1 | [chess_pillars.py](chess_pillars.py) | Stacks the chess pieces of the cube in nine pillars of three, with the points and squares of each |
+| 3.2 | [cube_quest.py](cube_quest.py) | Generates linked chess positions, solves each through eight multiple-choice quests, evolves the traits that solve them, and rewards players with ores, trait coins, trait levels and a genotype of genes on paired-trait chromosomes that can be learned, altered or crossed, with a compass for the next step and `--distribution` for what the purse holds; `--crane` lifts the questions you have missed; `--blocks` adds rounds on five ways to face an attack, including guarding before it comes |
+| 3.3 | [inquiry_board.py](inquiry_board.py) | Designs a small LED circuit and assembles it through ten task cards, each asking who, what, when, where, why or how, and pays ore for right first answers |
+| 3.4 | [letter_faces.py](letter_faces.py) | Spells words on the 26 outside pieces of the cube, one letter and number to a piece, and reads tags such as `c7 r8` back into words |
+| 3.5 | [logic_gates.py](logic_gates.py) | Turns a thought in plain words into logic gates, a truth table and a flowchart, and checks whether reasons lead to a ruling |
+| 3.6 | [merkle_tree.py](merkle_tree.py) | Joins fingerprints into one root, as a Merkle tree, and proves one leaf is in it; `--seal` and `--check` show which programs and word lists have changed |
+| 3.7 | [mood_furnace.py](mood_furnace.py) | Smelts three elements through a wired circuit into a mood, an emotion and a mood coin; `--road` travels to a chosen emotion by path, trail and road, `--timer` fills a set by the clock, `--lithium` does it at double speed, and `--craft` turns full sets into blobs and lithium; `--year` shares a year out among the elements |
+| 3.8 | [operations.py](operations.py) | Works out + * % / - step by step, as operation, procedure, action and task, with up to 18 decimals, pi, and metric steps from milli to atto; its five word tasks pay tungsten |
+| 3.9 | [rawling_mates.py](rawling_mates.py) | Pairs flakes of ore, from .001 to .999 or finer, with the mate that makes 1 whole ore, with an abacus to show how; `--sift` sorts flakes by size on a sift screen, and `--crane` lifts the sizes you have missed |
+| 3.10 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
+| 3.11 | [switchboard.py](switchboard.py) | Wires every program together: starts any of them from one board, with one purse, and shows what each has waiting; `--wires` lists what flows between them |
+| 3.12 | [word_class.py](word_class.py) | Names the class of any word, such as noun or verb, and sets a quiz on all nine; `--crane` lifts the classes you have missed |
+| 3.13 | [word_engine.py](word_engine.py) | Builds words from a prefix, a root and a suffix with the spelling changes between them, and takes words apart; `--tree` draws a word's roots, trunk, branches, twigs, leaves and veins |
+| 3.14 | [word_garden.py](word_garden.py) | Grows those word trees leaf by leaf, spending the ore in the purse; a full tree drops a trait coin |
 
 ## 4 English word types
 
@@ -177,9 +180,10 @@ A desktop chat app built with Electron.
 | 7.3 | [engine/](atomic-may/engine) | The rules behind each reply, listed below |
 | 7.4 | [index.html](atomic-may/index.html) | The window |
 | 7.5 | [main.js](atomic-may/main.js) | Starts the app and builds each reply |
-| 7.6 | [package.json](atomic-may/package.json) | Name, commands and build settings |
-| 7.7 | [preload.js](atomic-may/preload.js) | Connects the window to `main.js` |
-| 7.8 | [README.md](atomic-may/README.md) | How to run it, what to ask, and known issues |
+| 7.6 | [mini-wiki-gpt/](atomic-may/mini-wiki-gpt) | A very small language model that learns from Wikipedia, listed below |
+| 7.7 | [package.json](atomic-may/package.json) | Name, commands and build settings |
+| 7.8 | [preload.js](atomic-may/preload.js) | Connects the window to `main.js` |
+| 7.9 | [README.md](atomic-may/README.md) | How to run it, what to ask, and known issues |
 
 ### 7.3 engine/
 
@@ -199,6 +203,17 @@ A desktop chat app built with Electron.
 | 7.3.12 | [verify-ledger.js](atomic-may/engine/verify-ledger.js) | Checks the ledger against its signed tree |
 | 7.3.13 | [wiki-corpus-ingestor.js](atomic-may/engine/wiki-corpus-ingestor.js) | Loads and searches Wikipedia archives |
 
+### 7.6 mini-wiki-gpt/
+
+| No. | File | Contents |
+| --- | --- | --- |
+| 7.6.1 | [.gitignore](atomic-may/mini-wiki-gpt/.gitignore) | Keeps trained models and Wikipedia files out of the repository |
+| 7.6.2 | [model.js](atomic-may/mini-wiki-gpt/model.js) | The model: guesses the next letter, and works out how to guess better |
+| 7.6.3 | [README.md](atomic-may/mini-wiki-gpt/README.md) | How to train it and write with it |
+| 7.6.4 | [text.js](atomic-may/mini-wiki-gpt/text.js) | Reads articles and removes the wiki markup |
+| 7.6.5 | [train.js](atomic-may/mini-wiki-gpt/train.js) | Teaches a model and saves the best one |
+| 7.6.6 | [write.js](atomic-may/mini-wiki-gpt/write.js) | Writes with a saved model |
+
 ## A–Z
 
 | Name | No. |
@@ -213,60 +228,66 @@ A desktop chat app built with Electron.
 | `adjectives/` | 4.1 |
 | `adverbs/` | 4.2 |
 | `assets/` | 7.2 |
+| `chess_pillars.py` | 3.1 |
 | `conjunctions/` | 4.3 |
 | `cube-knowledge.js` | 7.3.1 |
-| `cube_quest.py` | 3.1 |
+| `cube_quest.py` | 3.2 |
 | `determiners/` | 4.4 |
 | `elements.csv` | 6.1 |
 | `engine/` | 7.3 |
 | `EXCEPTION_EXPLAIN.md` | 1.1 |
 | `flower-gate-engine.js` | 7.3.2 |
 | `game_start()` | 2.2.1.1, 2.3.1 |
-| `.gitignore` | 7.1 |
+| `.gitignore` | 7.1, 7.6.1 |
 | `Help_in_main().md` | 1.2 |
 | `index.html` | 7.4 |
 | `INDEX.md` | 1.3 |
 | `__init__.py` | 2.1 |
-| `inquiry_board.py` | 3.2 |
+| `inquiry_board.py` | 3.3 |
 | `interjections/` | 4.5 |
 | `ledger-tree.js` | 7.3.3 |
 | `legal_operation()` | 2.2.1.2, 2.3.2 |
-| `letter_faces.py` | 3.3 |
+| `letter_faces.py` | 3.4 |
 | `loads_game(x)` | 2.2.1.3, 2.3.3 |
 | `locked_chess_game_class.py` | 2.2 |
 | `locked_chess_game_module.py` | 2.3 |
 | `LockedChessClass` | 2.2.1 |
-| `logic_gates.py` | 3.4 |
+| `logic_gates.py` | 3.5 |
 | `main()` | 2.2.2, 2.3.4 |
 | `main.js` | 7.5 |
 | `map-word-groups.js` | 7.3.4 |
 | `memory-etcher.js` | 7.3.5 |
 | `merkle-tree.js` | 7.3.6 |
-| `merkle_tree.py` | 3.5 |
-| `mood_furnace.py` | 3.6 |
+| `merkle_tree.py` | 3.6 |
+| `mini-wiki-gpt/` | 7.6 |
+| `model.js` | 7.6.2 |
+| `mood_furnace.py` | 3.7 |
 | `nouns/` | 4.6 |
 | `operation(x)` | 2.2.1.4, 2.3.5 |
-| `operations.py` | 3.7 |
-| `package.json` | 7.6 |
+| `operations.py` | 3.8 |
+| `package.json` | 7.7 |
 | `PERIODIC_TABLE.md` | 1.4 |
-| `preload.js` | 7.7 |
+| `preload.js` | 7.8 |
 | `prepositions/` | 4.7 |
 | `prompt-theory-foresight.js` | 7.3.7 |
 | `pronouns/` | 4.8 |
 | `psfs-core.js` | 7.3.8 |
-| `rawling_mates.py` | 3.8 |
+| `rawling_mates.py` | 3.9 |
 | `reaction-trigger-gate.js` | 7.3.9 |
-| `README.md` | 1.5, 4.10, 5.8, 7.8 |
+| `README.md` | 1.5, 4.10, 5.8, 7.6.3, 7.9 |
 | `REASONING.md` | 1.6 |
 | `return_game()` | 2.2.1.5, 2.3.6 |
-| `sentence_sorter.py` | 3.9 |
+| `sentence_sorter.py` | 3.10 |
 | `subconscious-monologue.js` | 7.3.10 |
-| `switchboard.py` | 3.10 |
+| `switchboard.py` | 3.11 |
+| `text.js` | 7.6.4 |
+| `train.js` | 7.6.5 |
 | `trait-tree-registry.js` | 7.3.11 |
 | `TREES.md` | 1.7 |
 | `verbs/` | 4.9 |
 | `verify-ledger.js` | 7.3.12 |
 | `wiki-corpus-ingestor.js` | 7.3.13 |
-| `word_class.py` | 3.11 |
-| `word_engine.py` | 3.12 |
-| `word_garden.py` | 3.13 |
+| `word_class.py` | 3.12 |
+| `word_engine.py` | 3.13 |
+| `word_garden.py` | 3.14 |
+| `write.js` | 7.6.6 |
