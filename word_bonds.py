@@ -471,6 +471,20 @@ def verdict(clause):
     return 'complete'
 
 
+def total(molecule):
+    """(words missing, words too many), counting the empty side of a junction as missing."""
+    missing = sum(joint.empty for joint in junctions(molecule.words))
+    missing += sum(max(clause.charge, 0) for clause in molecule.clauses)
+    return missing, -sum(min(clause.charge, 0) for clause in molecule.clauses)
+
+
+def total_text(molecule):
+    missing, extra = total(molecule)
+    return ', '.join(filter(None, (
+        missing and '{} missing'.format(missing), extra and '{} too many'.format(extra)))
+    ) or '0, complete'
+
+
 def show(sentence):
     molecule = bond(sentence)
     print('\n  ' + sentence.strip())
@@ -504,12 +518,7 @@ def show(sentence):
         if joint.note:
             print('            check it: ' + joint.note)
     if joints or len(molecule.clauses) > 1:
-        missing = sum(joint.empty for joint in joints)
-        missing += sum(max(clause.charge, 0) for clause in molecule.clauses)
-        extra = -sum(min(clause.charge, 0) for clause in molecule.clauses)
-        print('  TOTAL     ' + (', '.join(filter(None, (
-            missing and '{} missing'.format(missing), extra and '{} too many'.format(extra))))
-            or '0, complete'))
+        print('  TOTAL     ' + total_text(molecule))
     if molecule.formula:
         print('  FORMULA   ' + '  +  '.join(molecule.formula))
     if molecule.bonds:

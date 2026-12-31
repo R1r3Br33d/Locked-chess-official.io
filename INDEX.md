@@ -32,11 +32,12 @@ Locked-chess-official.io/
 │   ├── 3.8  operations.py
 │   ├── 3.9  rawling_mates.py
 │   ├── 3.10  sentence_sorter.py
-│   ├── 3.11 switchboard.py
-│   ├── 3.12 word_bonds.py
-│   ├── 3.13 word_class.py
-│   ├── 3.14 word_engine.py
-│   └── 3.15 word_garden.py
+│   ├── 3.11 string_define.py
+│   ├── 3.12 switchboard.py
+│   ├── 3.13 word_bonds.py
+│   ├── 3.14 word_class.py
+│   ├── 3.15 word_engine.py
+│   └── 3.16 word_garden.py
 ├── 4  English word types: english/
 │   ├── 4.1  adjectives/
 │   ├── 4.2  adverbs/
@@ -129,11 +130,12 @@ Locked-chess-official.io/
 | 3.8 | [operations.py](operations.py) | Works out + * % / - step by step, as operation, procedure, action and task, with up to 18 decimals, pi, and metric steps from milli to atto; its five word tasks pay tungsten |
 | 3.9 | [rawling_mates.py](rawling_mates.py) | Pairs flakes of ore, from .001 to .999 or finer, with the mate that makes 1 whole ore, with an abacus to show how; `--sift` sorts flakes by size on a sift screen, and `--crane` lifts the sizes you have missed |
 | 3.10 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
-| 3.11 | [switchboard.py](switchboard.py) | Wires every program together: starts any of them from one board, with one purse, and shows what each has waiting; `--wires` lists what flows between them |
-| 3.12 | [word_bonds.py](word_bonds.py) | Bonds the words of a sentence as ionic (one gives, one takes) or covalent (both share), and checks that the sentence is complete; `--talk` does the same for two people, and `--junctions` shows what each joining word instructs |
-| 3.13 | [word_class.py](word_class.py) | Names the class of any word, such as noun or verb, and sets a quiz on all nine; `--crane` lifts the classes you have missed |
-| 3.14 | [word_engine.py](word_engine.py) | Builds words from a prefix, a root and a suffix with the spelling changes between them, and takes words apart; `--tree` draws a word's roots, trunk, branches, twigs, leaves and veins |
-| 3.15 | [word_garden.py](word_garden.py) | Grows those word trees leaf by leaf, spending the ore in the purse; a full tree drops a trait coin |
+| 3.11 | [string_define.py](string_define.py) | Says what any string is, from a character up to a text, with its length, parts, classes, junctions and charge; `word = meaning` saves your own definition, split into its kind and what sets it apart, and spots one that leads back to itself; `--rules` shows the ladder |
+| 3.12 | [switchboard.py](switchboard.py) | Wires every program together: starts any of them from one board, with one purse, and shows what each has waiting; `--wires` lists what flows between them |
+| 3.13 | [word_bonds.py](word_bonds.py) | Bonds the words of a sentence as ionic (one gives, one takes) or covalent (both share), and checks that the sentence is complete; `--talk` does the same for two people, and `--junctions` shows what each joining word instructs |
+| 3.14 | [word_class.py](word_class.py) | Names the class of any word, such as noun or verb, and sets a quiz on all nine; `--crane` lifts the classes you have missed |
+| 3.15 | [word_engine.py](word_engine.py) | Builds words from a prefix, a root and a suffix with the spelling changes between them, and takes words apart; `--tree` draws a word's roots, trunk, branches, twigs, leaves and veins |
+| 3.16 | [word_garden.py](word_garden.py) | Grows those word trees leaf by leaf, spending the ore in the purse; a full tree drops a trait coin |
 
 ## 4 English word types
 
@@ -284,8 +286,9 @@ A desktop chat app built with Electron.
 | `REASONING.md` | 1.6 |
 | `return_game()` | 2.2.1.5, 2.3.6 |
 | `sentence_sorter.py` | 3.10 |
+| `string_define.py` | 3.11 |
 | `subconscious-monologue.js` | 7.3.10 |
-| `switchboard.py` | 3.11 |
+| `switchboard.py` | 3.12 |
 | `text.js` | 7.6.5 |
 | `train.js` | 7.6.6 |
 | `trait-tree-registry.js` | 7.3.11 |
@@ -293,9 +296,9 @@ A desktop chat app built with Electron.
 | `verbs/` | 4.9 |
 | `verify-ledger.js` | 7.3.12 |
 | `wiki-corpus-ingestor.js` | 7.3.13 |
-| `word_bonds.py` | 3.12 |
+| `word_bonds.py` | 3.13 |
 | `WORD_BONDS.md` | 1.8 |
-| `word_class.py` | 3.13 |
-| `word_engine.py` | 3.14 |
-| `word_garden.py` | 3.15 |
+| `word_class.py` | 3.14 |
+| `word_engine.py` | 3.15 |
+| `word_garden.py` | 3.16 |
 | `write.js` | 7.6.7 |

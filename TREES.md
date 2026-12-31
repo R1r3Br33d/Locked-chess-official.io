@@ -117,9 +117,9 @@ flowchart LR
     n38 --> n43
     n44["Switchboard"]
     n1 --> n44
-    n45["14 programs, one purse"]
+    n45["15 programs, one purse"]
     n44 --> n45
-    n46["17 wires"]
+    n46["22 wires"]
     n44 --> n46
     n47["Merkle tree: one root for every file"]
     n44 --> n47
@@ -1180,6 +1180,60 @@ flowchart LR
     n1 --> n22
     n23["that, whether: this whole side fills a hand of the verb before it"]:::leaf
     n22 --> n23
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
+```
+
+### 4.9 String define
+
+*Built: `python string_define.py "The cat sleeps."`*
+
+A string is characters in a row, and the order counts: *tea* and *eat* are two strings. Strings climb a ladder from one character to a whole text. The second tree shows your own definition, `cat = a small animal that purrs`, split into its two parts.
+
+```mermaid
+flowchart TD
+    n1["String: characters in a row"]:::core
+    n2["Character: one letter, digit, mark or space"]:::up
+    n1 -->|"starts as"| n2
+    n3["Example: c"]:::leaf
+    n2 --> n3
+    n4["Word: letters in a row that carry a meaning"]:::up
+    n2 -->|"put letters in a row"| n4
+    n5["Example: cat"]:::leaf
+    n4 --> n5
+    n6["Phrase: words in a row with no verb to hold them"]:::up
+    n4 -->|"put words together"| n6
+    n7["Example: the small cat"]:::leaf
+    n6 --> n7
+    n8["Clause: a verb with words in its hands"]:::up
+    n6 -->|"add a verb"| n8
+    n9["Example: the cat sleeps"]:::leaf
+    n8 --> n9
+    n10["Sentence: complete clauses with an end mark: charge 0"]:::up
+    n8 -->|"end it with . or ? or !"| n10
+    n11["Example: The cat sleeps."]:::leaf
+    n10 --> n11
+    n12["Text: sentences in a row"]:::up
+    n10 -->|"add a sentence"| n12
+    n13["Example: The cat sleeps. The dog runs."]:::leaf
+    n12 --> n13
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
+```
+
+```mermaid
+flowchart LR
+    n1["cat"]:::core
+    n2["Definition"]
+    n1 -->|"means"| n2
+    n3["Kind: animal"]:::up
+    n2 --> n3
+    n4["What sets it apart: small, that purrs"]:::leaf
+    n2 --> n4
+    n5["It must not lead back to cat"]
+    n2 --> n5
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
     classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
     classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
@@ -2592,20 +2646,22 @@ flowchart LR
     n1 --> n61
     n62["sentence_sorter.py"]
     n1 --> n62
-    n63["switchboard.py"]
+    n63["string_define.py"]
     n1 --> n63
-    n64["TREES.md"]
+    n64["switchboard.py"]
     n1 --> n64
-    n65["WORD_BONDS.md"]
+    n65["TREES.md"]
     n1 --> n65
-    n66["word_bonds.py"]
+    n66["WORD_BONDS.md"]
     n1 --> n66
-    n67["word_class.py"]
+    n67["word_bonds.py"]
     n1 --> n67
-    n68["word_engine.py"]
+    n68["word_class.py"]
     n1 --> n68
-    n69["word_garden.py"]
+    n69["word_engine.py"]
     n1 --> n69
+    n70["word_garden.py"]
+    n1 --> n70
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -2879,7 +2935,7 @@ flowchart LR
 
 *Built: `python switchboard.py`, or `--wires` for this list.*
 
-Blue programs earn ore, green ones grow something, and black ones are tools. Chess Pillars, Letter Faces, Logic Gates and the Merkle Tree start from the board but need nothing from the others.
+Blue programs earn ore, green ones grow something, and black ones are tools. Chess Pillars, Logic Gates and the Merkle Tree start from the board but need nothing from the others.
 
 ```mermaid
 flowchart LR
@@ -2896,8 +2952,9 @@ flowchart LR
     n11["Logic Gates"]:::south
     n12["Merkle Tree"]:::south
     n13["Sentence Sorter"]:::south
-    n14["Word Bonds"]:::south
-    n15["Word Engine"]:::south
+    n14["String Define"]:::south
+    n15["Word Bonds"]:::south
+    n16["Word Engine"]:::south
     n2 -->|"ore"| n1
     n3 -->|"ore"| n1
     n4 -->|"ore"| n1
@@ -2910,11 +2967,16 @@ flowchart LR
     n7 -->|"mood coins, blobs and lithium"| n1
     n1 -->|"lithium, to run the timer faster"| n7
     n4 -->|"sums"| n7
-    n13 -->|"labelled words"| n14
-    n13 -->|"word lists"| n15
+    n13 -->|"word lists"| n14
+    n13 -->|"labelled words"| n15
+    n6 -->|"classes"| n14
+    n16 -->|"word parts"| n14
+    n15 -->|"clauses, junctions and charge"| n14
+    n10 -->|"letter numbers"| n14
+    n13 -->|"word lists"| n16
     n13 -->|"word lists"| n6
-    n15 -->|"word parts"| n6
-    n15 -->|"trees"| n8
+    n16 -->|"word parts"| n6
+    n16 -->|"trees"| n8
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
     classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
     classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
