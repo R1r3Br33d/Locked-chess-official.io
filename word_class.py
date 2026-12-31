@@ -22,7 +22,7 @@ from difflib import get_close_matches
 
 import sentence_sorter as sorter
 import word_engine as words
-from cube_quest import CLASSES, PURSE_FILE, Purse, depth, positive, show_crane
+from cube_quest import CLASSES, PURSE_FILE, Purse, positive, run_crane, show_crane
 
 # What each class does, and the ore it pays. The ore follows the question the class answers.
 CLASS = {
@@ -225,10 +225,7 @@ def ask(kind, rng, purse):
 
 def lift(kind, rng, purse):
     print('\nPlatelet: lifting {}'.format(kind))
-    if ask(kind, rng, purse):
-        print('  ' + purse.lift(kind))
-    else:
-        print('  {} stays {}.'.format(kind, depth(purse.sunk[kind])))
+    purse.settle(kind, ask(kind, rng, purse))
 
 
 def quiz(purse, rounds, rng):
@@ -247,18 +244,6 @@ def quiz(purse, rounds, rng):
     show_crane(purse, CLASSES)
 
 
-def run_crane(purse, rng):
-    try:
-        while purse.lowest(CLASSES):
-            show_crane(purse, CLASSES)
-            lift(purse.lowest(CLASSES), rng, purse)
-            purse.load()
-        show_crane(purse, CLASSES)
-        print('\nEverything is level, so there is nothing to lift.')
-    except (EOFError, KeyboardInterrupt):
-        print('\nStopped. The crane remembers where you got to.')
-
-
 def main():
     parser = argparse.ArgumentParser(description='Find and practise word classes.')
     parser.add_argument('words', nargs='*', help='words to name the class of')
@@ -275,7 +260,8 @@ def main():
     elif args.words:
         show_words(args.words)
     elif args.crane:
-        run_crane(Purse(args.purse), random.Random(args.seed))
+        purse, rng = Purse(args.purse), random.Random(args.seed)
+        run_crane(purse, CLASSES, lambda kind: lift(kind, rng, purse))
     else:
         quiz(Purse(args.purse), args.rounds, random.Random(args.seed))
 

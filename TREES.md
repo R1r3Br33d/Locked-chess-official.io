@@ -815,7 +815,36 @@ flowchart LR
     classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
 ```
 
-### 4.5 Word class
+### 4.5 Sift screen
+
+*Built: `python rawling_mates.py --sift .653 .347 .045 .003`*
+
+A flake stays on the first screen whose holes it cannot fall through. The screen also points out mates, such as .653 and .347. The crane lifts the sizes you miss.
+
+```mermaid
+flowchart TD
+    n1["Flakes: .653 .347 .045 .003"]:::core
+    n2["Screen with .500 holes"]:::bark
+    n1 --> n2
+    n3[".653: chunks"]:::leaf
+    n2 -->|"stays"| n3
+    n4["Screen with .100 holes"]:::bark
+    n2 -->|"falls through"| n4
+    n5[".347: grains"]:::leaf
+    n4 -->|"stays"| n5
+    n6["Screen with .010 holes"]:::bark
+    n4 -->|"falls through"| n6
+    n7[".045: fines"]:::leaf
+    n6 -->|"stays"| n7
+    n8["Tray: .003 is dust"]:::south
+    n6 -->|"falls through"| n8
+    classDef bark fill:#7a4a21,stroke:#3b2411,color:#ffffff
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
+    classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
+```
+
+### 4.6 Word class
 
 *Built: `python word_class.py crane lift laughed`*
 
@@ -1058,7 +1087,7 @@ flowchart LR
 
 *Built: `python cube_quest.py --crane`*
 
-A missed question sinks one level. A platelet is an extra quest on the lowest one. Solve it first time and the crane lifts it one level. The purse remembers the levels, and the word class quiz uses the same crane.
+A missed question sinks one level. A platelet is an extra quest on the lowest one. Solve it first time and the crane lifts it one level. The purse remembers the levels, and the word class quiz and Rawling Mates use the same crane.
 
 ```mermaid
 flowchart LR

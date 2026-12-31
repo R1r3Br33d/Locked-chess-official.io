@@ -113,9 +113,12 @@ PAIRS = {'history': ('order', 'record'), 'movement': ('direction', 'number'),
 MOODS = {'bright': ('excited', 'happy'), 'steady': ('brave', 'calm', 'proud'),
          'tense': ('afraid', 'angry', 'nervous'), 'low': ('bored', 'lonely', 'sad', 'tired')}
 EMOTIONS = tuple(emotion for emotions in MOODS.values() for emotion in emotions)
-# The nine word classes, for word_class.py. The crane lifts these as well as the quest cells.
+# The crane lifts quest cells, the nine word classes of word_class.py, and the four sizes of
+# flake in rawling_mates.py.
 CLASSES = ('noun', 'pronoun', 'determiner', 'adjective', 'verb', 'adverb', 'preposition',
            'conjunction', 'interjection')
+FLAKES = ('chunks', 'grains', 'fines', 'dust')
+LIFTABLE = tuple(ORES) + CLASSES + FLAKES
 DEEPEST = 5     # how far a missed question can sink
 CRAFTS = ('blob', 'lithium')    # what the furnace makes from full sets of mood coins
 PURSE_FILE = Path.home() / '.cube_quest_purse.json'
@@ -645,7 +648,7 @@ class Purse:
                                        ('levels', TRAITS, self.levels),
                                        ('moods', EMOTIONS, self.moods),
                                        ('crafts', CRAFTS, self.crafts),
-                                       ('sunk', tuple(ORES) + CLASSES, self.sunk)):
+                                       ('sunk', LIFTABLE, self.sunk)):
                 for key, count in data[kind].items():
                     if key not in names or type(count) is not int or count < 0:
                         raise ValueError(key)
@@ -689,19 +692,22 @@ class Purse:
         self.write()
 
     def sink(self, name):
-        """Lower a missed cell or word class by one level."""
+        """Lower a missed name in LIFTABLE by one level."""
         self.load()
         self.sunk[name] = min(DEEPEST, self.sunk[name] + 1)
         self.write()
 
-    def lift(self, name):
-        """Let the crane raise a cell or word class by one level."""
+    def settle(self, name, right):
+        """After a platelet, let the crane raise a name one level if the answer was right."""
         self.load()
         before = self.sunk[name]
+        if not right:
+            print('  The crane leaves {} at {}.'.format(name, depth(before)))
+            return
         self.sunk[name] = max(0, before - 1)
         self.write()
-        return 'The crane lifts {} from {} to {}.'.format(
-            name, depth(before), depth(self.sunk[name]))
+        print('  The crane lifts {} from {} to {}.'.format(
+            name, depth(before), depth(self.sunk[name])))
 
     def lowest(self, names):
         """The name that has sunk furthest, or None if they are all level."""
@@ -803,8 +809,7 @@ class Purse:
                 '{} {}'.format(self.crafts[c], c) for c in CRAFTS if self.crafts[c]))
         if +self.sunk:
             lines.append('  To lift: ' + ', '.join(
-                '{} {}'.format(n, depth(self.sunk[n])) for n in tuple(ORES) + CLASSES
-                if self.sunk[n]))
+                '{} {}'.format(n, depth(self.sunk[n])) for n in LIFTABLE if self.sunk[n]))
         if self.garden:
             lines.append('  Garden: ' + count_leaves(self.garden))
         return '\n'.join(lines)
@@ -983,25 +988,25 @@ def platelet(cell, board, quests, rng, purse):
         p = board(rng)
         quest = next((q for q in quests(p, rng) if q.cell == cell), None)
     show(p, 'Platelet quest: lifting {}'.format(cell))
-    if ask(quest, rng, purse=purse):
-        print('  ' + purse.lift(cell))
+    purse.settle(cell, ask(quest, rng, purse=purse))
+
+
+def lift_cell(cell, rng, purse):
+    purse.used.clear()
+    if cell in BLOCK_CELLS:
+        platelet(cell, block_board, block_quests, rng, purse)
     else:
-        print('  {} stays {}.'.format(cell, depth(purse.sunk[cell])))
+        platelet(cell, Position, make_quests, rng, purse)
 
 
-def run_crane(purse, rng):
-    """Play platelets, lowest cell first, until every cell is level."""
+def run_crane(purse, names, platelet_for):
+    """Play platelets, lowest name first, until every one is level."""
     try:
-        while purse.lowest(ORES):
-            show_crane(purse, ORES)
-            cell = purse.lowest(ORES)
-            purse.used.clear()
-            if cell in BLOCK_CELLS:
-                platelet(cell, block_board, block_quests, rng, purse)
-            else:
-                platelet(cell, Position, make_quests, rng, purse)
+        while purse.lowest(names):
+            show_crane(purse, names)
+            platelet_for(purse.lowest(names))
             purse.load()
-        show_crane(purse, ORES)
+        show_crane(purse, names)
         print('\nEverything is level, so there is nothing to lift.')
     except (EOFError, KeyboardInterrupt):
         print('\nStopped. The crane remembers where you got to.')
@@ -1339,7 +1344,8 @@ def main():
     if args.distribution:
         show_distribution(Purse(args.purse))
     elif args.crane:
-        run_crane(Purse(args.purse), rng)
+        purse = Purse(args.purse)
+        run_crane(purse, ORES, lambda cell: lift_cell(cell, rng, purse))
     elif args.compass:
         compass(Purse(args.purse))
     elif args.cross is not None:
