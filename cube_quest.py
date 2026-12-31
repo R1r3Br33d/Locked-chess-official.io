@@ -20,6 +20,10 @@ coin removes every wrong option its trait can see. During a quest, type:
     self           show your genotype
     use guard      use the trait's level, without spending a coin
 
+A question you miss sinks one level, down to 5. A platelet is an extra quest on your lowest
+question, and solving it first time lets the crane lift it a level. Your purse remembers what
+has sunk, and --crane plays platelets until everything is level again.
+
 Levels cost 1, 2, then 3 coins. Level 1 counts the wrong options a trait can see,
 level 2 removes one of them, and level 3 removes them all. Levels 2 and 3 remove
 options once per round for each trait.
@@ -91,6 +95,7 @@ ORES = {'When-What': ('mercury', 'nickel'), 'When-Who': ('mercury', 'gold'),
         'Goal': ('titanium',), 'Plan': ('titanium',),
         'Execute': ('tungsten',), 'How': ('tungsten',),
         'Behavior': ('nickel',), 'Warning': ('titanium',), 'Response': ('tungsten',)}
+BLOCK_CELLS = ('Behavior', 'Warning', 'Response')     # asked only in --blocks rounds
 METALS = ('gold', 'silver', 'titanium', 'nickel', 'mercury', 'tungsten')
 RECIPES = {'order': {'mercury': 2, 'silver': 1}, 'record': {'nickel': 2, 'gold': 1},
            'direction': {'titanium': 2, 'nickel': 1}, 'number': {'tungsten': 2, 'nickel': 1},
@@ -108,6 +113,10 @@ PAIRS = {'history': ('order', 'record'), 'movement': ('direction', 'number'),
 MOODS = {'bright': ('excited', 'happy'), 'steady': ('brave', 'calm', 'proud'),
          'tense': ('afraid', 'angry', 'nervous'), 'low': ('bored', 'lonely', 'sad', 'tired')}
 EMOTIONS = tuple(emotion for emotions in MOODS.values() for emotion in emotions)
+# The nine word classes, for word_class.py. The crane lifts these as well as the quest cells.
+CLASSES = ('noun', 'pronoun', 'determiner', 'adjective', 'verb', 'adverb', 'preposition',
+           'conjunction', 'interjection')
+DEEPEST = 5     # how far a missed question can sink
 CRAFTS = ('blob', 'lithium')    # what the furnace makes from full sets of mood coins
 PURSE_FILE = Path.home() / '.cube_quest_purse.json'
 
@@ -615,6 +624,7 @@ class Purse:
         self.moods = Counter()  # mood coins by emotion
         self.crafts = Counter()     # blobs and lithium
         self.garden = set()     # leaves grown in word_garden.py
+        self.sunk = Counter()   # how far each missed cell or word class has sunk
         self.genes = {}     # trait: recent results, such as '1101'
         self.used = set()   # traits and pairs that have removed options this round
         self.load()
@@ -622,22 +632,26 @@ class Purse:
     def load(self):
         if not self.path.exists():
             return
-        for store in (self.ores, self.coins, self.levels, self.moods, self.crafts, self.genes,
-                      self.garden):
+        for store in (self.ores, self.coins, self.levels, self.moods, self.crafts, self.sunk,
+                      self.genes, self.garden):
             store.clear()
         try:
             data = json.loads(self.path.read_text(encoding='utf-8'))
             data.setdefault('levels', {})   # purses saved before levels existed
             data.setdefault('moods', {})    # or before mood coins
             data.setdefault('crafts', {})   # or before blobs
+            data.setdefault('sunk', {})     # or before the crane
             for kind, names, store in (('ores', METALS, self.ores), ('coins', TRAITS, self.coins),
                                        ('levels', TRAITS, self.levels),
                                        ('moods', EMOTIONS, self.moods),
-                                       ('crafts', CRAFTS, self.crafts)):
+                                       ('crafts', CRAFTS, self.crafts),
+                                       ('sunk', tuple(ORES) + CLASSES, self.sunk)):
                 for key, count in data[kind].items():
                     if key not in names or type(count) is not int or count < 0:
                         raise ValueError(key)
                     if kind == 'levels' and count >= len(LEVELS):
+                        raise ValueError(key)
+                    if kind == 'sunk' and count > DEEPEST:
                         raise ValueError(key)
                     store[key] = count
             for trait, results in data.get('genes', {}).items():
@@ -656,7 +670,7 @@ class Purse:
     def write(self):
         data = {'ores': dict(+self.ores), 'coins': dict(+self.coins),
                 'levels': dict(+self.levels), 'moods': dict(+self.moods),
-                'crafts': dict(+self.crafts), 'genes': self.genes,
+                'crafts': dict(+self.crafts), 'sunk': dict(+self.sunk), 'genes': self.genes,
                 'garden': sorted(self.garden)}
         draft = self.path.with_name(self.path.name + '.tmp')
         draft.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
@@ -667,6 +681,31 @@ class Purse:
         self.ores.update(ORES[cell])
         self.write()
         return ' + '.join('1 ' + ore for ore in ORES[cell])
+
+    def gain(self, metal):
+        """Add 1 ore from another game."""
+        self.load()
+        self.ores[metal] += 1
+        self.write()
+
+    def sink(self, name):
+        """Lower a missed cell or word class by one level."""
+        self.load()
+        self.sunk[name] = min(DEEPEST, self.sunk[name] + 1)
+        self.write()
+
+    def lift(self, name):
+        """Let the crane raise a cell or word class by one level."""
+        self.load()
+        before = self.sunk[name]
+        self.sunk[name] = max(0, before - 1)
+        self.write()
+        return 'The crane lifts {} from {} to {}.'.format(
+            name, depth(before), depth(self.sunk[name]))
+
+    def lowest(self, names):
+        """The name that has sunk furthest, or None if they are all level."""
+        return max((n for n in names if self.sunk[n]), key=lambda n: self.sunk[n], default=None)
 
     def feel(self, emotion):
         """Add a mood coin."""
@@ -762,9 +801,27 @@ class Purse:
         if +self.crafts:
             lines.append('  Crafts: ' + ', '.join(
                 '{} {}'.format(self.crafts[c], c) for c in CRAFTS if self.crafts[c]))
+        if +self.sunk:
+            lines.append('  To lift: ' + ', '.join(
+                '{} {}'.format(n, depth(self.sunk[n])) for n in tuple(ORES) + CLASSES
+                if self.sunk[n]))
         if self.garden:
             lines.append('  Garden: ' + count_leaves(self.garden))
         return '\n'.join(lines)
+
+
+def depth(levels):
+    return '{} down'.format(levels) if levels else 'level'
+
+
+def show_crane(purse, names):
+    """Print which names are level and which have sunk, lowest last."""
+    print('\nTHE CRANE')
+    for levels in range(DEEPEST + 1):
+        here = [n for n in names if purse.sunk[n] == levels]
+        if here:
+            hook = '  <- lift next' if purse.lowest(names) in here else ''
+            print('  {:<8}{}{}'.format(depth(levels), ', '.join(here), hook))
 
 
 def count_leaves(garden):
@@ -883,8 +940,8 @@ def ask(quest, rng, auto=False, purse=None, ore=True):
 
 
 def play(rng, rounds, auto, purse=None, blocks=None):
-    """Play linked rounds. A platelet, one extra quest, patches the most-missed cell."""
-    missed = {}
+    """Play linked rounds. After each one, a platelet works on the cell that has sunk furthest."""
+    asked = set()   # only cells that this kind of round can ask about
     p = None
     quests = block_quests if blocks else make_quests
 
@@ -901,30 +958,53 @@ def play(rng, rounds, auto, purse=None, blocks=None):
                 purse.used.clear()
             show(p, 'Quest {}{}'.format(number, ' (continued)' if linked else ''))
             for quest in quests(p, rng):
+                asked.add(quest.cell)
                 if not ask(quest, rng, auto, purse):
-                    missed[quest.cell] = missed.get(quest.cell, 0) + 1
+                    purse.sink(quest.cell)
             if blocks:
                 reflect(p.behavior, rng, auto)
             else:
                 print('\nQuest solved: the king is safe on {}.'.format(name(p.target)))
-            if missed:
-                cell = max(missed, key=missed.get)
-                quest = None
-                while not quest:    # not every blocking board tests every cell
-                    extra = board(rng)
-                    quest = next((q for q in quests(extra, rng) if q.cell == cell), None)
-                show(extra, 'Platelet quest: patching {}'.format(cell))
-                if ask(quest, rng, purse=purse):
-                    missed[cell] -= 1
-                    print('  Sealed one gap in {}.'.format(cell))
-                    if not missed[cell]:
-                        del missed[cell]
             if purse:
+                cell = purse.lowest(c for c in ORES if c in asked)
+                if cell:
+                    platelet(cell, board, quests, rng, purse)
                 print('\n' + purse.show())
     except (EOFError, KeyboardInterrupt):
         print('\nStopped.')
-    if missed:
-        print('Practice next: ' + max(missed, key=missed.get))
+    if purse and purse.lowest(ORES):
+        print('Practice next: {}. Type: python cube_quest.py --crane'.format(purse.lowest(ORES)))
+
+
+def platelet(cell, board, quests, rng, purse):
+    """One extra quest on a cell. A right first answer lets the crane lift it one level."""
+    quest = None
+    while not quest:    # not every blocking board tests every cell
+        p = board(rng)
+        quest = next((q for q in quests(p, rng) if q.cell == cell), None)
+    show(p, 'Platelet quest: lifting {}'.format(cell))
+    if ask(quest, rng, purse=purse):
+        print('  ' + purse.lift(cell))
+    else:
+        print('  {} stays {}.'.format(cell, depth(purse.sunk[cell])))
+
+
+def run_crane(purse, rng):
+    """Play platelets, lowest cell first, until every cell is level."""
+    try:
+        while purse.lowest(ORES):
+            show_crane(purse, ORES)
+            cell = purse.lowest(ORES)
+            purse.used.clear()
+            if cell in BLOCK_CELLS:
+                platelet(cell, block_board, block_quests, rng, purse)
+            else:
+                platelet(cell, Position, make_quests, rng, purse)
+            purse.load()
+        show_crane(purse, ORES)
+        print('\nEverything is level, so there is nothing to lift.')
+    except (EOFError, KeyboardInterrupt):
+        print('\nStopped. The crane remembers where you got to.')
 
 
 def show(p, title):
@@ -1239,6 +1319,8 @@ def main():
                              'or evolve from them with --evolve')
     parser.add_argument('--distribution', action='store_true',
                         help='show what your purse holds, and the share of each item')
+    parser.add_argument('--crane', action='store_true',
+                        help='lift the questions you have missed, lowest first')
     parser.add_argument('--compass', action='store_true', help='show your next step')
     parser.add_argument('--cross', nargs='?', const='', metavar='PURSE',
                         help='breed with another purse file (default: a random partner)')
@@ -1256,6 +1338,8 @@ def main():
     rng = random.Random(args.seed)
     if args.distribution:
         show_distribution(Purse(args.purse))
+    elif args.crane:
+        run_crane(Purse(args.purse), rng)
     elif args.compass:
         compass(Purse(args.purse))
     elif args.cross is not None:

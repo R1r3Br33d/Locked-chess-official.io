@@ -15,7 +15,7 @@ import argparse
 from collections import Counter
 
 import word_engine as words
-from cube_quest import METALS, ORES, PURSE_FILE, TRAITS, Purse, count_leaves
+from cube_quest import BLOCK_CELLS, METALS, ORES, PURSE_FILE, TRAITS, Purse, count_leaves
 
 # Each part of a tree, the ore it is made of, and why. The reasons follow the cube's faces.
 MATERIAL = (
@@ -26,7 +26,6 @@ MATERIAL = (
     ('LEAF', 'gold', 'each finished word', 'Who, the face that points up'),
     ('VEINS', 'nickel', 'the parts inside each leaf', 'What, the meaning it carries'))
 ORE = {part: ore for part, ore, _, _ in MATERIAL}
-BLOCK_CELLS = ('Behavior', 'Warning', 'Response')     # quests asked only in --blocks rounds
 GROWN, READY, WAITING = '●', '○', '·'
 
 

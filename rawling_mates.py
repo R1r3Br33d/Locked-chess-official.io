@@ -100,9 +100,7 @@ def play(purse, rounds, rng, places=PLACES):
                     'much' if total > WHOLE else 'little'))
                 first = False
             if first:
-                purse.load()
-                purse.ores[metal] += 1
-                purse.write()
+                purse.gain(metal)
                 earned += 1
             print('  Mates! They make 1 whole ore.' + (
                 ' You earn 1 {}.'.format(metal) if first else ''))
