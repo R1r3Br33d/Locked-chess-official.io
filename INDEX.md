@@ -18,7 +18,8 @@ Locked-chess-official.io/
 │   ├── 2.2  locked_chess_game_class.py
 │   └── 2.3  locked_chess_game_module.py
 ├── 3  Programs
-│   └── 3.1  cube_quest.py
+│   ├── 3.1  cube_quest.py
+│   └── 3.2  sentence_sorter.py
 └── 4  English word types: english/
     ├── 4.1  adjectives/
     ├── 4.2  adverbs/
@@ -77,6 +78,7 @@ Locked-chess-official.io/
 | No. | File | Contents |
 | --- | --- | --- |
 | 3.1 | [cube_quest.py](cube_quest.py) | Generates linked chess positions, solves each through eight multiple-choice quests, and evolves the traits that solve them |
+| 3.2 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
 
 ## 4 English word types
 
@@ -122,4 +124,5 @@ Each folder holds plain word lists, one word per line.
 | `pronouns/` | 4.8 |
 | `README.md` | 1.4, 4.10 |
 | `return_game()` | 2.2.1.5, 2.3.6 |
+| `sentence_sorter.py` | 3.2 |
 | `verbs/` | 4.9 |

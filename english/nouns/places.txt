@@ -1,5 +1,6 @@
 beach
 bridge
+center
 city
 country
 forest

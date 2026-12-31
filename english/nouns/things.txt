@@ -1,4 +1,5 @@
 apple
+bishop
 board
 book
 chair
@@ -7,15 +8,20 @@ coin
 cube
 door
 fire
+game
 hammer
 key
+knight
 lamp
 map
 metal
 ore
+pawn
 phone
 rock
+rook
 ship
+square
 stone
 table
 tree

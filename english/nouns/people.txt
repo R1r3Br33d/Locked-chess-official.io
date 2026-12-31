@@ -4,6 +4,7 @@ brother
 child
 doctor
 driver
+enemy
 farmer
 father
 friend
@@ -16,4 +17,5 @@ queen
 sister
 student
 teacher
+winner
 woman

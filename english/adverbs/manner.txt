@@ -2,7 +2,9 @@ badly
 carefully
 clearly
 easily
+fast
 gently
+hard
 loudly
 quickly
 quietly

@@ -3,9 +3,16 @@ choose
 decide
 forget
 guess
+hope
 imagine
 know
 learn
+like
+love
+need
+plan
 remember
 think
 understand
+want
+wish

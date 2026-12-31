@@ -1,10 +1,13 @@
 bad
+broken
 clean
 clear
 difficult
 dirty
 easy
+fast
 good
+hard
 heavy
 light
 quiet

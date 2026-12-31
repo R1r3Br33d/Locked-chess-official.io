@@ -1,5 +1,7 @@
 ancient
+early
 fresh
+late
 modern
 new
 old

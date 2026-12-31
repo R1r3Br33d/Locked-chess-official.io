@@ -2,7 +2,7 @@
 
 One folder for each word type and one file for each group within it. Every file lists one word per line, in alphabetical order.
 
-The small groups (articles, pronouns, forms of "be") are close to complete. Nouns, verbs, adjectives and adverbs are starter lists.
+The small groups (articles, pronouns, forms of "be") are close to complete. Nouns, verbs, adjectives and adverbs are starter lists. `sentence_sorter.py` reads these files, so a word added here is recognised straight away.
 
 ## Tree
 
@@ -107,3 +107,4 @@ A word can appear in several files, because its type depends on the sentence:
 | since | conjunction | since you asked |
 | that | determiner | that coin |
 | that | pronoun | I know that |
+| that | conjunction | I know that she won |
