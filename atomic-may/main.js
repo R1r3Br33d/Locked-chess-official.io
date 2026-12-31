@@ -8,7 +8,7 @@ const { PromptTheoryForesightEngine } = require('./engine/prompt-theory-foresigh
 const { SubconsciousMonologueEngine } = require('./engine/subconscious-monologue.js');
 const { SimFlowersMemoryEtcher } = require('./engine/memory-etcher.js');
 const { evaluateTraitTree } = require('./engine/trait-tree-registry.js');
-const { verifyLedgerIntegrity } = require('./engine/verify-ledger.js');
+const { verifyLedgerIntegrity, verifyBlock } = require('./engine/verify-ledger.js');
 const { WikiCorpusIngestor } = require('./engine/wiki-corpus-ingestor.js');
 const { CubeKnowledge } = require('./engine/cube-knowledge.js');
 
@@ -196,12 +196,7 @@ ipcMain.handle('atomic-may:read-vault-file', async (_event, { tierName, filename
 });
 
 ipcMain.handle('atomic-may:verify-merkle-seal', async (_event, blockId) => {
-  const ledgerPath = path.join(vaultDir, '.admin-lock', 'upkeep-ledger.audit');
-  if (!fs.existsSync(ledgerPath)) return { valid: false, reason: 'Ledger not found' };
-  const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
-  const block = ledger.find(b => b.block_id === blockId);
-  if (!block) return { valid: false, reason: 'Block ID not found' };
-  return { valid: true, blockId: block.block_id, hash: block.cryptographic_hash, message: `SHA-256 seal verified for ${block.block_id}.` };
+  return verifyBlock(vaultDir, blockId);
 });
 
 ipcMain.handle('atomic-may:verify-full-ledger', async () => {

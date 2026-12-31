@@ -113,14 +113,15 @@ class WikiCorpusIngestor extends EventEmitter {
             const evalData = this.evaluateArticleMass(currentTitle, fullText);
 
             if (evalData.mmlScore >= minMass) {
+              const content = `[WIKI:${evalData.title}] ${evalData.abstract}`;
               const sparkId = this.psfs.ingestSpark(
-                `[WIKI:${evalData.title}] ${evalData.abstract}`,
+                content,
                 ['WIKIPEDIA', evalData.bondFormula, ...evalData.activeRoots]
               );
 
               const compileResult = this.memoryEtcher.etchAndCompileMemory(
                 sparkId,
-                evalData.abstract,
+                content,
                 evalData.mmlScore,
                 evalData.moralCatalysts
               );

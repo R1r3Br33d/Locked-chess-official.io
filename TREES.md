@@ -1773,6 +1773,8 @@ flowchart TD
     n7 --> n10
     n11["Sealed in the ledger, and 2 traits gain 25 XP"]
     n6 -->|"mass 0.75 or more"| n11
+    n12["New leaf on the signed Merkle tree"]
+    n11 --> n12
 ```
 
 ### 14.2 Flower gate
@@ -1866,7 +1868,7 @@ flowchart LR
     n10 --> n11
     n12[".admin-lock/"]
     n1 --> n12
-    n13["Sealed ledger and its keys"]
+    n13["Sealed ledger, its signed Merkle tree and its keys"]
     n12 --> n13
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
@@ -2136,88 +2138,92 @@ flowchart LR
     n5 --> n6
     n7["flower-gate-engine.js"]
     n5 --> n7
-    n8["map-word-groups.js"]
+    n8["ledger-tree.js"]
     n5 --> n8
-    n9["memory-etcher.js"]
+    n9["map-word-groups.js"]
     n5 --> n9
-    n10["prompt-theory-foresight.js"]
+    n10["memory-etcher.js"]
     n5 --> n10
-    n11["psfs-core.js"]
+    n11["merkle-tree.js"]
     n5 --> n11
-    n12["reaction-trigger-gate.js"]
+    n12["prompt-theory-foresight.js"]
     n5 --> n12
-    n13["subconscious-monologue.js"]
+    n13["psfs-core.js"]
     n5 --> n13
-    n14["trait-tree-registry.js"]
+    n14["reaction-trigger-gate.js"]
     n5 --> n14
-    n15["verify-ledger.js"]
+    n15["subconscious-monologue.js"]
     n5 --> n15
-    n16["wiki-corpus-ingestor.js"]
+    n16["trait-tree-registry.js"]
     n5 --> n16
-    n17[".gitignore"]
-    n2 --> n17
-    n18["index.html"]
-    n2 --> n18
-    n19["main.js"]
+    n17["verify-ledger.js"]
+    n5 --> n17
+    n18["wiki-corpus-ingestor.js"]
+    n5 --> n18
+    n19[".gitignore"]
     n2 --> n19
-    n20["package.json"]
+    n20["index.html"]
     n2 --> n20
-    n21["preload.js"]
+    n21["main.js"]
     n2 --> n21
-    n22["README.md"]
+    n22["package.json"]
     n2 --> n22
-    n23["elemental_english/"]
-    n1 --> n23
-    n24["english/"]
-    n1 --> n24
-    n25["locked_chess_game_module/"]
+    n23["preload.js"]
+    n2 --> n23
+    n24["README.md"]
+    n2 --> n24
+    n25["elemental_english/"]
     n1 --> n25
-    n26["__init__.py"]
-    n25 --> n26
-    n27["locked_chess_game_class.py"]
-    n25 --> n27
-    n28["locked_chess_game_module.py"]
-    n25 --> n28
-    n29["cube_quest.py"]
-    n1 --> n29
-    n30["elements.csv"]
-    n1 --> n30
-    n31["EXCEPTION_EXPLAIN.md"]
+    n26["english/"]
+    n1 --> n26
+    n27["locked_chess_game_module/"]
+    n1 --> n27
+    n28["__init__.py"]
+    n27 --> n28
+    n29["locked_chess_game_class.py"]
+    n27 --> n29
+    n30["locked_chess_game_module.py"]
+    n27 --> n30
+    n31["cube_quest.py"]
     n1 --> n31
-    n32["Help_in_main().md"]
+    n32["elements.csv"]
     n1 --> n32
-    n33["INDEX.md"]
+    n33["EXCEPTION_EXPLAIN.md"]
     n1 --> n33
-    n34["inquiry_board.py"]
+    n34["Help_in_main().md"]
     n1 --> n34
-    n35["logic_gates.py"]
+    n35["INDEX.md"]
     n1 --> n35
-    n36["merkle_tree.py"]
+    n36["inquiry_board.py"]
     n1 --> n36
-    n37["mood_furnace.py"]
+    n37["logic_gates.py"]
     n1 --> n37
-    n38["operations.py"]
+    n38["merkle_tree.py"]
     n1 --> n38
-    n39["PERIODIC_TABLE.md"]
+    n39["mood_furnace.py"]
     n1 --> n39
-    n40["rawling_mates.py"]
+    n40["operations.py"]
     n1 --> n40
-    n41["README.md"]
+    n41["PERIODIC_TABLE.md"]
     n1 --> n41
-    n42["REASONING.md"]
+    n42["rawling_mates.py"]
     n1 --> n42
-    n43["sentence_sorter.py"]
+    n43["README.md"]
     n1 --> n43
-    n44["switchboard.py"]
+    n44["REASONING.md"]
     n1 --> n44
-    n45["TREES.md"]
+    n45["sentence_sorter.py"]
     n1 --> n45
-    n46["word_class.py"]
+    n46["switchboard.py"]
     n1 --> n46
-    n47["word_engine.py"]
+    n47["TREES.md"]
     n1 --> n47
-    n48["word_garden.py"]
+    n48["word_class.py"]
     n1 --> n48
+    n49["word_engine.py"]
+    n1 --> n49
+    n50["word_garden.py"]
+    n1 --> n50
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 

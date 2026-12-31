@@ -23,14 +23,17 @@ class PersonalityStoreFileSystem {
   }
 
   ingestSpark(content, tags = []) {
-    const sparkId = `GISO-${Date.now()}`;
+    const folder = path.join(this.vaultDir, '01-episodic-isotopes');
+    const baseId = `GISO-${Date.now()}`;
+    let sparkId = baseId;     // two messages can arrive in the same millisecond
+    for (let n = 2; fs.existsSync(path.join(folder, `${sparkId}.json`)); n++) sparkId = `${baseId}-${n}`;
     const record = {
       id: sparkId,
       content,
       tags,
       createdAt: new Date().toISOString()
     };
-    const outPath = path.join(this.vaultDir, '01-episodic-isotopes', `${sparkId}.json`);
+    const outPath = path.join(folder, `${sparkId}.json`);
     fs.writeFileSync(outPath, JSON.stringify(record, null, 2));
     return sparkId;
   }

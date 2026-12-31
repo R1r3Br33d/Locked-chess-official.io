@@ -185,15 +185,17 @@ A desktop chat app built with Electron.
 | --- | --- | --- |
 | 7.3.1 | [cube-knowledge.js](atomic-may/engine/cube-knowledge.js) | Answers questions about elements, cube places and sums |
 | 7.3.2 | [flower-gate-engine.js](atomic-may/engine/flower-gate-engine.js) | Decides whether to react, and remembers each person |
-| 7.3.3 | [map-word-groups.js](atomic-may/engine/map-word-groups.js) | Word groups for each root |
-| 7.3.4 | [memory-etcher.js](atomic-may/engine/memory-etcher.js) | Seals messages in a signed ledger and awards XP |
-| 7.3.5 | [prompt-theory-foresight.js](atomic-may/engine/prompt-theory-foresight.js) | Scores the three reply routes |
-| 7.3.6 | [psfs-core.js](atomic-may/engine/psfs-core.js) | Creates the vault and saves messages |
-| 7.3.7 | [reaction-trigger-gate.js](atomic-may/engine/reaction-trigger-gate.js) | The rules for reacting |
-| 7.3.8 | [subconscious-monologue.js](atomic-may/engine/subconscious-monologue.js) | Chooses the phrases for a reply |
-| 7.3.9 | [trait-tree-registry.js](atomic-may/engine/trait-tree-registry.js) | The five roots and twelve traits |
-| 7.3.10 | [verify-ledger.js](atomic-may/engine/verify-ledger.js) | Checks the ledger |
-| 7.3.11 | [wiki-corpus-ingestor.js](atomic-may/engine/wiki-corpus-ingestor.js) | Loads and searches Wikipedia archives |
+| 7.3.3 | [ledger-tree.js](atomic-may/engine/ledger-tree.js) | Keeps the signed Merkle tree of the ledger |
+| 7.3.4 | [map-word-groups.js](atomic-may/engine/map-word-groups.js) | Word groups for each root |
+| 7.3.5 | [memory-etcher.js](atomic-may/engine/memory-etcher.js) | Seals messages in a signed ledger and awards XP |
+| 7.3.6 | [merkle-tree.js](atomic-may/engine/merkle-tree.js) | Joins fingerprints into one root and proves a leaf, like `merkle_tree.py` |
+| 7.3.7 | [prompt-theory-foresight.js](atomic-may/engine/prompt-theory-foresight.js) | Scores the three reply routes |
+| 7.3.8 | [psfs-core.js](atomic-may/engine/psfs-core.js) | Creates the vault and saves messages |
+| 7.3.9 | [reaction-trigger-gate.js](atomic-may/engine/reaction-trigger-gate.js) | The rules for reacting |
+| 7.3.10 | [subconscious-monologue.js](atomic-may/engine/subconscious-monologue.js) | Chooses the phrases for a reply |
+| 7.3.11 | [trait-tree-registry.js](atomic-may/engine/trait-tree-registry.js) | The five roots and twelve traits |
+| 7.3.12 | [verify-ledger.js](atomic-may/engine/verify-ledger.js) | Checks the ledger against its signed tree |
+| 7.3.13 | [wiki-corpus-ingestor.js](atomic-may/engine/wiki-corpus-ingestor.js) | Loads and searches Wikipedia archives |
 
 ## A–Z
 
@@ -225,6 +227,7 @@ A desktop chat app built with Electron.
 | `__init__.py` | 2.1 |
 | `inquiry_board.py` | 3.2 |
 | `interjections/` | 4.5 |
+| `ledger-tree.js` | 7.3.3 |
 | `legal_operation()` | 2.2.1.2, 2.3.2 |
 | `loads_game(x)` | 2.2.1.3, 2.3.3 |
 | `locked_chess_game_class.py` | 2.2 |
@@ -233,8 +236,9 @@ A desktop chat app built with Electron.
 | `logic_gates.py` | 3.3 |
 | `main()` | 2.2.2, 2.3.4 |
 | `main.js` | 7.5 |
-| `map-word-groups.js` | 7.3.3 |
-| `memory-etcher.js` | 7.3.4 |
+| `map-word-groups.js` | 7.3.4 |
+| `memory-etcher.js` | 7.3.5 |
+| `merkle-tree.js` | 7.3.6 |
 | `merkle_tree.py` | 3.4 |
 | `mood_furnace.py` | 3.5 |
 | `nouns/` | 4.6 |
@@ -244,22 +248,22 @@ A desktop chat app built with Electron.
 | `PERIODIC_TABLE.md` | 1.4 |
 | `preload.js` | 7.7 |
 | `prepositions/` | 4.7 |
-| `prompt-theory-foresight.js` | 7.3.5 |
+| `prompt-theory-foresight.js` | 7.3.7 |
 | `pronouns/` | 4.8 |
-| `psfs-core.js` | 7.3.6 |
+| `psfs-core.js` | 7.3.8 |
 | `rawling_mates.py` | 3.7 |
-| `reaction-trigger-gate.js` | 7.3.7 |
+| `reaction-trigger-gate.js` | 7.3.9 |
 | `README.md` | 1.5, 4.10, 5.8, 7.8 |
 | `REASONING.md` | 1.6 |
 | `return_game()` | 2.2.1.5, 2.3.6 |
 | `sentence_sorter.py` | 3.8 |
-| `subconscious-monologue.js` | 7.3.8 |
+| `subconscious-monologue.js` | 7.3.10 |
 | `switchboard.py` | 3.9 |
-| `trait-tree-registry.js` | 7.3.9 |
+| `trait-tree-registry.js` | 7.3.11 |
 | `TREES.md` | 1.7 |
 | `verbs/` | 4.9 |
-| `verify-ledger.js` | 7.3.10 |
-| `wiki-corpus-ingestor.js` | 7.3.11 |
+| `verify-ledger.js` | 7.3.12 |
+| `wiki-corpus-ingestor.js` | 7.3.13 |
 | `word_class.py` | 3.10 |
 | `word_engine.py` | 3.11 |
 | `word_garden.py` | 3.12 |
