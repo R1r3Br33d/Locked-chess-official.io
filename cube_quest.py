@@ -603,13 +603,18 @@ def write_genotype(first, second):
 
 
 class Purse:
-    """Ores, trait coins, levels, genes and mood coins, saved to a file after every change."""
+    """Ores, trait coins, levels, genes, mood coins and leaves, kept in a file.
+
+    Every change reads the file, changes it and writes it back, so the game, the Mood Furnace
+    and the Word Garden can all be open at once.
+    """
 
     def __init__(self, path):
         self.path = Path(path)
         self.ores, self.coins, self.levels = Counter(), Counter(), Counter()
         self.moods = Counter()  # mood coins by emotion
         self.crafts = Counter()     # blobs and lithium
+        self.garden = set()     # leaves grown in word_garden.py
         self.genes = {}     # trait: recent results, such as '1101'
         self.used = set()   # traits and pairs that have removed options this round
         self.load()
@@ -617,7 +622,8 @@ class Purse:
     def load(self):
         if not self.path.exists():
             return
-        for store in (self.ores, self.coins, self.levels, self.moods, self.crafts, self.genes):
+        for store in (self.ores, self.coins, self.levels, self.moods, self.crafts, self.genes,
+                      self.garden):
             store.clear()
         try:
             data = json.loads(self.path.read_text(encoding='utf-8'))
@@ -638,34 +644,32 @@ class Purse:
                 if trait not in TRAITS or set(results) - set('01') or len(results) > CHANCES:
                     raise ValueError(trait)
                 self.genes[trait] = str(results)
+            leaves = data.get('garden', [])
+            if type(leaves) is not list or not all(type(leaf) is str for leaf in leaves):
+                raise ValueError('garden')
+            self.garden.update(leaves)
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             # Stop rather than overwrite a file that may not be ours.
             raise SystemExit('{} is not a readable purse. Move it, or choose another '
                              'file with --purse.'.format(self.path))
 
-    def save(self):
-        """Save a change made by playing. Mood coins and crafts come from the file, because
-        the Mood Furnace may have changed them while this game was open."""
-        if self.path.exists():
-            saved = Purse(self.path)
-            self.moods, self.crafts = saved.moods, saved.crafts
-        self.write()
-
     def write(self):
         data = {'ores': dict(+self.ores), 'coins': dict(+self.coins),
                 'levels': dict(+self.levels), 'moods': dict(+self.moods),
-                'crafts': dict(+self.crafts), 'genes': self.genes}
+                'crafts': dict(+self.crafts), 'genes': self.genes,
+                'garden': sorted(self.garden)}
         draft = self.path.with_name(self.path.name + '.tmp')
         draft.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
         os.replace(draft, self.path)
 
     def earn(self, cell):
+        self.load()
         self.ores.update(ORES[cell])
-        self.save()
+        self.write()
         return ' + '.join('1 ' + ore for ore in ORES[cell])
 
     def feel(self, emotion):
-        """Add a mood coin, keeping anything a game has saved in the meantime."""
+        """Add a mood coin."""
         self.load()
         self.moods[emotion] += 1
         self.write()
@@ -698,6 +702,7 @@ class Purse:
         else:
             tested = {trait for o, (_, trait) in quest.wrong.items() if o not in removed}
             result = '1'
+        self.load()
         changes = []
         for trait in sorted(tested):
             before = self.learned(trait)
@@ -705,10 +710,11 @@ class Purse:
             if self.learned(trait) != before:
                 changes.append('  Gene {}: {}. You are now {}'.format(
                     'lost' if before else 'learned', trait, self.genotype()))
-        self.save()
+        self.write()
         return changes
 
     def smelt(self, trait):
+        self.load()
         recipe = RECIPES[trait]
         short = ['{} {}'.format(n - self.ores[ore], ore)
                  for ore, n in recipe.items() if self.ores[ore] < n]
@@ -717,10 +723,11 @@ class Purse:
                 trait, ' and '.join(short))
         self.ores.subtract(recipe)
         self.coins[trait] += 1
-        self.save()
+        self.write()
         return 'Smelted 1 {} coin. It can {}.'.format(trait, TRAITS[trait])
 
     def craft(self, trait):
+        self.load()
         level = self.levels[trait] + 1
         if level == len(LEVELS):
             return '{} is already at the top level.'.format(trait)
@@ -729,12 +736,13 @@ class Purse:
                 level, level, trait, '' if level == 1 else 's', self.coins[trait])
         self.coins[trait] -= level
         self.levels[trait] = level
-        self.save()
+        self.write()
         return '{} is now level {}: {}.'.format(trait, level, LEVELS[level])
 
     def spend(self, trait):
-        self.coins[trait] -= 1
-        self.save()
+        self.load()
+        self.coins[trait] = max(0, self.coins[trait] - 1)
+        self.write()
 
     def ready(self):
         return [t for t, recipe in RECIPES.items()
@@ -754,13 +762,20 @@ class Purse:
         if +self.crafts:
             lines.append('  Crafts: ' + ', '.join(
                 '{} {}'.format(self.crafts[c], c) for c in CRAFTS if self.crafts[c]))
+        if self.garden:
+            lines.append('  Garden: ' + count_leaves(self.garden))
         return '\n'.join(lines)
+
+
+def count_leaves(garden):
+    return '{} {}'.format(len(garden), 'leaf' if len(garden) == 1 else 'leaves')
 
 
 def command(text, quest, options, removed, purse):
     """Run a purse command typed during a quest. Return True if text was one."""
     verb, _, trait = text.partition(' ')
     trait = trait.strip()
+    purse.load()    # another program may have changed it
     if text == 'purse':
         print(purse.show())
         return True
@@ -1010,6 +1025,8 @@ def show_distribution(purse):
         missing = [n for n in names if not store[n]]
         if total and missing:
             print('  None of: ' + ', '.join(missing))
+    if purse.garden:
+        print('\nGarden: ' + count_leaves(purse.garden))
 
 
 def next_gene(mind, choices):
