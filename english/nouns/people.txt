@@ -5,6 +5,7 @@ child
 doctor
 driver
 enemy
+family
 farmer
 father
 friend

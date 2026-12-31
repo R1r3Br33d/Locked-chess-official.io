@@ -209,7 +209,8 @@ class Sorter:
                 return Word(text, 'adjectives', 'quality', False)
             return Word(text, 'nouns', 'things', False)
         if 'adjectives' in types and 'nouns' not in after and 'adjectives' not in after and after:
-            if prev in ('determiners', 'prepositions'):
+            one = i + 1 < len(texts) and texts[i + 1].lower() == 'one'    # 'the good one'
+            if prev in ('determiners', 'prepositions') and not one:
                 return Word(text, 'nouns', 'things', False)
         return Word(text, here[0][0], here[0][1], False)
 

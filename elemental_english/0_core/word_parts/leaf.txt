@@ -354,6 +354,11 @@ un- friend -ly
 fun -y -ly
 fun -y
 un- fun -y
+dys- function
+dys- function -al
+function -al
+function -al -ity
+function -al -ly
 gentle -ness
 gentle -ly
 ghost -ly
@@ -493,6 +498,7 @@ en- large -er
 large -ly
 late -ly
 late -ness
+laugh -able
 lazy -ly
 lazy -ness
 lead -er
@@ -506,6 +512,7 @@ in- legal -ly
 legal -ity
 legal -ize
 legal -ly
+lift -er
 light -en
 light -ly
 light -ness
@@ -698,7 +705,6 @@ person -al -ize
 person -al -ly
 micro- phone
 plan -er
-plastic -ly
 plastic -ity
 out- play
 over- play

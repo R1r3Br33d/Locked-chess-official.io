@@ -2,6 +2,7 @@ beauty
 courage
 duty
 freedom
+function
 harm
 idea
 justice

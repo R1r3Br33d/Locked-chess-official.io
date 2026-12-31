@@ -16,5 +16,6 @@ right
 safe
 strong
 true
+wacky
 weak
 wrong

@@ -51,6 +51,7 @@ PREFIXES = {part: (meaning, uses(text)) for part, meaning, text in (
     ('de', 'undo; down', 'root>verb {} down; verb undo the {ing}'),
     ('dis', 'not; the opposite; apart',
      'root>verb {} apart; adjective not {}; verb do the opposite of {ing}; noun lack of {}'),
+    ('dys', 'bad, or faulty', 'noun faulty {}'),
     ('en', 'make, or put into', 'adjective>verb make {}; noun>verb put into {}'),
     ('ex', 'former; out', 'root>verb {} out; noun former {}'),
     ('fore', 'before', 'verb {} ahead of time; noun front {}'),
@@ -116,11 +117,12 @@ ROOTS = {   # common roots that the starter lists don't have
           'invite judge kick lead lock manage measure meet mix pack paint pass perform permit '
           'prepare present prevent print read relate rest select sing sleep spell teach test '
           'tie train treat trust use visit wash wonder',
-    NOUN: 'accident act art atom box care cloud color control danger fame family fog fool '
-          'friend fun ghost help hero home hope magic mass member mercy metal music nation '
-          'nature neighbor noise order owner pain parent person play point poison power profit '
-          'rain region rest rust salt scholar skill sleep sorrow speed sport star sun thought '
-          'time use value war week wind wonder wood wool worth year',
+    NOUN: 'accident act art atom box care cloud color control cotton danger fame family fog '
+          'fool friend fun ghost glass gold help hero home hope magic mass member mercy '
+          'metal music nation nature neighbor noise order owner pain paper parent person '
+          'plastic play point poison power profit rain region rest rust salt scholar silver '
+          'skill sleep sorrow speed sport star sun thought time use value war week wind '
+          'wonder wood wool worth year',
     ADJECTIVE: 'able aware bright certain common complete correct dark dear equal exact '
                'fair fit formal free fresh gentle honest human ill just kind lazy legal local '
                'loud mature moral normal patient perfect polite popular possible proper public '

@@ -15,10 +15,13 @@ eat
 evade
 find
 finish
+function
 give
 guard
 help
 hold
+laugh
+lift
 lose
 make
 open
