@@ -81,4 +81,4 @@ elemental_english/
 - `sounds/` lists 24 consonants and 20 vowels, using a standard British accent. Other accents have a different number.
 - `5_silver_WHY/arguments.txt` holds five ways to answer an attack. Each follows one pattern: if (condition), who should or may act, because (reason), although (cost). "Should" and "may" are judgments, not facts.
 - Some words belong in more than one folder. "To" is a direction in "go to town" and a purpose in "stop to rest".
-- `english/` holds words arranged by word type. `sentence_sorter.py` reads that folder, not this one.
+- `english/` holds words arranged by word type. `sentence_sorter.py` reads that folder, not this one. `word_engine.py` reads both, but only `word_parts/root.txt` from here.
