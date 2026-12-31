@@ -115,7 +115,7 @@ Locked-chess-official.io/
 | 3.3 | [logic_gates.py](logic_gates.py) | Turns a thought in plain words into logic gates, a truth table and a flowchart, and checks whether reasons lead to a ruling |
 | 3.4 | [mood_furnace.py](mood_furnace.py) | Smelts three elements through a wired circuit into a mood, an emotion and a mood coin; `--road` travels to a chosen emotion by path, trail and road, `--timer` fills a set by the clock, and `--craft` turns full sets into blobs and lithium; `--year` shares a year out among the elements |
 | 3.5 | [operations.py](operations.py) | Works out + * % / - step by step, as operation, procedure, action and task, with up to 18 decimals, pi, and metric steps from milli to atto |
-| 3.6 | [rawling_mates.py](rawling_mates.py) | Pairs flakes of ore from .001 to .999 with the mate that makes 1 whole ore, with an abacus to show how |
+| 3.6 | [rawling_mates.py](rawling_mates.py) | Pairs flakes of ore, from .001 to .999 or finer, with the mate that makes 1 whole ore, with an abacus to show how |
 | 3.7 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
 | 3.8 | [word_engine.py](word_engine.py) | Builds words from a prefix, a root and a suffix with the spelling changes between them, and takes words apart; `--tree` draws a word's roots, trunk, branches, twigs, leaves and veins |
 | 3.9 | [word_garden.py](word_garden.py) | Grows those word trees leaf by leaf, spending the ore in the purse; a full tree drops a trait coin |

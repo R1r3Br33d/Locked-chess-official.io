@@ -789,7 +789,7 @@ flowchart LR
 
 *Built: `python rawling_mates.py --mate .347`*
 
-All the beads together make 1.000. The beads that slide over are the flake, so the beads that stay are its mate.
+All the beads together make 1.000. The beads that slide over are the flake, so the beads that stay are its mate. A finer flake, such as .2567, adds a rod for each extra place.
 
 ```mermaid
 flowchart LR
