@@ -59,60 +59,62 @@ flowchart LR
     n11 --> n15
     n16["word_engine.py: 27 prefixes, 26 suffixes"]
     n11 --> n16
-    n17["Reasoning"]
-    n1 --> n17
-    n18["logic_gates.py: 8 gates"]
-    n17 --> n18
-    n19["REASONING.md: 7 flowcharts"]
-    n17 --> n19
-    n20["Cube Quest"]
-    n1 --> n20
-    n21["Circuit: 8 cells"]
-    n20 --> n21
-    n22["5 block behaviors"]
-    n20 --> n22
-    n23["8 traits, 4 chromosomes"]
-    n20 --> n23
-    n24["6 ores, 8 coins, 3 levels"]
-    n20 --> n24
-    n25["Compass, cross and evolution"]
-    n20 --> n25
-    n26["Matter"]
-    n1 --> n26
-    n27["118 elements on the cube"]
-    n26 --> n27
-    n28["Inquiry board: 10 task cards"]
-    n26 --> n28
-    n29["Operations"]
-    n1 --> n29
-    n30["Five symbols: + * % / -"]
-    n29 --> n30
-    n31["Operation, procedure, action, task"]
-    n29 --> n31
-    n32["Mood Furnace"]
-    n1 --> n32
-    n33["Wired parts: function to coin"]
-    n32 --> n33
-    n34["4 moods, 12 emotions"]
-    n32 --> n34
-    n35["Path, trail, road"]
-    n32 --> n35
-    n36["Timer: bites and chews"]
-    n32 --> n36
-    n37["Craft: blobs and lithium"]
-    n32 --> n37
-    n38["Atomic May"]
-    n1 --> n38
-    n39["Chat app with cube recall"]
-    n38 --> n39
-    n40["5 roots, 12 traits"]
-    n38 --> n40
-    n41["Locked Chess"]
-    n1 --> n41
-    n42["locked_chess_game_class.py"]
-    n41 --> n42
-    n43["locked_chess_game_module.py"]
-    n41 --> n43
+    n17["Word trees: 365 trunks"]
+    n11 --> n17
+    n18["Reasoning"]
+    n1 --> n18
+    n19["logic_gates.py: 8 gates"]
+    n18 --> n19
+    n20["REASONING.md: 7 flowcharts"]
+    n18 --> n20
+    n21["Cube Quest"]
+    n1 --> n21
+    n22["Circuit: 8 cells"]
+    n21 --> n22
+    n23["5 block behaviors"]
+    n21 --> n23
+    n24["8 traits, 4 chromosomes"]
+    n21 --> n24
+    n25["6 ores, 8 coins, 3 levels"]
+    n21 --> n25
+    n26["Compass, cross and evolution"]
+    n21 --> n26
+    n27["Matter"]
+    n1 --> n27
+    n28["118 elements on the cube"]
+    n27 --> n28
+    n29["Inquiry board: 10 task cards"]
+    n27 --> n29
+    n30["Operations"]
+    n1 --> n30
+    n31["Five symbols: + * % / -"]
+    n30 --> n31
+    n32["Operation, procedure, action, task"]
+    n30 --> n32
+    n33["Mood Furnace"]
+    n1 --> n33
+    n34["Wired parts: function to coin"]
+    n33 --> n34
+    n35["4 moods, 12 emotions"]
+    n33 --> n35
+    n36["Path, trail, road"]
+    n33 --> n36
+    n37["Timer: bites and chews"]
+    n33 --> n37
+    n38["Craft: blobs and lithium"]
+    n33 --> n38
+    n39["Atomic May"]
+    n1 --> n39
+    n40["Chat app with cube recall"]
+    n39 --> n40
+    n41["5 roots, 12 traits"]
+    n39 --> n41
+    n42["Locked Chess"]
+    n1 --> n42
+    n43["locked_chess_game_class.py"]
+    n42 --> n43
+    n44["locked_chess_game_module.py"]
+    n42 --> n44
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -679,6 +681,45 @@ flowchart LR
     n23["Makes an adverb: -ly, -ward"]
     n18 --> n23
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+### 4.2 Word tree
+
+*Built: `python word_engine.py --tree help`*
+
+Read it from the bottom up, the way a tree grows. The roots are the kinds of word it starts as, and they feed the trunk. Branches are the kinds it grows into. The labels on the lines are twigs, the prefixes and suffixes. Each green leaf is a finished word, and its veins are the parts written inside it.
+
+The program has 1,205 leaves on 365 trees.
+
+```mermaid
+flowchart BT
+    n1["Root: noun"]:::soil
+    n2["Root: verb"]:::soil
+    n3["Trunk: help"]:::bark
+    n1 --> n3
+    n2 --> n3
+    n4["Branch: noun"]:::branch
+    n3 --> n4
+    n5["helper: help · er"]:::leaf
+    n4 -->|"-er"| n5
+    n6["Branch: adjective"]:::branch
+    n3 --> n6
+    n7["helpful: help · ful"]:::leaf
+    n6 -->|"-ful"| n7
+    n8["helpfully: help · ful · ly"]:::leaf
+    n7 -->|"-ly"| n8
+    n9["unhelpful: un · help · ful"]:::leaf
+    n7 -->|"un-"| n9
+    n10["helpless: help · less"]:::leaf
+    n6 -->|"-less"| n10
+    n11["helplessly: help · less · ly"]:::leaf
+    n10 -->|"-ly"| n11
+    n12["helplessness: help · less · ness"]:::leaf
+    n10 -->|"-ness"| n12
+    classDef bark fill:#7a4a21,stroke:#3b2411,color:#ffffff
+    classDef branch fill:#a8743f,stroke:#5c3a18,color:#1a1a1a
+    classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
+    classDef soil fill:#4a2f1b,stroke:#1f130a,color:#ffffff
 ```
 
 ## 5 Splinter questions
@@ -2110,108 +2151,110 @@ flowchart LR
     n6 --> n8
     n9["word_parts/"]
     n2 --> n9
-    n10["prefix.txt"]
+    n10["leaf.txt"]
     n9 --> n10
-    n11["root.txt"]
+    n11["prefix.txt"]
     n9 --> n11
-    n12["suffix.txt"]
+    n12["root.txt"]
     n9 --> n12
-    n13["1_gold_WHO/"]:::up
-    n1 --> n13
-    n14["pronouns/"]
-    n13 --> n14
-    n15["object.txt"]
+    n13["suffix.txt"]
+    n9 --> n13
+    n14["1_gold_WHO/"]:::up
+    n1 --> n14
+    n15["pronouns/"]
     n14 --> n15
-    n16["possessive.txt"]
-    n14 --> n16
-    n17["subject.txt"]
-    n14 --> n17
-    n18["names.txt"]
-    n13 --> n18
-    n19["person_nouns.txt"]
-    n13 --> n19
-    n20["2_nickel_WHAT/"]:::west
-    n1 --> n20
-    n21["thing_nouns/"]
-    n20 --> n21
-    n22["abstract.txt"]
+    n16["object.txt"]
+    n15 --> n16
+    n17["possessive.txt"]
+    n15 --> n17
+    n18["subject.txt"]
+    n15 --> n18
+    n19["names.txt"]
+    n14 --> n19
+    n20["person_nouns.txt"]
+    n14 --> n20
+    n21["2_nickel_WHAT/"]:::west
+    n1 --> n21
+    n22["thing_nouns/"]
     n21 --> n22
-    n23["concrete.txt"]
-    n21 --> n23
-    n24["adjectives.txt"]
-    n20 --> n24
-    n25["determiners.txt"]
-    n20 --> n25
-    n26["numbers.txt"]
-    n20 --> n26
-    n27["3_mercury_WHEN/"]:::south
-    n1 --> n27
-    n28["tense/"]
-    n27 --> n28
-    n29["future.txt"]
+    n23["abstract.txt"]
+    n22 --> n23
+    n24["concrete.txt"]
+    n22 --> n24
+    n25["adjectives.txt"]
+    n21 --> n25
+    n26["determiners.txt"]
+    n21 --> n26
+    n27["numbers.txt"]
+    n21 --> n27
+    n28["3_mercury_WHEN/"]:::south
+    n1 --> n28
+    n29["tense/"]
     n28 --> n29
-    n30["past.txt"]
-    n28 --> n30
-    n31["present.txt"]
-    n28 --> n31
-    n32["conditions.txt"]
-    n27 --> n32
-    n33["time_links.txt"]
-    n27 --> n33
-    n34["time_words.txt"]
-    n27 --> n34
-    n35["4_titanium_WHERE/"]:::east
-    n1 --> n35
-    n36["direction.txt"]
-    n35 --> n36
-    n37["place_nouns.txt"]
-    n35 --> n37
-    n38["place_words.txt"]
-    n35 --> n38
-    n39["position.txt"]
-    n35 --> n39
-    n40["5_silver_WHY/"]:::down
-    n1 --> n40
-    n41["arguments.txt"]
-    n40 --> n41
-    n42["cause.txt"]
-    n40 --> n42
-    n43["contrast.txt"]
-    n40 --> n43
-    n44["purpose.txt"]
-    n40 --> n44
-    n45["relation.txt"]
-    n40 --> n45
-    n46["result.txt"]
-    n40 --> n46
-    n47["6_tungsten_HOW/"]:::north
-    n1 --> n47
-    n48["sentences/"]
-    n47 --> n48
-    n49["command.txt"]
+    n30["future.txt"]
+    n29 --> n30
+    n31["past.txt"]
+    n29 --> n31
+    n32["present.txt"]
+    n29 --> n32
+    n33["conditions.txt"]
+    n28 --> n33
+    n34["time_links.txt"]
+    n28 --> n34
+    n35["time_words.txt"]
+    n28 --> n35
+    n36["4_titanium_WHERE/"]:::east
+    n1 --> n36
+    n37["direction.txt"]
+    n36 --> n37
+    n38["place_nouns.txt"]
+    n36 --> n38
+    n39["place_words.txt"]
+    n36 --> n39
+    n40["position.txt"]
+    n36 --> n40
+    n41["5_silver_WHY/"]:::down
+    n1 --> n41
+    n42["arguments.txt"]
+    n41 --> n42
+    n43["cause.txt"]
+    n41 --> n43
+    n44["contrast.txt"]
+    n41 --> n44
+    n45["purpose.txt"]
+    n41 --> n45
+    n46["relation.txt"]
+    n41 --> n46
+    n47["result.txt"]
+    n41 --> n47
+    n48["6_tungsten_HOW/"]:::north
+    n1 --> n48
+    n49["sentences/"]
     n48 --> n49
-    n50["exclamation.txt"]
-    n48 --> n50
-    n51["question.txt"]
-    n48 --> n51
-    n52["statement.txt"]
-    n48 --> n52
-    n53["verbs/"]
-    n47 --> n53
-    n54["action.txt"]
-    n53 --> n54
-    n55["being.txt"]
-    n53 --> n55
-    n56["helping.txt"]
-    n53 --> n56
-    n57["joiners.txt"]
-    n47 --> n57
-    n58["manner.txt"]
-    n47 --> n58
-    n59["punctuation.txt"]
-    n47 --> n59
-    n60["README.md"]
-    n1 --> n60
+    n50["command.txt"]
+    n49 --> n50
+    n51["exclamation.txt"]
+    n49 --> n51
+    n52["question.txt"]
+    n49 --> n52
+    n53["statement.txt"]
+    n49 --> n53
+    n54["verbs/"]
+    n48 --> n54
+    n55["action.txt"]
+    n54 --> n55
+    n56["being.txt"]
+    n54 --> n56
+    n57["helping.txt"]
+    n54 --> n57
+    n58["joiners.txt"]
+    n48 --> n58
+    n59["manner.txt"]
+    n48 --> n59
+    n60["punctuation.txt"]
+    n48 --> n60
+    n61["README.md"]
+    n1 --> n61
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
     classDef down fill:#1e6b34,stroke:#7a4a21,color:#ffffff
     classDef east fill:#f6d32d,stroke:#d9730d,color:#1a1a1a

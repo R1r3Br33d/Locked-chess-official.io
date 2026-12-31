@@ -114,7 +114,7 @@ Locked-chess-official.io/
 | 3.4 | [mood_furnace.py](mood_furnace.py) | Smelts three elements through a wired circuit into a mood, an emotion and a mood coin; `--road` travels to a chosen emotion by path, trail and road, `--timer` fills a set by the clock, and `--craft` turns full sets into blobs and lithium; `--year` shares a year out among the elements |
 | 3.5 | [operations.py](operations.py) | Works out + * % / - step by step, as operation, procedure, action and task, with up to 18 decimals, pi, and metric steps from milli to atto |
 | 3.6 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
-| 3.7 | [word_engine.py](word_engine.py) | Builds words from a prefix, a root and a suffix with the spelling changes between them, and takes words apart |
+| 3.7 | [word_engine.py](word_engine.py) | Builds words from a prefix, a root and a suffix with the spelling changes between them, and takes words apart; `--tree` draws a word's roots, trunk, branches, twigs, leaves and veins |
 
 ## 4 English word types
 
@@ -139,7 +139,7 @@ The same language arranged by the question each part answers.
 
 | No. | Folder or file | Contents |
 | --- | --- | --- |
-| 5.1 | [0_core/](elemental_english/0_core) | [letters/vowels](elemental_english/0_core/letters/vowels.txt), [letters/consonants](elemental_english/0_core/letters/consonants.txt), [sounds/consonants](elemental_english/0_core/sounds/consonants.txt), [sounds/vowels](elemental_english/0_core/sounds/vowels.txt), [word_parts/prefix](elemental_english/0_core/word_parts/prefix.txt), [word_parts/root](elemental_english/0_core/word_parts/root.txt), [word_parts/suffix](elemental_english/0_core/word_parts/suffix.txt) |
+| 5.1 | [0_core/](elemental_english/0_core) | [letters/vowels](elemental_english/0_core/letters/vowels.txt), [letters/consonants](elemental_english/0_core/letters/consonants.txt), [sounds/consonants](elemental_english/0_core/sounds/consonants.txt), [sounds/vowels](elemental_english/0_core/sounds/vowels.txt), [word_parts/leaf](elemental_english/0_core/word_parts/leaf.txt), [word_parts/prefix](elemental_english/0_core/word_parts/prefix.txt), [word_parts/root](elemental_english/0_core/word_parts/root.txt), [word_parts/suffix](elemental_english/0_core/word_parts/suffix.txt) |
 | 5.2 | [1_gold_WHO/](elemental_english/1_gold_WHO) | [names](elemental_english/1_gold_WHO/names.txt), [person_nouns](elemental_english/1_gold_WHO/person_nouns.txt), [pronouns/subject](elemental_english/1_gold_WHO/pronouns/subject.txt), [pronouns/object](elemental_english/1_gold_WHO/pronouns/object.txt), [pronouns/possessive](elemental_english/1_gold_WHO/pronouns/possessive.txt) |
 | 5.3 | [2_nickel_WHAT/](elemental_english/2_nickel_WHAT) | [thing_nouns/concrete](elemental_english/2_nickel_WHAT/thing_nouns/concrete.txt), [thing_nouns/abstract](elemental_english/2_nickel_WHAT/thing_nouns/abstract.txt), [determiners](elemental_english/2_nickel_WHAT/determiners.txt), [numbers](elemental_english/2_nickel_WHAT/numbers.txt), [adjectives](elemental_english/2_nickel_WHAT/adjectives.txt) |
 | 5.4 | [3_mercury_WHEN/](elemental_english/3_mercury_WHEN) | [tense/past](elemental_english/3_mercury_WHEN/tense/past.txt), [tense/present](elemental_english/3_mercury_WHEN/tense/present.txt), [tense/future](elemental_english/3_mercury_WHEN/tense/future.txt), [time_words](elemental_english/3_mercury_WHEN/time_words.txt), [time_links](elemental_english/3_mercury_WHEN/time_links.txt), [conditions](elemental_english/3_mercury_WHEN/conditions.txt) |

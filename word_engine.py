@@ -2,6 +2,8 @@
 
     python word_engine.py "un + happy + ness"     build a word
     python word_engine.py unhappiness             take a word apart
+    python word_engine.py --tree help             draw a word's tree, using real words only
+    python word_engine.py --tree                  name the parts of a tree, and the biggest trees
     python word_engine.py --grow help             list words the rules can make from a root
     python word_engine.py --parts                 list every prefix and suffix
     python word_engine.py                         type words one at a time
@@ -13,6 +15,9 @@ Roots come from the lists in english/ and elemental_english/, and from ROOTS bel
 that isn't listed is guessed and marked with a question mark. The engine knows spelling rules,
 not a dictionary, so it can build a word that nobody uses. Meanings are put together from the
 parts, so the everyday meaning can differ.
+
+The leaves on a tree are different: they come from word_parts/leaf.txt, a list of words that
+were checked against WordNet. Add a line there to grow a new leaf.
 """
 import argparse
 import re
@@ -24,7 +29,7 @@ from sentence_sorter import IRREGULAR as PAST_FORMS, PLURALS, load
 
 NOUN, VERB, ADJECTIVE, ADVERB, PIECE = 'noun', 'verb', 'adjective', 'adverb', 'root'
 KINDS = {'nouns': NOUN, 'verbs': VERB, 'adjectives': ADJECTIVE}
-HERE = Path(__file__).resolve().parent
+WORD_PARTS = Path(__file__).resolve().parent / 'elemental_english' / '0_core' / 'word_parts'
 Use = namedtuple('Use', 'takes makes means')    # what it joins, the kinds it makes, a meaning
 
 
@@ -116,7 +121,7 @@ ROOTS = {   # common roots that the starter lists don't have
           'nature neighbor noise order owner pain parent person play point poison power profit '
           'rain region rest rust salt scholar skill sleep sorrow speed sport star sun thought '
           'time use value war week wind wonder wood wool worth year',
-    ADJECTIVE: 'able active aware bright certain common complete correct dark dear equal exact '
+    ADJECTIVE: 'able aware bright certain common complete correct dark dear equal exact '
                'fair fit formal free fresh gentle honest human ill just kind lazy legal local '
                'loud mature moral normal patient perfect polite popular possible proper public '
                'rare real regular responsible rich rude secure sick simple smooth social soft '
@@ -346,8 +351,7 @@ def roots():
     for kind, words in ROOTS.items():
         for word in words.split():
             known.setdefault(word, set()).add(kind)
-    for word in (HERE / 'elemental_english/0_core/word_parts/root.txt').read_text(
-            encoding='utf-8').split():
+    for word in (WORD_PARTS / 'root.txt').read_text(encoding='utf-8').split():
         if word not in LATIN and word not in known:
             known[word] = {VERB}
     for word in LATIN:
@@ -605,6 +609,119 @@ def show_grown(root):
     print('These follow the rules, but most of them are not in use. Check a dictionary first.')
 
 
+# Trees
+
+TREE = (('ROOTS', 'the kinds of word it starts as, which decide what can grow'),
+        ('TRUNK', 'the root word that everything grows from'),
+        ('BRANCHES', 'the kinds of word the trunk grows into'),
+        ('TWIGS', 'the prefixes and suffixes, each holding a leaf'),
+        ('LEAVES', 'the finished words'),
+        ('VEINS', 'the parts that run through a leaf and give it its meaning'))
+
+
+@lru_cache(maxsize=None)
+def leaves():
+    """Every real word in leaf.txt: {root: {Split: Word}}."""
+    trees = {}
+    for line in (WORD_PARTS / 'leaf.txt').read_text(encoding='utf-8').splitlines():
+        parts = line.split()
+        if not parts:
+            continue
+        prefixes = tuple(part[:-1] for part in parts if part.endswith('-'))
+        suffixes = tuple(part[1:] for part in parts if part.startswith('-'))
+        root = [part for part in parts if '-' not in part]
+        if len(root) != 1 or not (set(prefixes) <= set(PREFIXES)
+                                  and set(suffixes) <= set(SUFFIXES)):
+            raise SystemExit('leaf.txt has a line I can\'t read: {}'.format(line))
+        split = Split(prefixes, root[0], suffixes)
+        trees.setdefault(root[0], {})[split] = build(*split)
+    return trees
+
+
+def holds(leaf, bigger):
+    """Whether one leaf is inside another: help + ful is inside un + help + ful + ly."""
+    front, end = len(bigger.prefixes) - len(leaf.prefixes), len(leaf.suffixes)
+    return (leaf != bigger and front >= 0 and bigger.prefixes[front:] == leaf.prefixes
+            and bigger.suffixes[:end] == leaf.suffixes)
+
+
+def grow_tree(root):
+    """{leaf: the leaves that grow from it}. The trunk is the leaf with no twigs."""
+    trunk = Split((), root, ())
+    grown = {trunk: []}
+    for leaf in sorted(leaves().get(root, {}), key=lambda l: len(l.prefixes + l.suffixes)):
+        inside = [other for other in grown if holds(other, leaf)]
+        grown[max(inside, key=lambda l: len(l.prefixes + l.suffixes))].append(leaf)
+        grown[leaf] = []
+    return grown
+
+
+def twig(leaf, before):
+    """The parts a leaf adds to the one it grows from."""
+    front = len(leaf.prefixes) - len(before.prefixes)
+    return ' '.join([p + '-' for p in leaf.prefixes[:front]]
+                    + ['-' + s for s in leaf.suffixes[len(before.suffixes):]])
+
+
+def main_kind(word):
+    return kinds_text(word.kinds).split(' or ')[0]
+
+
+def tree_lines(root, marked=None):
+    """The branches of a tree as (picture, leaf, kind, veins)."""
+    grown, words, lines = grow_tree(root), leaves().get(root, {}), []
+
+    def draw(leaf, start, before):
+        for n, new in enumerate(before, 1):
+            last = n == len(before)
+            word = words[new]
+            veins = ' + '.join(new.prefixes + (root,) + new.suffixes)
+            lines.append((start + ('└── ' if last else '├── ') + twig(new, leaf), word.text,
+                          main_kind(word), veins + ('  <-' if word.text == marked else '')))
+            draw(new, start + ('    ' if last else '│   '), grown[new])
+
+    trunk = Split((), root, ())
+    kinds = [kind for kind in (NOUN, VERB, ADJECTIVE, ADVERB)
+             if any(main_kind(words[leaf]) == kind for leaf in grown[trunk])]
+    for n, kind in enumerate(kinds, 1):
+        last = n == len(kinds)
+        lines.append((('└── ' if last else '├── ') + 'BRANCH ' + kind, '', '', ''))
+        draw(trunk, '    ' if last else '│   ',
+             [leaf for leaf in grown[trunk] if main_kind(words[leaf]) == kind])
+    return lines
+
+
+def show_tree(word):
+    root = word if word in leaves() else take_apart(word)[0].root
+    if root not in leaves():
+        raise ValueError('No leaves for "{}" in my list yet. Use --grow {} to see what the rules '
+                         'allow.'.format(root, root))
+    kinds = roots()[root]
+    print('ROOTS   ' + (kinds_text(kinds - {PIECE}) or 'none of its own, so it needs a prefix'))
+    if root in LATIN:
+        print('        from Latin: ' + LATIN[root])
+    forms = [build((), root, (suffix,)).text for suffix, kind in (
+        ('s', NOUN), ('s', VERB), ('ed', VERB), ('ing', VERB), ('er', ADJECTIVE),
+        ('est', ADJECTIVE)) if kind in kinds and (suffix != 'er' or VERB not in kinds)]
+    print('TRUNK   {}{}'.format(root, '  ({})'.format(', '.join(dict.fromkeys(forms)))
+                                if forms else ''))
+    lines = tree_lines(root, word)
+    wide = [max(len(line[n]) for line in lines) + 2 for n in range(3)]
+    print('{}{}{}VEINS'.format('TWIGS'.ljust(wide[0]), 'LEAVES'.ljust(wide[1]), ' ' * wide[2]))
+    for line in lines:
+        print((''.join(text.ljust(w) for text, w in zip(line, wide)) + line[3]).rstrip())
+
+
+def show_forest():
+    for name, meaning in TREE:
+        print('{:<10}{}'.format(name, meaning))
+    trees = sorted(leaves(), key=lambda root: (-len(leaves()[root]), root))
+    print('\n{:,} leaves on {} trees. The biggest are:'.format(
+        sum(map(len, leaves().values())), len(trees)))
+    for root in trees[:10]:
+        print('  {:<10}{} leaves'.format(root, len(leaves()[root])))
+
+
 def show_parts():
     for title, table, shape in (('PREFIXES', PREFIXES, '{}-'), ('SUFFIXES', SUFFIXES, '-{}')):
         print(title)
@@ -634,7 +751,8 @@ def answer(text):
 
 def play():
     print('Type a word to take it apart, or parts to join, such as: un + happy + ness\n'
-          'Type grow and a root to see its words, parts to see every part, or q to quit.')
+          'Type tree and a word to see its tree, grow and a root to see what the rules allow,\n'
+          'parts to see every part, or q to quit.')
     while True:
         try:
             text = input('\nWord: ').strip()
@@ -646,6 +764,10 @@ def play():
         try:
             if text.lower() == 'parts':
                 show_parts()
+            elif text.lower() == 'tree':
+                show_forest()
+            elif text.lower().startswith('tree '):
+                show_tree(text[5:].strip().lower())
             elif text.lower().startswith('grow '):
                 show_grown(text[5:].strip().lower())
             elif text:
@@ -658,12 +780,16 @@ def main():
     parser = argparse.ArgumentParser(description='Build words from parts, or take them apart.')
     parser.add_argument('word', nargs='*',
                         help='a word, or parts in quotes, such as "un + happy + ness"')
+    parser.add_argument('--tree', metavar='WORD', nargs='?', const='',
+                        help='draw a word\'s tree, or name the parts of a tree')
     parser.add_argument('--grow', metavar='ROOT', help='list words the rules make from a root')
     parser.add_argument('--parts', action='store_true', help='list every prefix and suffix')
     args = parser.parse_args()
     try:
         if args.parts:
             show_parts()
+        elif args.tree is not None:
+            show_tree(args.tree.lower()) if args.tree else show_forest()
         elif args.grow:
             show_grown(args.grow.lower())
         elif args.word:

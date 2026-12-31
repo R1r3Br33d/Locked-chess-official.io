@@ -12,6 +12,7 @@ elemental_english/
 │   │   ├── consonants.txt
 │   │   └── vowels.txt
 │   └── word_parts/
+│       ├── leaf.txt
 │       ├── prefix.txt
 │       ├── root.txt
 │       └── suffix.txt
@@ -81,4 +82,5 @@ elemental_english/
 - `sounds/` lists 24 consonants and 20 vowels, using a standard British accent. Other accents have a different number.
 - `5_silver_WHY/arguments.txt` holds five ways to answer an attack. Each follows one pattern: if (condition), who should or may act, because (reason), although (cost). "Should" and "may" are judgments, not facts.
 - Some words belong in more than one folder. "To" is a direction in "go to town" and a purpose in "stop to rest".
-- `english/` holds words arranged by word type. `sentence_sorter.py` reads that folder, not this one. `word_engine.py` reads both, but only `word_parts/root.txt` from here.
+- `english/` holds words arranged by word type. `sentence_sorter.py` reads that folder, not this one. `word_engine.py` reads both, but only `root.txt` and `leaf.txt` in `word_parts/` from here.
+- `word_parts/leaf.txt` holds words built from a root, one per line, written as their parts: `un- help -ful` is unhelpful. `python word_engine.py --tree help` draws them as a tree. The words were checked against [WordNet](https://wordnet.princeton.edu/) (Princeton University) and chosen by how often they are used. Words that only look as if they have these parts, such as "shoulder" (should + er), were removed by hand.
