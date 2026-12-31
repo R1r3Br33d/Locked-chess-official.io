@@ -208,11 +208,12 @@ A desktop chat app built with Electron.
 | No. | File | Contents |
 | --- | --- | --- |
 | 7.6.1 | [.gitignore](atomic-may/mini-wiki-gpt/.gitignore) | Keeps trained models and Wikipedia files out of the repository |
-| 7.6.2 | [model.js](atomic-may/mini-wiki-gpt/model.js) | The model: guesses the next letter, and works out how to guess better |
-| 7.6.3 | [README.md](atomic-may/mini-wiki-gpt/README.md) | How to train it and write with it |
-| 7.6.4 | [text.js](atomic-may/mini-wiki-gpt/text.js) | Reads articles and removes the wiki markup |
-| 7.6.5 | [train.js](atomic-may/mini-wiki-gpt/train.js) | Teaches a model and saves the best one |
-| 7.6.6 | [write.js](atomic-may/mini-wiki-gpt/write.js) | Writes with a saved model |
+| 7.6.2 | [equations/](atomic-may/mini-wiki-gpt/equations) | One picture and one equation for each part of the model: [1_letter](atomic-may/mini-wiki-gpt/equations/1_letter.md), [2_norm](atomic-may/mini-wiki-gpt/equations/2_norm.md), [3_head](atomic-may/mini-wiki-gpt/equations/3_head.md), [4_layer](atomic-may/mini-wiki-gpt/equations/4_layer.md), [5_chance](atomic-may/mini-wiki-gpt/equations/5_chance.md), [6_loss](atomic-may/mini-wiki-gpt/equations/6_loss.md), [7_step](atomic-may/mini-wiki-gpt/equations/7_step.md) |
+| 7.6.3 | [model.js](atomic-may/mini-wiki-gpt/model.js) | The model: guesses the next letter, and works out how to guess better |
+| 7.6.4 | [README.md](atomic-may/mini-wiki-gpt/README.md) | How to train it and write with it |
+| 7.6.5 | [text.js](atomic-may/mini-wiki-gpt/text.js) | Reads articles and removes the wiki markup |
+| 7.6.6 | [train.js](atomic-may/mini-wiki-gpt/train.js) | Teaches a model and saves the best one |
+| 7.6.7 | [write.js](atomic-may/mini-wiki-gpt/write.js) | Writes with a saved model |
 
 ## A–Z
 
@@ -235,6 +236,7 @@ A desktop chat app built with Electron.
 | `determiners/` | 4.4 |
 | `elements.csv` | 6.1 |
 | `engine/` | 7.3 |
+| `equations/` | 7.6.2 |
 | `EXCEPTION_EXPLAIN.md` | 1.1 |
 | `flower-gate-engine.js` | 7.3.2 |
 | `game_start()` | 2.2.1.1, 2.3.1 |
@@ -260,7 +262,7 @@ A desktop chat app built with Electron.
 | `merkle-tree.js` | 7.3.6 |
 | `merkle_tree.py` | 3.6 |
 | `mini-wiki-gpt/` | 7.6 |
-| `model.js` | 7.6.2 |
+| `model.js` | 7.6.3 |
 | `mood_furnace.py` | 3.7 |
 | `nouns/` | 4.6 |
 | `operation(x)` | 2.2.1.4, 2.3.5 |
@@ -274,14 +276,14 @@ A desktop chat app built with Electron.
 | `psfs-core.js` | 7.3.8 |
 | `rawling_mates.py` | 3.9 |
 | `reaction-trigger-gate.js` | 7.3.9 |
-| `README.md` | 1.5, 4.10, 5.8, 7.6.3, 7.9 |
+| `README.md` | 1.5, 4.10, 5.8, 7.6.4, 7.9 |
 | `REASONING.md` | 1.6 |
 | `return_game()` | 2.2.1.5, 2.3.6 |
 | `sentence_sorter.py` | 3.10 |
 | `subconscious-monologue.js` | 7.3.10 |
 | `switchboard.py` | 3.11 |
-| `text.js` | 7.6.4 |
-| `train.js` | 7.6.5 |
+| `text.js` | 7.6.5 |
+| `train.js` | 7.6.6 |
 | `trait-tree-registry.js` | 7.3.11 |
 | `TREES.md` | 1.7 |
 | `verbs/` | 4.9 |
@@ -290,4 +292,4 @@ A desktop chat app built with Electron.
 | `word_class.py` | 3.12 |
 | `word_engine.py` | 3.13 |
 | `word_garden.py` | 3.14 |
-| `write.js` | 7.6.6 |
+| `write.js` | 7.6.7 |

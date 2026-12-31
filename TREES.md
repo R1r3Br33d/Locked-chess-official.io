@@ -2078,7 +2078,7 @@ flowchart LR
 
 *Built: `node train.js`, in [atomic-may/mini-wiki-gpt/](atomic-may/mini-wiki-gpt/README.md)*
 
-A very small language model. The first tree is how it learns, and the second is how it guesses one letter.
+A very small language model. The first tree is how it learns, and the second is how it guesses one letter. Each part has its own picture and equation in [equations/](atomic-may/mini-wiki-gpt/equations/1_letter.md).
 
 ```mermaid
 flowchart TD
@@ -2424,86 +2424,102 @@ flowchart LR
     n5 --> n18
     n19["mini-wiki-gpt/"]
     n2 --> n19
-    n20[".gitignore"]
+    n20["equations/"]
     n19 --> n20
-    n21["model.js"]
-    n19 --> n21
-    n22["README.md"]
-    n19 --> n22
-    n23["text.js"]
-    n19 --> n23
-    n24["train.js"]
-    n19 --> n24
-    n25["write.js"]
-    n19 --> n25
-    n26[".gitignore"]
-    n2 --> n26
-    n27["index.html"]
-    n2 --> n27
-    n28["main.js"]
-    n2 --> n28
-    n29["package.json"]
-    n2 --> n29
-    n30["preload.js"]
-    n2 --> n30
-    n31["README.md"]
-    n2 --> n31
-    n32["elemental_english/"]
-    n1 --> n32
-    n33["english/"]
-    n1 --> n33
-    n34["locked_chess_game_module/"]
-    n1 --> n34
-    n35["__init__.py"]
-    n34 --> n35
-    n36["locked_chess_game_class.py"]
-    n34 --> n36
-    n37["locked_chess_game_module.py"]
-    n34 --> n37
-    n38["chess_pillars.py"]
-    n1 --> n38
-    n39["cube_quest.py"]
-    n1 --> n39
-    n40["elements.csv"]
+    n21["1_letter.md"]
+    n20 --> n21
+    n22["2_norm.md"]
+    n20 --> n22
+    n23["3_head.md"]
+    n20 --> n23
+    n24["4_layer.md"]
+    n20 --> n24
+    n25["5_chance.md"]
+    n20 --> n25
+    n26["6_loss.md"]
+    n20 --> n26
+    n27["7_step.md"]
+    n20 --> n27
+    n28[".gitignore"]
+    n19 --> n28
+    n29["model.js"]
+    n19 --> n29
+    n30["README.md"]
+    n19 --> n30
+    n31["text.js"]
+    n19 --> n31
+    n32["train.js"]
+    n19 --> n32
+    n33["write.js"]
+    n19 --> n33
+    n34[".gitignore"]
+    n2 --> n34
+    n35["index.html"]
+    n2 --> n35
+    n36["main.js"]
+    n2 --> n36
+    n37["package.json"]
+    n2 --> n37
+    n38["preload.js"]
+    n2 --> n38
+    n39["README.md"]
+    n2 --> n39
+    n40["elemental_english/"]
     n1 --> n40
-    n41["EXCEPTION_EXPLAIN.md"]
+    n41["english/"]
     n1 --> n41
-    n42["Help_in_main().md"]
+    n42["locked_chess_game_module/"]
     n1 --> n42
-    n43["INDEX.md"]
-    n1 --> n43
-    n44["inquiry_board.py"]
-    n1 --> n44
-    n45["letter_faces.py"]
-    n1 --> n45
-    n46["logic_gates.py"]
+    n43["__init__.py"]
+    n42 --> n43
+    n44["locked_chess_game_class.py"]
+    n42 --> n44
+    n45["locked_chess_game_module.py"]
+    n42 --> n45
+    n46["chess_pillars.py"]
     n1 --> n46
-    n47["merkle_tree.py"]
+    n47["cube_quest.py"]
     n1 --> n47
-    n48["mood_furnace.py"]
+    n48["elements.csv"]
     n1 --> n48
-    n49["operations.py"]
+    n49["EXCEPTION_EXPLAIN.md"]
     n1 --> n49
-    n50["PERIODIC_TABLE.md"]
+    n50["Help_in_main().md"]
     n1 --> n50
-    n51["rawling_mates.py"]
+    n51["INDEX.md"]
     n1 --> n51
-    n52["README.md"]
+    n52["inquiry_board.py"]
     n1 --> n52
-    n53["REASONING.md"]
+    n53["letter_faces.py"]
     n1 --> n53
-    n54["sentence_sorter.py"]
+    n54["logic_gates.py"]
     n1 --> n54
-    n55["switchboard.py"]
+    n55["merkle_tree.py"]
     n1 --> n55
-    n56["TREES.md"]
+    n56["mood_furnace.py"]
     n1 --> n56
-    n57["word_class.py"]
+    n57["operations.py"]
     n1 --> n57
-    n58["word_engine.py"]
+    n58["PERIODIC_TABLE.md"]
     n1 --> n58
-    n59["word_garden.py"]
+    n59["rawling_mates.py"]
     n1 --> n59
+    n60["README.md"]
+    n1 --> n60
+    n61["REASONING.md"]
+    n1 --> n61
+    n62["sentence_sorter.py"]
+    n1 --> n62
+    n63["switchboard.py"]
+    n1 --> n63
+    n64["TREES.md"]
+    n1 --> n64
+    n65["word_class.py"]
+    n1 --> n65
+    n66["word_engine.py"]
+    n1 --> n66
+    n67["word_garden.py"]
+    n1 --> n67
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 

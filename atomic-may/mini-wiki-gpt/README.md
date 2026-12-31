@@ -38,4 +38,22 @@ It prints a loss as it learns: how surprised it is by the next letter, so lower 
 | [train.js](train.js) | Teaches a new model and saves the best one |
 | [write.js](write.js) | Writes with a saved model |
 
+## The equations
+
+Each file has one picture and the equation it stands for, in the order a letter passes through the model.
+
+| File | What it shows |
+| --- | --- |
+| [1 Letter](equations/1_letter.md) | A letter becomes 64 numbers |
+| [2 Norm](equations/2_norm.md) | The numbers are kept to a steady size |
+| [3 Head](equations/3_head.md) | A letter looks back at earlier ones |
+| [4 Layer](equations/4_layer.md) | Four heads look, then each letter thinks alone |
+| [5 Chance](equations/5_chance.md) | Scores become chances for the next letter |
+| [6 Loss](equations/6_loss.md) | How surprised it was |
+| [7 Step](equations/7_step.md) | How it learns to do better |
+
+They use the normal settings: 64 numbers, 4 heads and 2 layers.
+
+## In Atomic May
+
 Atomic May doesn't use this model yet. The **Teach Wiki Dump** button in the app stores articles for looking up instead.
