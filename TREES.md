@@ -57,68 +57,70 @@ flowchart LR
     n11 --> n14
     n15["sentence_sorter.py"]
     n11 --> n15
-    n16["word_engine.py: 27 prefixes, 26 suffixes"]
+    n16["word_engine.py: 28 prefixes, 26 suffixes"]
     n11 --> n16
-    n17["Word trees: 364 trunks"]
+    n17["Word trees: 367 trunks"]
     n11 --> n17
     n18["Word garden: grown from ore"]
     n11 --> n18
     n19["Rawling mates: flakes that make 1"]
     n11 --> n19
-    n20["Reasoning"]
-    n1 --> n20
-    n21["logic_gates.py: 8 gates"]
-    n20 --> n21
-    n22["REASONING.md: 7 flowcharts"]
-    n20 --> n22
-    n23["Cube Quest"]
-    n1 --> n23
-    n24["Circuit: 8 cells"]
-    n23 --> n24
-    n25["5 block behaviors"]
-    n23 --> n25
-    n26["8 traits, 4 chromosomes"]
-    n23 --> n26
-    n27["6 ores, 8 coins, 3 levels"]
-    n23 --> n27
-    n28["Compass, cross and evolution"]
-    n23 --> n28
-    n29["Matter"]
-    n1 --> n29
-    n30["118 elements on the cube"]
-    n29 --> n30
-    n31["Inquiry board: 10 task cards"]
-    n29 --> n31
-    n32["Operations"]
-    n1 --> n32
-    n33["Five symbols: + * % / -"]
-    n32 --> n33
-    n34["Operation, procedure, action, task"]
-    n32 --> n34
-    n35["Mood Furnace"]
-    n1 --> n35
-    n36["Wired parts: function to coin"]
-    n35 --> n36
-    n37["4 moods, 12 emotions"]
-    n35 --> n37
-    n38["Path, trail, road"]
-    n35 --> n38
-    n39["Timer: bites and chews"]
-    n35 --> n39
-    n40["Craft: blobs and lithium"]
-    n35 --> n40
-    n41["Atomic May"]
-    n1 --> n41
-    n42["Chat app with cube recall"]
-    n41 --> n42
-    n43["5 roots, 12 traits"]
-    n41 --> n43
-    n44["Locked Chess"]
-    n1 --> n44
-    n45["locked_chess_game_class.py"]
-    n44 --> n45
-    n46["locked_chess_game_module.py"]
-    n44 --> n46
+    n20["Word class: 9 classes"]
+    n11 --> n20
+    n21["Reasoning"]
+    n1 --> n21
+    n22["logic_gates.py: 8 gates"]
+    n21 --> n22
+    n23["REASONING.md: 7 flowcharts"]
+    n21 --> n23
+    n24["Cube Quest"]
+    n1 --> n24
+    n25["Circuit: 8 cells"]
+    n24 --> n25
+    n26["5 block behaviors"]
+    n24 --> n26
+    n27["8 traits, 4 chromosomes"]
+    n24 --> n27
+    n28["6 ores, 8 coins, 3 levels"]
+    n24 --> n28
+    n29["Compass, cross and evolution"]
+    n24 --> n29
+    n30["Matter"]
+    n1 --> n30
+    n31["118 elements on the cube"]
+    n30 --> n31
+    n32["Inquiry board: 10 task cards"]
+    n30 --> n32
+    n33["Operations"]
+    n1 --> n33
+    n34["Five symbols: + * % / -"]
+    n33 --> n34
+    n35["Operation, procedure, action, task"]
+    n33 --> n35
+    n36["Mood Furnace"]
+    n1 --> n36
+    n37["Wired parts: function to coin"]
+    n36 --> n37
+    n38["4 moods, 12 emotions"]
+    n36 --> n38
+    n39["Path, trail, road"]
+    n36 --> n39
+    n40["Timer: bites and chews"]
+    n36 --> n40
+    n41["Craft: blobs and lithium"]
+    n36 --> n41
+    n42["Atomic May"]
+    n1 --> n42
+    n43["Chat app with cube recall"]
+    n42 --> n43
+    n44["5 roots, 12 traits"]
+    n42 --> n44
+    n45["Locked Chess"]
+    n1 --> n45
+    n46["locked_chess_game_class.py"]
+    n45 --> n46
+    n47["locked_chess_game_module.py"]
+    n45 --> n47
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -644,7 +646,7 @@ flowchart LR
     n1 --> n2
     n3["Not, or the opposite: un-, in-, dis-, non-, anti-"]
     n2 --> n3
-    n4["How much, or how well: over-, under-, out-, mis-, semi-, multi-, micro-, super-"]
+    n4["How much, or how well: over-, under-, out-, mis-, dys-, semi-, multi-, micro-, super-"]
     n2 --> n4
     n5["When, or again: re-, pre-, post-, fore-"]
     n2 --> n5
@@ -693,7 +695,7 @@ flowchart LR
 
 Read it from the bottom up, the way a tree grows. The roots are the kinds of word it starts as, and they feed the trunk. Branches are the kinds it grows into. The labels on the lines are twigs, the prefixes and suffixes. Each green leaf is a finished word, and its veins are the parts written inside it.
 
-The program has 1,204 leaves on 364 trees.
+The program has 1,210 leaves on 367 trees.
 
 ```mermaid
 flowchart BT
@@ -811,6 +813,54 @@ flowchart LR
     classDef bark fill:#7a4a21,stroke:#3b2411,color:#ffffff
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
     classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
+```
+
+### 4.5 Word class
+
+*Built: `python word_class.py crane lift laughed`*
+
+The nine classes, by the question each one answers and the ore it pays in the quiz. An adverb can answer When, How or Where.
+
+```mermaid
+flowchart LR
+    n1["Word class"]:::core
+    n2["What: nickel"]:::west
+    n1 --> n2
+    n3["Noun: names a person, place, thing or idea"]
+    n2 --> n3
+    n4["Determiner: comes before a noun to say which one or how many"]
+    n2 --> n4
+    n5["Adjective: describes a noun"]
+    n2 --> n5
+    n6["Who: gold"]:::up
+    n1 --> n6
+    n7["Pronoun: stands in for a noun"]
+    n6 --> n7
+    n8["Interjection: is a short cry, greeting or reply"]
+    n6 --> n8
+    n9["How: tungsten"]:::north
+    n1 --> n9
+    n10["Verb: shows an action or a state"]
+    n9 --> n10
+    n11["When: mercury"]:::south
+    n1 --> n11
+    n12["Adverb: says how, when, how often or how much"]
+    n11 --> n12
+    n13["Where: titanium"]:::east
+    n1 --> n13
+    n14["Preposition: links a noun to the rest of the sentence"]
+    n13 --> n14
+    n15["Why: silver"]:::down
+    n1 --> n15
+    n16["Conjunction: joins words or sentences"]
+    n15 --> n16
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef down fill:#1e6b34,stroke:#7a4a21,color:#ffffff
+    classDef east fill:#f6d32d,stroke:#d9730d,color:#1a1a1a
+    classDef north fill:#b3261e,stroke:#ffffff,color:#ffffff
+    classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
+    classDef west fill:#274b8f,stroke:#800000,color:#ffffff
 ```
 
 ## 5 Splinter questions
@@ -933,7 +983,7 @@ flowchart TD
     n9["Black replies on the same board"]
     n8 --> n9
     n9 -->|"next round"| n1
-    n10["Platelet quest: patches the cell missed most"]
+    n10["Platelet quest: works on the lowest cell"]
     n9 -->|"after a miss"| n10
     n10 --> n1
     classDef down fill:#1e6b34,stroke:#7a4a21,color:#ffffff
@@ -1002,6 +1052,35 @@ flowchart LR
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
     classDef down fill:#1e6b34,stroke:#7a4a21,color:#ffffff
     classDef north fill:#b3261e,stroke:#ffffff,color:#ffffff
+```
+
+### 6.3 The crane
+
+*Built: `python cube_quest.py --crane`*
+
+A missed question sinks one level. A platelet is an extra quest on the lowest one. Solve it first time and the crane lifts it one level. The purse remembers the levels, and the word class quiz uses the same crane.
+
+```mermaid
+flowchart LR
+    n1["Cell at the top level"]:::north
+    n2["1 down"]:::down
+    n1 -->|"miss"| n2
+    n3["2 down"]:::down
+    n2 -->|"miss"| n3
+    n4["3 down"]:::down
+    n3 -->|"miss"| n4
+    n5["4 down"]:::down
+    n4 -->|"miss"| n5
+    n6["5 down"]:::south
+    n5 -->|"miss"| n6
+    n6 -->|"crane"| n5
+    n5 -->|"crane"| n4
+    n4 -->|"crane"| n3
+    n3 -->|"crane"| n2
+    n2 -->|"crane"| n1
+    classDef down fill:#1e6b34,stroke:#7a4a21,color:#ffffff
+    classDef north fill:#b3261e,stroke:#ffffff,color:#ffffff
+    classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
 ```
 
 ## 7 Five block behaviors
@@ -1392,44 +1471,46 @@ flowchart LR
     n7 --> n8
     n9["--compass: find the next step"]
     n7 --> n9
-    n10["--distribution: see what the purse holds"]
+    n10["--crane: lift what you missed"]
     n7 --> n10
-    n11["--alter line: test a change"]
+    n11["--distribution: see what the purse holds"]
     n7 --> n11
-    n12["--learn line: practise a gene"]
+    n12["--alter line: test a change"]
     n7 --> n12
-    n13["Breed"]
-    n1 --> n13
-    n14["--cross: breed with a partner"]
-    n13 --> n14
-    n15["--evolve: evolve random minds"]
-    n13 --> n15
-    n16["--self --evolve: evolve from you"]
-    n13 --> n16
-    n17["Settings"]
-    n1 --> n17
-    n18["--seed 7: repeat a run"]
-    n17 --> n18
-    n19["--purse FILE: choose the save file"]
-    n17 --> n19
-    n20["Type during a quest"]
-    n1 --> n20
-    n21["purse"]
-    n20 --> n21
-    n22["self"]
-    n20 --> n22
-    n23["smelt guard"]
-    n20 --> n23
-    n24["spend guard"]
-    n20 --> n24
-    n25["craft guard"]
-    n20 --> n25
-    n26["use guard"]
-    n20 --> n26
-    n27["use threat"]
-    n20 --> n27
-    n28["q"]
-    n20 --> n28
+    n13["--learn line: practise a gene"]
+    n7 --> n13
+    n14["Breed"]
+    n1 --> n14
+    n15["--cross: breed with a partner"]
+    n14 --> n15
+    n16["--evolve: evolve random minds"]
+    n14 --> n16
+    n17["--self --evolve: evolve from you"]
+    n14 --> n17
+    n18["Settings"]
+    n1 --> n18
+    n19["--seed 7: repeat a run"]
+    n18 --> n19
+    n20["--purse FILE: choose the save file"]
+    n18 --> n20
+    n21["Type during a quest"]
+    n1 --> n21
+    n22["purse"]
+    n21 --> n22
+    n23["self"]
+    n21 --> n23
+    n24["smelt guard"]
+    n21 --> n24
+    n25["spend guard"]
+    n21 --> n25
+    n26["craft guard"]
+    n21 --> n26
+    n27["use guard"]
+    n21 --> n27
+    n28["use threat"]
+    n21 --> n28
+    n29["q"]
+    n21 --> n29
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -2086,10 +2167,12 @@ flowchart LR
     n1 --> n42
     n43["TREES.md"]
     n1 --> n43
-    n44["word_engine.py"]
+    n44["word_class.py"]
     n1 --> n44
-    n45["word_garden.py"]
+    n45["word_engine.py"]
     n1 --> n45
+    n46["word_garden.py"]
+    n1 --> n46
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
