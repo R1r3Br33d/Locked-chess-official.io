@@ -8,7 +8,7 @@ is the finished answer.
     python operations.py              solve five tasks, one for each operation
     python operations.py --seed 7     repeat a particular set of tasks
 
-Numbers are whole, from 0 up to 12 digits.
+Numbers run from 0 up to 12 digits, with up to 18 more after a decimal point.
 """
 import argparse
 import csv
@@ -16,15 +16,24 @@ import random
 import re
 from pathlib import Path
 
-DIGITS, DECIMALS = 12, 4
+DIGITS, SMALLEST = 12, 18    # the most digits a number has before and after its point
+DECIMALS = 4                 # how many decimals a division works out
+NUMBER = r'([0-9]{1,%d}(?:\.[0-9]{1,%d})?|\.[0-9]{1,%d})' % (DIGITS, SMALLEST, SMALLEST)
+GROUPS = ('', ' thousand', ' million', ' billion', ' trillion', ' quadrillion', ' quintillion',
+          ' sextillion', ' septillion', ' octillion')
 PLACES = ('ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'hundred thousands',
           'millions', 'ten millions', 'hundred millions', 'billions', 'ten billions',
-          'hundred billions')
+          'hundred billions', 'trillions')
+TINY_PLACES = (
+    'tenths', 'hundredths', 'thousandths', 'ten-thousandths', 'hundred-thousandths',
+    'millionths', 'ten-millionths', 'hundred-millionths', 'billionths', 'ten-billionths',
+    'hundred-billionths', 'trillionths', 'ten-trillionths', 'hundred-trillionths',
+    'quadrillionths', 'ten-quadrillionths', 'hundred-quadrillionths', 'quintillionths')
 
 # symbol: (name, what it does, procedure)
 OPERATIONS = {
     '+': ('add', 'puts amounts together',
-          ('Line the numbers up by place.', 'Add each column, starting with the ones.',
+          ('Line the numbers up by place.', 'Add each column, starting from the right.',
            'Carry any ten to the next column.')),
     '*': ('multiply', 'counts equal groups',
           ('Split the second number by place.', 'Multiply the first number by each part.',
@@ -38,8 +47,13 @@ OPERATIONS = {
            'See how many times the second number fits.',
            'Join what is left to the next digit.', 'After the last digit, go on with zeros.')),
     '-': ('subtract', 'takes one amount from another',
-          ('Line the numbers up by place.', 'Subtract each column, starting with the ones.',
+          ('Line the numbers up by place.', 'Subtract each column, starting from the right.',
            'Borrow a ten if the top digit is too small.'))}
+
+# The first step when a number has decimals. Columns only need lining up.
+POINTS = {'*': 'Leave out the decimal points, and put them back at the end.',
+          '%': 'Move both points right until the numbers are whole, and back at the end.',
+          '/': 'Move both points right by the same number of places, until the numbers are whole.'}
 
 TASKS = {'+': 'One box holds {a} {x} atoms and another holds {b}. How many is that altogether?',
          '*': 'There are {a} boxes with {b} {x} atoms in each. How many atoms is that?',
@@ -48,15 +62,46 @@ TASKS = {'+': 'One box holds {a} {x} atoms and another holds {b}. How many is th
          '-': 'A box holds {a} {x} atoms and {b} are taken out. How many stay in?'}
 
 
-def columns(a, b):
-    """The digits of two numbers in pairs, starting with the ones."""
+def split(number):
+    """A number as a whole number and how many digits follow its point: '1.50' is (15, 1)."""
+    whole, _, part = str(number).partition('.')
+    part = part.rstrip('0')
+    return int((whole or '0') + part), len(part)
+
+
+def write(whole, point=0):
+    """The opposite of split, as text."""
+    digits = str(abs(whole)).zfill(point + 1)
+    end = len(digits) - point
+    part = digits[end:].rstrip('0')
+    return '{}{}{}'.format('-' if whole < 0 else '', digits[:end], '.' + part if part else '')
+
+
+def in_words(whole):
+    """1800000 is '1 million 800 thousand'."""
+    parts = []
+    for group in GROUPS:
+        whole, count = divmod(whole, 1000)
+        if count:
+            parts.append(str(count) + group)
+    return ' '.join(reversed(parts))
+
+
+def places(count):
+    return '1 place' if count == 1 else '{} places'.format(count)
+
+
+def columns(a, b, point):
+    """The digits of two numbers in pairs, starting from the right."""
     size = max(len(str(a)), len(str(b)))
-    return zip(PLACES + ('trillions',), *(map(int, reversed(str(n).zfill(size))) for n in (a, b)))
+    return zip(TINY_PLACES[:point][::-1] + PLACES,
+               *(map(int, reversed(str(n).zfill(size))) for n in (a, b)))
 
 
-def add(a, b):
+def add(a, b, point=0):
+    """Like subtract, takes whole numbers whose last digits belong after the point."""
     actions, digits, carry = [], [], 0
-    for place, x, y in columns(a, b):
+    for place, x, y in columns(a, b, point):
         total = x + y + carry
         step = '{}: {} + {}{} = {}'.format(place, x, y, ' + 1 carried' if carry else '', total)
         carry = total // 10
@@ -68,13 +113,14 @@ def add(a, b):
     return actions, int(''.join(map(str, reversed(digits))))
 
 
-def subtract(a, b):
+def subtract(a, b, point=0):
     if a < b:
-        actions, result = subtract(b, a)
+        actions, result = subtract(b, a, point)
+        small, large = write(a, point), write(b, point)
         return ['{} is the smaller number, so work out {} - {} and make it negative'.format(
-            a, b, a)] + actions, -result
+            small, large, small)] + actions, -result
     actions, digits, borrowed = [], [], 0
-    for place, x, y in columns(a, b):
+    for place, x, y in columns(a, b, point):
         top, note = x - borrowed, ' (1 was borrowed)' if borrowed else ''
         borrowed = int(top < y)
         if borrowed:
@@ -97,6 +143,8 @@ def multiply(a, b):
 
 def share(a, b):
     """Divide digit by digit. Returns (actions, whole part, what is left)."""
+    if b == 1:
+        return ['1 fits {} times into {}, left 0'.format(a, a)], a, 0
     actions, whole, left = [], 0, 0
     for digit in str(a):
         left = left * 10 + int(digit)
@@ -114,7 +162,8 @@ def divide(a, b):
     """Returns (actions, the answer as text, whether it is exact)."""
     actions, whole, left = share(a, b)
     decimals = ''
-    while left and len(decimals) < DECIMALS:
+    # Go past the usual length if every digit so far is 0.
+    while left and (len(decimals) < DECIMALS or not (whole or int(decimals))):
         left *= 10
         decimals += str(left // b)
         actions.append('decimal {}: {} fits {} times into {}, left {}'.format(
@@ -124,31 +173,46 @@ def divide(a, b):
 
 
 def solve(a, symbol, b):
-    """Returns (actions, answer as text, a way to check it)."""
-    if symbol == '+':
-        actions, result = add(a, b)
-        return actions, str(result), '{} - {} = {}'.format(result, b, a)
-    if symbol == '-':
-        actions, result = subtract(a, b)
-        return actions, str(result), '{} + {} = {}'.format(result, b, a)
+    """Takes numbers, or text such as '.5'. Returns (actions, answer as text, a way to check it)."""
+    (x, x_point), (y, y_point) = split(a), split(b)
+    a, b, point = write(x, x_point), write(y, y_point), max(x_point, y_point)
     if symbol == '*':
-        actions, result = multiply(a, b)
-        return actions, str(result), ('{} / {} = {}'.format(result, b, a) if b else
-                                      'anything times 0 is 0')
-    if b == 0:
+        actions, result = multiply(x, y)
+        point = x_point + y_point
+        if point:
+            actions = ['without the points: {} * {}'.format(x, y)] + actions + [
+                'put the point back, {} from the right: {}'.format(
+                    places(point), write(result, point))]
+        result = write(result, point)
+        return actions, result, '{} / {} = {}'.format(result, b, a) if y else (
+            'anything times 0 is 0')
+    x, y = x * 10 ** (point - x_point), y * 10 ** (point - y_point)     # now in the same units
+    if symbol in '+-':
+        actions, result = (add if symbol == '+' else subtract)(x, y, point)
+        result = write(result, point)
+        return actions, result, '{} {} {} = {}'.format(result, '-' if symbol == '+' else '+', b, a)
+    if y == 0:
         raise ValueError('Nothing can be divided by 0, because no number of zeros makes {}.'.format(
-            a) if a else '0 / 0 has no single answer.')
-    actions, whole, left = share(a, b)
-    check = '{} * {} + {} = {}'.format(whole, b, left, a)
-    if symbol == '%':
-        return actions, str(left), check
-    actions, result, exact = divide(a, b)
+            a) if x else '0 / 0 has no single answer.')
+    actions, whole, left = share(x, y)
+    check = '{} * {} + {} = {}'.format(whole, b, write(left, point), a)
+    result, exact = write(left, point), True
+    if symbol == '/':
+        actions, result, exact = divide(x, y)
+    if point:
+        actions.insert(0, 'move both points {} right: {} {} {}'.format(
+            places(point), x, symbol, y))
+        if symbol == '%':
+            actions.append('move the point back: {} becomes {}'.format(left, result))
     return actions, result if exact else result + '... (it goes on)', check
 
 
 def show(a, symbol, b):
     title, meaning, procedure = OPERATIONS[symbol]
     actions, answer, check = solve(a, symbol, b)
+    a, b = write(*split(a)), write(*split(b))
+    if symbol in POINTS and '.' in a + b:
+        procedure = (POINTS[symbol],) + procedure
     print('\nOPERATION  {}  {}: {}'.format(symbol, title, meaning))
     print('\nPROCEDURE')
     for number, step in enumerate(procedure, 1):
@@ -157,6 +221,8 @@ def show(a, symbol, b):
     for action in actions:
         print('  ' + action)
     print('\nTASK  {} {} {} = {}'.format(a, symbol, b, answer))
+    if answer.isdigit() and int(answer) >= 1000000:
+        print('  In words: ' + in_words(int(answer)))
     print('  Check: ' + check)
 
 
@@ -221,13 +287,12 @@ def main():
     if not args.sum:
         play(random.Random(args.seed))
         return
-    found = re.fullmatch(r'\s*([0-9]{1,%d})\s*([-+*/%%])\s*([0-9]{1,%d})\s*' % (DIGITS, DIGITS),
-                         ' '.join(args.sum))
+    found = re.fullmatch(NUMBER + r'\s*([-+*/%])\s*' + NUMBER, ' '.join(args.sum).strip())
     if not found:
-        parser.error('write two whole numbers with + * % / or - between them, in quotes, '
-                     'such as "6 * 7"')
+        parser.error('write two numbers with + * % / or - between them, in quotes, '
+                     'such as "6 * 7" or "1.5 / .25"')
     try:
-        show(int(found[1]), found[2], int(found[3]))
+        show(found[1], found[2], found[3])
     except ValueError as error:
         parser.exit(1, '{}\n'.format(error))
 

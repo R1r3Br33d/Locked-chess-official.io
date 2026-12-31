@@ -107,7 +107,7 @@ Locked-chess-official.io/
 | 3.1 | [cube_quest.py](cube_quest.py) | Generates linked chess positions, solves each through eight multiple-choice quests, evolves the traits that solve them, and rewards players with ores, trait coins, trait levels and a genotype of genes on paired-trait chromosomes that can be learned, altered or crossed, with a compass for the next step; `--blocks` adds rounds on five ways to face an attack, including guarding before it comes |
 | 3.2 | [inquiry_board.py](inquiry_board.py) | Designs a small LED circuit and assembles it through ten task cards, each asking who, what, when, where, why or how |
 | 3.3 | [mood_furnace.py](mood_furnace.py) | Smelts three elements through a wired circuit into a mood, an emotion and a mood coin; `--road` travels to a chosen emotion by path, trail and road |
-| 3.4 | [operations.py](operations.py) | Works out + * % / - step by step, as operation, procedure, action and task |
+| 3.4 | [operations.py](operations.py) | Works out + * % / - step by step, as operation, procedure, action and task, with up to 18 decimals |
 | 3.5 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
 
 ## 4 English word types

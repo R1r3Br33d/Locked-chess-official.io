@@ -20,7 +20,7 @@ May reads [elements.csv](../elements.csv) from this repository, so a message can
 | --- | --- |
 | An element | `What is gold?` |
 | A cube place | `What is at West 6?` or `C8` |
-| A sum with `+ * % / -` | `118 / 10` |
+| A whole-number sum with `+ * % / -` | `118 / 10` |
 
 ## Known issues
 

@@ -18,7 +18,8 @@ function solve(a, sign, b) {
   if (sign === '%') return `${x % y}`;
   let decimals = '';
   let left = x % y;
-  while (left && decimals.length < DECIMALS) {
+  // Go past the usual length if every digit so far is 0.
+  while (left && (decimals.length < DECIMALS || !(x / y || Number(decimals)))) {
     left *= 10n;
     decimals += left / y;
     left %= y;

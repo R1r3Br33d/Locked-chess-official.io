@@ -1348,7 +1348,7 @@ flowchart TD
 
 ### 13.2 The five procedures
 
-The symbols are `+`, `*`, `%`, `/` and `-`, in that order.
+The symbols are `+`, `*`, `%`, `/` and `-`, in that order. When a number has decimals, `*`, `%` and `/` first turn it into a whole number.
 
 ```mermaid
 flowchart LR
@@ -1357,7 +1357,7 @@ flowchart LR
     n1 --> n2
     n3["1 · Line the numbers up by place."]
     n2 --> n3
-    n4["2 · Add each column, starting with the ones."]
+    n4["2 · Add each column, starting from the right."]
     n2 --> n4
     n5["3 · Carry any ten to the next column."]
     n2 --> n5
@@ -1391,7 +1391,7 @@ flowchart LR
     n1 --> n19
     n20["1 · Line the numbers up by place."]
     n19 --> n20
-    n21["2 · Subtract each column, starting with the ones."]
+    n21["2 · Subtract each column, starting from the right."]
     n19 --> n21
     n22["3 · Borrow a ten if the top digit is too small."]
     n19 --> n22
