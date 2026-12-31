@@ -3125,37 +3125,66 @@ flowchart TD
 
 ## 22 Casper corpus
 
-*Built: `go run Casper.corpus.go`, or `-show 8` to read some of it.*
+*Built: `go run Casper.corpus.go`, or `-show 8` to read some of each.*
 
-Casper is a chat program that trains on this computer. This Go program writes what the project knows as questions and answers, in the form he reads. He is not in this repository.
+Casper is a chat program that trains on your own computer. Each of his agents has a brain of its own, and this Go program writes the lessons for each one. He is not in this repository.
 
 ```mermaid
 flowchart LR
     n1["Casper.corpus.go"]:::core
-    n2["Word classes: english/"]:::up
-    n2 --> n1
-    n3["Elements: elements.csv"]:::up
-    n3 --> n1
-    n4["Junctions"]:::up
-    n4 --> n1
-    n5["Definitions"]:::up
-    n5 --> n1
-    n6["Points of view"]:::up
-    n6 --> n1
-    n7["DNA facts"]:::up
-    n7 --> n1
-    n8["Your own text files"]:::east
-    n8 --> n1
-    n9["A corpus of its own"]:::leaf
-    n1 --> n9
-    n10["A new brain that knows only this"]
-    n9 --> n10
-    n11["Mixed into his chat dataset"]:::leaf
-    n1 -->|"-mix"| n11
-    n12["The same brain, which keeps its small talk"]
-    n11 --> n12
+    n2["Chat agent"]:::up
+    n1 --> n2
+    n3["Word classes and elements"]
+    n2 --> n3
+    n4["Junctions and definitions"]
+    n2 --> n4
+    n5["Points of view and DNA"]
+    n2 --> n5
+    n6["Your own text files"]
+    n2 --> n6
+    n7["Code agent"]:::leaf
+    n1 --> n7
+    n8["44 functions in Python"]
+    n7 --> n8
+    n9["The same 44 in PowerShell"]
+    n7 --> n9
+    n10["Math agent"]:::east
+    n1 --> n10
+    n11["Cube, chess and DNA sums"]
+    n10 --> n11
+    n12["Weights, time and protons"]
+    n10 --> n12
+    n13["Write agent"]:::south
+    n1 --> n13
+    n14["Points of view and tenses"]
+    n13 --> n14
+    n15["Joined sentences"]
+    n13 --> n15
+    n16["Definitions"]
+    n13 --> n16
+    n17["Model agent"]:::west
+    n1 --> n17
+    n18["All four sets together"]
+    n17 --> n18
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
     classDef east fill:#f6d32d,stroke:#d9730d,color:#1a1a1a
     classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
+    classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
     classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
+    classDef west fill:#274b8f,stroke:#800000,color:#ffffff
+```
+
+```mermaid
+flowchart LR
+    n1["Lessons for one agent"]:::core
+    n2["A file of their own"]:::leaf
+    n1 --> n2
+    n3["A new brain that knows only these"]
+    n2 --> n3
+    n4["Mixed into a dataset he has"]:::leaf
+    n1 -->|"-mix"| n4
+    n5["The same brain, which goes on learning"]
+    n4 --> n5
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
 ```

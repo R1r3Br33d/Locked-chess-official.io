@@ -123,7 +123,7 @@ Locked-chess-official.io/
 
 | No. | File | Contents |
 | --- | --- | --- |
-| 3.1 | [Casper.corpus.go](Casper.corpus.go) | Turns this project (word classes, elements, junctions, definitions, points of view, DNA) and your own text files into chats that Casper can train on; `-show` prints some, and `-mix` blends them into a dataset he already has |
+| 3.1 | [Casper.corpus.go](Casper.corpus.go) | Programs each of Casper's agents (chat, code, math, write, and model, which learns all four) by writing the lessons it trains on; adds your own text files, `-agent` picks one, `-show` prints some, and `-mix` blends them into a dataset he already has |
 | 3.2 | [chess_pillars.py](chess_pillars.py) | Stacks the chess pieces of the cube in nine pillars of three, with the points and squares of each |
 | 3.3 | [cube_quest.py](cube_quest.py) | Generates linked chess positions, solves each through eight multiple-choice quests, evolves the traits that solve them, and rewards players with ores, trait coins, trait levels and a genotype of genes on paired-trait chromosomes that can be learned, altered or crossed, with a compass for the next step and `--distribution` for what the purse holds; `--crane` lifts the questions you have missed; `--blocks` adds rounds on five ways to face an attack, including guarding before it comes |
 | 3.4 | [dna_ladder.py](dna_ladder.py) | Builds a DNA ladder from a word or from DNA letters, rung by rung; `--parents` shows how a mother (XX) and a father (XY) each give one, `--trait` works out a gene on the X, and `--line` follows the maternal and paternal lines back |
