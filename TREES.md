@@ -1,0 +1,1443 @@
+# Trees
+
+The whole cube system as Mermaid diagrams, which GitHub draws on this page. Each section says whether it is **built** in a program or only a **design**.
+
+- [1 Whole system](#1-whole-system)
+- [2 Cube](#2-cube)
+- [3 Mind: the 54 rules](#3-mind-the-54-rules)
+- [4 Grammar](#4-grammar)
+- [5 Splinter questions](#5-splinter-questions)
+- [6 Quest circuit](#6-quest-circuit)
+- [7 Five block behaviors](#7-five-block-behaviors)
+- [8 Traits and genes](#8-traits-and-genes)
+- [9 Ores, coins and levels](#9-ores-coins-and-levels)
+- [10 Compass, cross and evolution](#10-compass-cross-and-evolution)
+- [11 Commands](#11-commands)
+- [12 Repository files](#12-repository-files)
+- [13 English word types](#13-english-word-types)
+- [14 Elemental English](#14-elemental-english)
+
+## 1 Whole system
+
+Everything in one tree. Each branch is drawn in full below.
+
+```mermaid
+flowchart LR
+    n1["Cube system"]:::core
+    n2["Cube"]
+    n1 --> n2
+    n3["6 faces"]
+    n2 --> n3
+    n4["26 pieces"]
+    n2 --> n4
+    n5["3 time layers"]
+    n2 --> n5
+    n6["Mind"]
+    n1 --> n6
+    n7["54 rules"]
+    n6 --> n7
+    n8["Reason splinter: 16 questions"]
+    n6 --> n8
+    n9["Ruling splinter: 12 questions"]
+    n6 --> n9
+    n10["Language"]
+    n1 --> n10
+    n11["Grammar: 6 questions"]
+    n10 --> n11
+    n12["english/: 9 word types"]
+    n10 --> n12
+    n13["elemental_english/: 7 folders"]
+    n10 --> n13
+    n14["sentence_sorter.py"]
+    n10 --> n14
+    n15["Cube Quest"]
+    n1 --> n15
+    n16["Circuit: 8 cells"]
+    n15 --> n16
+    n17["5 block behaviors"]
+    n15 --> n17
+    n18["8 traits, 4 chromosomes"]
+    n15 --> n18
+    n19["6 ores, 8 coins, 3 levels"]
+    n15 --> n19
+    n20["Compass, cross and evolution"]
+    n15 --> n20
+    n21["Locked Chess"]
+    n1 --> n21
+    n22["locked_chess_game_class.py"]
+    n21 --> n22
+    n23["locked_chess_game_module.py"]
+    n21 --> n23
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+## 2 Cube
+
+*Design: this is not in a program yet.*
+
+### 2.1 Faces
+
+Opposite pairs are Up and Down, West and East, South and North.
+
+```mermaid
+flowchart LR
+    n1(("Node 0, the core")):::core
+    n2["Up: Choice"]:::up
+    n1 --> n2
+    n3["Question: who"]
+    n2 --> n3
+    n4["Center piece: king"]
+    n2 --> n4
+    n5["Colors: blue / black"]
+    n2 --> n5
+    n6["Metal: gold"]
+    n2 --> n6
+    n7["Down: Reason"]:::down
+    n1 --> n7
+    n8["Question: why"]
+    n7 --> n8
+    n9["Center piece: queen"]
+    n7 --> n9
+    n10["Colors: green / brown"]
+    n7 --> n10
+    n11["Metal: silver"]
+    n7 --> n11
+    n12["West: Instance"]:::west
+    n1 --> n12
+    n13["Question: what"]
+    n12 --> n13
+    n14["Center piece: rook"]
+    n12 --> n14
+    n15["Colors: blue / maroon"]
+    n12 --> n15
+    n16["Metal: nickel"]
+    n12 --> n16
+    n17["East: Expectation"]:::east
+    n1 --> n17
+    n18["Question: where"]
+    n17 --> n18
+    n19["Center piece: bishop"]
+    n17 --> n19
+    n20["Colors: yellow / orange"]
+    n17 --> n20
+    n21["Metal: titanium"]
+    n17 --> n21
+    n22["South: Condition"]:::south
+    n1 --> n22
+    n23["Question: when"]
+    n22 --> n23
+    n24["Center piece: bishop"]
+    n22 --> n24
+    n25["Colors: black / white"]
+    n22 --> n25
+    n26["Metal: mercury"]
+    n22 --> n26
+    n27["North: Ruling"]:::north
+    n1 --> n27
+    n28["Question: how"]
+    n27 --> n28
+    n29["Center piece: rook"]
+    n27 --> n29
+    n30["Colors: red / white"]
+    n27 --> n30
+    n31["Metal: tungsten"]
+    n27 --> n31
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef down fill:#1e6b34,stroke:#7a4a21,color:#ffffff
+    classDef east fill:#f6d32d,stroke:#d9730d,color:#1a1a1a
+    classDef north fill:#b3261e,stroke:#ffffff,color:#ffffff
+    classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
+    classDef west fill:#274b8f,stroke:#800000,color:#ffffff
+```
+
+### 2.2 Pieces
+
+Squares are numbered down each column: 1–3, 4–6, 7–9. Square 5 is the center. Together the pieces cover all 54 squares once.
+
+```mermaid
+flowchart LR
+    n1["26 pieces"]:::core
+    n2["6 centers: one sticker each"]
+    n1 --> n2
+    n3["King K: Up 5"]
+    n2 --> n3
+    n4["Queen Q: Down 5"]
+    n2 --> n4
+    n5["Rook R1: West 5"]
+    n2 --> n5
+    n6["Rook R2: North 5"]
+    n2 --> n6
+    n7["Bishop B1: East 5"]
+    n2 --> n7
+    n8["Bishop B2: South 5"]
+    n2 --> n8
+    n9["12 edges: knights, two stickers each"]
+    n1 --> n9
+    n10["N1: Up 4, North 6"]
+    n9 --> n10
+    n11["N2: Up 2, West 8"]
+    n9 --> n11
+    n12["N3: Up 8, East 2"]
+    n9 --> n12
+    n13["N4: Up 6, South 4"]
+    n9 --> n13
+    n14["N5: North 2, West 4"]
+    n9 --> n14
+    n15["N6: North 8, East 4"]
+    n9 --> n15
+    n16["N7: South 2, West 6"]
+    n9 --> n16
+    n17["N8: South 8, East 6"]
+    n9 --> n17
+    n18["N9: Down 4, South 6"]
+    n9 --> n18
+    n19["N10: Down 2, West 2"]
+    n9 --> n19
+    n20["N11: Down 8, East 8"]
+    n9 --> n20
+    n21["N12: Down 6, North 4"]
+    n9 --> n21
+    n22["8 corners: pawns, three stickers each"]
+    n1 --> n22
+    n23["P1: Up 1, North 3, West 7"]
+    n22 --> n23
+    n24["P2: Up 7, North 9, East 1"]
+    n22 --> n24
+    n25["P3: Up 3, South 1, West 9"]
+    n22 --> n25
+    n26["P4: Up 9, South 7, East 3"]
+    n22 --> n26
+    n27["P5: Down 1, South 3, West 3"]
+    n22 --> n27
+    n28["P6: Down 7, South 9, East 9"]
+    n22 --> n28
+    n29["P7: Down 3, North 1, West 1"]
+    n22 --> n29
+    n30["P8: Down 9, North 7, East 7"]
+    n22 --> n30
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+### 2.3 Past, present and future
+
+Time runs from West to East through the cube.
+
+```mermaid
+flowchart LR
+    n1["Time"]:::core
+    n2["Past: West layer"]:::west
+    n1 --> n2
+    n3["Centers: R1"]
+    n2 --> n3
+    n4["Knights: N2, N5, N7, N10"]
+    n2 --> n4
+    n5["Pawns: P1, P3, P5, P7"]
+    n2 --> n5
+    n6["It was: remember"]
+    n2 --> n6
+    n7["Present: middle layer"]
+    n1 --> n7
+    n8["Node 0"]
+    n7 --> n8
+    n9["Centers: K, Q, R2, B2"]
+    n7 --> n9
+    n10["Knights: N1, N4, N9, N12"]
+    n7 --> n10
+    n11["It is: act now"]
+    n7 --> n11
+    n12["Future: East layer"]:::east
+    n1 --> n12
+    n13["Centers: B1"]
+    n12 --> n13
+    n14["Knights: N3, N6, N8, N11"]
+    n12 --> n14
+    n15["Pawns: P2, P4, P6, P8"]
+    n12 --> n15
+    n16["It will be: plan"]
+    n12 --> n16
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef east fill:#f6d32d,stroke:#d9730d,color:#1a1a1a
+    classDef west fill:#274b8f,stroke:#800000,color:#ffffff
+```
+
+## 3 Mind: the 54 rules
+
+*Design: these rules are not in a program yet.* Each face has nine rules, one for each square: three senses for each of three rule types.
+
+### 3.1 Up: Choice
+
+```mermaid
+flowchart LR
+    n1["Up: Choice (who)"]:::up
+    n2["If, then"]
+    n1 --> n2
+    n3["1 · If a color or sound stands out, then attend to it."]
+    n2 -->|"color or sound"| n3
+    n4["2 · If an object or word is known, then choose its known meaning."]
+    n2 -->|"object or language"| n4
+    n5["3 · If a movement or rhythm changes, then choose to follow it or ignore it."]
+    n2 -->|"movement or music"| n5
+    n6["When, does"]
+    n1 --> n6
+    n7["4 · When two signals compete, the stronger one does get chosen."]
+    n6 -->|"color or sound"| n7
+    n8["5 · When a meaning is clear, self does choose."]
+    n6 -->|"object or language"| n8
+    n9["6 · When movement comes closer, self does choose to respond."]
+    n6 -->|"movement or music"| n9
+    n10["Does, who"]
+    n1 --> n10
+    n11["7 · Does the color or sound belong to someone? Name who."]
+    n10 -->|"color or sound"| n11
+    n12["8 · Does the sentence have a subject? That is who."]
+    n10 -->|"object or language"| n12
+    n13["9 · Does something move by itself? Treat it as a #quot;who#quot;."]
+    n10 -->|"movement or music"| n13
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
+```
+
+### 3.2 West: Instance
+
+```mermaid
+flowchart LR
+    n1["West: Instance (what)"]:::west
+    n2["If, then"]
+    n1 --> n2
+    n3["1 · If a color or sound is new, then store it."]
+    n2 -->|"color or sound"| n3
+    n4["2 · If an object or word is stored, then recall it."]
+    n2 -->|"object or language"| n4
+    n5["3 · If a movement or tune repeats, then store it as a pattern."]
+    n2 -->|"movement or music"| n5
+    n6["When, does"]
+    n1 --> n6
+    n7["4 · When a signal arrives, memory does record the time."]
+    n6 -->|"color or sound"| n7
+    n8["5 · When a word is heard, memory does file it as #quot;it#quot;."]
+    n6 -->|"object or language"| n8
+    n9["6 · When a pattern starts, memory does recall how it ended."]
+    n6 -->|"movement or music"| n9
+    n10["Does, who"]
+    n1 --> n10
+    n11["7 · Does this color or sound match someone known? Link them."]
+    n10 -->|"color or sound"| n11
+    n12["8 · Does this word name someone? File it under them."]
+    n10 -->|"object or language"| n12
+    n13["9 · Does this movement or music belong to someone? Link it to them."]
+    n10 -->|"movement or music"| n13
+    classDef west fill:#274b8f,stroke:#800000,color:#ffffff
+```
+
+### 3.3 South: Condition
+
+```mermaid
+flowchart LR
+    n1["South: Condition (when)"]:::south
+    n2["If, then"]
+    n1 --> n2
+    n3["1 · If the signal is unclear, then wait for another."]
+    n2 -->|"color or sound"| n3
+    n4["2 · If a word has two meanings, then check the words around it."]
+    n2 -->|"object or language"| n4
+    n5["3 · If the movement has not finished, then hold judgment."]
+    n2 -->|"movement or music"| n5
+    n6["When, does"]
+    n1 --> n6
+    n7["4 · When light or noise changes, the reading does need rechecking."]
+    n6 -->|"color or sound"| n7
+    n8["5 · When #quot;if#quot; is heard, the next statement does become a condition."]
+    n6 -->|"object or language"| n8
+    n9["6 · When the rhythm breaks, the pattern does reset."]
+    n6 -->|"movement or music"| n9
+    n10["Does, who"]
+    n1 --> n10
+    n11["7 · Does it depend on who sees or hears it? Note who."]
+    n10 -->|"color or sound"| n11
+    n12["8 · Does the statement depend on the speaker? Note who."]
+    n10 -->|"object or language"| n12
+    n13["9 · Does the action need someone's permission? Ask who."]
+    n10 -->|"movement or music"| n13
+    classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
+```
+
+### 3.4 East: Expectation
+
+```mermaid
+flowchart LR
+    n1["East: Expectation (where)"]:::east
+    n2["If, then"]
+    n1 --> n2
+    n3["1 · If a color or sound came before an event, then expect that event."]
+    n2 -->|"color or sound"| n3
+    n4["2 · If a sentence has a subject, then expect a verb."]
+    n2 -->|"object or language"| n4
+    n5["3 · If something is moving, then expect it to continue."]
+    n2 -->|"movement or music"| n5
+    n6["When, does"]
+    n1 --> n6
+    n7["4 · When a warning signal appears, self does prepare."]
+    n6 -->|"color or sound"| n7
+    n8["5 · When a question is asked, the speaker does expect an answer."]
+    n6 -->|"object or language"| n8
+    n9["6 · When a beat is steady, the next beat does fall on time."]
+    n6 -->|"movement or music"| n9
+    n10["Does, who"]
+    n1 --> n10
+    n11["7 · Does the signal affect someone? Predict who."]
+    n10 -->|"color or sound"| n11
+    n12["8 · Does the sentence promise something? Note who promised."]
+    n10 -->|"object or language"| n12
+    n13["9 · Does the movement head toward someone? Predict who."]
+    n10 -->|"movement or music"| n13
+    classDef east fill:#f6d32d,stroke:#d9730d,color:#1a1a1a
+```
+
+### 3.5 Down: Reason
+
+```mermaid
+flowchart LR
+    n1["Down: Reason (why)"]:::down
+    n2["If, then"]
+    n1 --> n2
+    n3["1 · If a signal has a source, then the source is the first reason."]
+    n2 -->|"color or sound"| n3
+    n4["2 · If #quot;because#quot; is heard, then what follows is the reason."]
+    n2 -->|"object or language"| n4
+    n5["3 · If one movement follows another, then test whether the first caused it."]
+    n2 -->|"movement or music"| n5
+    n6["When, does"]
+    n1 --> n6
+    n7["4 · When a signal repeats, it does suggest a cause."]
+    n6 -->|"color or sound"| n7
+    n8["5 · When no reason is given, self does ask #quot;why?#quot;"]
+    n6 -->|"object or language"| n8
+    n9["6 · When the mood of music changes, the feeling does change with it."]
+    n6 -->|"movement or music"| n9
+    n10["Does, who"]
+    n1 --> n10
+    n11["7 · Does someone gain from the signal? Note who."]
+    n10 -->|"color or sound"| n11
+    n12["8 · Does the speaker give evidence? Note who can confirm it."]
+    n10 -->|"object or language"| n12
+    n13["9 · Does the action serve a goal? Note whose."]
+    n10 -->|"movement or music"| n13
+    classDef down fill:#1e6b34,stroke:#7a4a21,color:#ffffff
+```
+
+### 3.6 North: Ruling
+
+```mermaid
+flowchart LR
+    n1["North: Ruling (how)"]:::north
+    n2["If, then"]
+    n1 --> n2
+    n3["1 · If sight and sound agree, then accept the signal."]
+    n2 -->|"color or sound"| n3
+    n4["2 · If who and why are both known, then rule."]
+    n2 -->|"object or language"| n4
+    n5["3 · If the movement contradicts the words, then mark it as doubtful."]
+    n2 -->|"movement or music"| n5
+    n6["When, does"]
+    n1 --> n6
+    n7["4 · When evidence is missing, the ruling does stay open."]
+    n6 -->|"color or sound"| n7
+    n8["5 · When all five questions are answered, the ruling does become final."]
+    n6 -->|"object or language"| n8
+    n9["6 · When a new pattern breaks a ruling, the case does reopen."]
+    n6 -->|"movement or music"| n9
+    n10["Does, who"]
+    n1 --> n10
+    n11["7 · Does the ruling affect someone? Tell them."]
+    n10 -->|"color or sound"| n11
+    n12["8 · Does someone disagree? Hear their reason."]
+    n10 -->|"object or language"| n12
+    n13["9 · Does someone have to act? Name who."]
+    n10 -->|"movement or music"| n13
+    classDef north fill:#b3261e,stroke:#ffffff,color:#ffffff
+```
+
+## 4 Grammar
+
+*Design: the word lists in trees 13 and 14 follow it, and the sentence sorter uses its six questions.*
+
+```mermaid
+flowchart LR
+    n1["6 How"]:::north
+    n2["9.1 noun"]
+    n1 --> n2
+    n3["9.2 person"]
+    n2 --> n3
+    n4["1 Who"]:::up
+    n3 --> n4
+    n5["Answer type: person"]
+    n4 --> n5
+    n6["9.3 place"]
+    n2 --> n6
+    n7["4 Where"]:::east
+    n6 --> n7
+    n8["Answer type: location"]
+    n7 --> n8
+    n9["9.4 thing"]
+    n2 --> n9
+    n10["2 What"]:::west
+    n9 --> n10
+    n11["Answer type: thing"]
+    n10 --> n11
+    n12["9.5 quest"]
+    n2 --> n12
+    n13["5 Why"]:::down
+    n12 --> n13
+    n14["Answer type: motive"]
+    n13 --> n14
+    n15["5.1 of: joins one answer to another"]
+    n13 --> n15
+    n16["9.6 time"]
+    n2 --> n16
+    n17["3 When"]:::south
+    n16 --> n17
+    n18["Answer type: stamp"]
+    n17 --> n18
+    n19["past"]
+    n17 --> n19
+    n20["present"]
+    n17 --> n20
+    n21["future"]
+    n17 --> n21
+    n22["Learn"]
+    n1 --> n22
+    n23["Movement"]
+    n22 --> n23
+    n24["Number: how far"]
+    n23 --> n24
+    n25["Direction: which way"]
+    n23 --> n25
+    n26["Rule"]
+    n22 --> n26
+    n27["Strategy"]
+    n22 --> n27
+    classDef down fill:#1e6b34,stroke:#7a4a21,color:#ffffff
+    classDef east fill:#f6d32d,stroke:#d9730d,color:#1a1a1a
+    classDef north fill:#b3261e,stroke:#ffffff,color:#ffffff
+    classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
+    classDef west fill:#274b8f,stroke:#800000,color:#ffffff
+```
+
+## 5 Splinter questions
+
+*Design: Cube Quest uses the cells, but asks its own chess questions in them.*
+
+### 5.1 Reason
+
+Work through the cells in this order: facts first, motive last.
+
+```mermaid
+flowchart LR
+    n1["Down: Reason"]:::down
+    n2["1 · When–What: sequence"]
+    n1 --> n2
+    n3["a) What happened first?"]
+    n2 --> n3
+    n4["b) What happened next?"]
+    n2 --> n4
+    n5["c) What was happening at the same time?"]
+    n2 --> n5
+    n6["d) What is missing from the timeline?"]
+    n2 --> n6
+    n7["2 · When–Who: presence"]
+    n1 --> n7
+    n8["a) Who was there at that time?"]
+    n7 --> n8
+    n9["b) Who knew about it, and when?"]
+    n7 --> n9
+    n10["c) Who acted first?"]
+    n7 --> n10
+    n11["d) Who was somewhere else?"]
+    n7 --> n11
+    n12["3 · Why–When: trigger"]
+    n1 --> n12
+    n13["a) Why then, and not earlier or later?"]
+    n12 --> n13
+    n14["b) What changed just before it?"]
+    n12 --> n14
+    n15["c) Was there a deadline or a chance?"]
+    n12 --> n15
+    n16["d) Would it still have happened at another time?"]
+    n12 --> n16
+    n17["4 · Why–Who: intent"]
+    n1 --> n17
+    n18["a) Who wanted this to happen?"]
+    n17 --> n18
+    n19["b) What did they gain or avoid?"]
+    n17 --> n19
+    n20["c) Did they mean to do it?"]
+    n17 --> n20
+    n21["d) Who else had the same motive?"]
+    n17 --> n21
+    classDef down fill:#1e6b34,stroke:#7a4a21,color:#ffffff
+```
+
+### 5.2 Ruling
+
+Each stage splits into four questions.
+
+```mermaid
+flowchart LR
+    n1["North: Ruling (how)"]:::north
+    n2["A · Goal"]
+    n1 --> n2
+    n3["a) What should be true when this is finished?"]
+    n2 --> n3
+    n4["b) Who is it for, and why does it matter to them?"]
+    n2 --> n4
+    n5["c) How will we know it has been reached?"]
+    n2 --> n5
+    n6["d) What must not happen along the way?"]
+    n2 --> n6
+    n7["B · Plan"]
+    n1 --> n7
+    n8["a) What do we already have, and what is missing?"]
+    n7 --> n8
+    n9["b) What are the steps, and in what order?"]
+    n7 --> n9
+    n10["c) Who does each step, and by when?"]
+    n7 --> n10
+    n11["d) What could go wrong, and what is the backup?"]
+    n7 --> n11
+    n12["C · Execute"]
+    n1 --> n12
+    n13["a) What is the first step, and can it start now?"]
+    n12 --> n13
+    n14["b) Did that step do what was expected?"]
+    n12 --> n14
+    n15["c) If not, do we retry, change the plan or stop?"]
+    n12 --> n15
+    n16["d) Was the goal reached, and what should be remembered?"]
+    n12 --> n16
+    classDef north fill:#b3261e,stroke:#ffffff,color:#ffffff
+```
+
+## 6 Quest circuit
+
+*Built: `python cube_quest.py`*
+
+### 6.1 The loop
+
+```mermaid
+flowchart TD
+    n1["1 · When-What"]:::down
+    n2["2 · When-Who"]:::down
+    n1 --> n2
+    n3["3 · Why-When"]:::down
+    n2 --> n3
+    n4["4 · Why-Who"]:::down
+    n3 --> n4
+    n5["5 · Goal"]:::north
+    n4 --> n5
+    n6["6 · Plan"]:::north
+    n5 --> n6
+    n7["7 · Execute"]:::north
+    n6 --> n7
+    n8["8 · How"]:::north
+    n7 --> n8
+    n9["Black replies on the same board"]
+    n8 --> n9
+    n9 -->|"next round"| n1
+    n10["Platelet quest: patches the cell missed most"]
+    n9 -->|"after a miss"| n10
+    n10 --> n1
+    classDef down fill:#1e6b34,stroke:#7a4a21,color:#ffffff
+    classDef north fill:#b3261e,stroke:#ffffff,color:#ffffff
+```
+
+### 6.2 The cells
+
+What each cell pays, and which traits rule out its wrong options.
+
+```mermaid
+flowchart LR
+    n1["Circuit"]:::core
+    n2["Reason"]:::down
+    n1 --> n2
+    n3["Ruling"]:::north
+    n1 --> n3
+    n4["When-What"]
+    n2 --> n4
+    n5["Ore: mercury, nickel"]
+    n4 --> n5
+    n6["Traits tested: order, direction"]
+    n4 --> n6
+    n7["When-Who"]
+    n2 --> n7
+    n8["Ore: mercury, gold"]
+    n7 --> n8
+    n9["Traits tested: order, record"]
+    n7 --> n9
+    n10["Why-When"]
+    n2 --> n10
+    n11["Ore: silver, mercury"]
+    n10 --> n11
+    n12["Traits tested: order, record, line"]
+    n10 --> n12
+    n13["Why-Who"]
+    n2 --> n13
+    n14["Ore: silver, gold"]
+    n13 --> n14
+    n15["Traits tested: side, purpose"]
+    n13 --> n15
+    n16["Goal"]
+    n3 --> n16
+    n17["Ore: titanium"]
+    n16 --> n17
+    n18["Traits tested: side, purpose"]
+    n16 --> n18
+    n19["Plan"]
+    n3 --> n19
+    n20["Ore: titanium"]
+    n19 --> n20
+    n21["Traits tested: number, line, guard"]
+    n19 --> n21
+    n22["Execute"]
+    n3 --> n22
+    n23["Ore: tungsten"]
+    n22 --> n23
+    n24["Traits tested: direction"]
+    n22 --> n24
+    n25["How"]
+    n3 --> n25
+    n26["Ore: tungsten"]
+    n25 --> n26
+    n27["Traits tested: direction, number, purpose"]
+    n25 --> n27
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef down fill:#1e6b34,stroke:#7a4a21,color:#ffffff
+    classDef north fill:#b3261e,stroke:#ffffff,color:#ffffff
+```
+
+## 7 Five block behaviors
+
+*Built: `python cube_quest.py --blocks`, or `--blocks guard` for one behavior.*
+
+### 7.1 Behaviors and arguments
+
+The arguments are opinions, so the game never scores them.
+
+```mermaid
+flowchart LR
+    n1["Block behaviors"]:::core
+    n2["Before the attack"]
+    n1 --> n2
+    n3["Answering the attack"]
+    n1 --> n3
+    n4["Guard: cover the square before Black gets there"]
+    n2 --> n4
+    n5["The square should be guarded early, because prevention is safer."]
+    n4 -->|"for"| n5
+    n6["Guarding early is not needed, because the danger may not be real."]
+    n4 -->|"against"| n6
+    n7["Am I guarding someone, or only afraid?"]
+    n4 -->|"ask yourself"| n7
+    n8["Capture: take the attacker"]
+    n3 --> n8
+    n9["The attacker may be taken, because the threat must end."]
+    n8 -->|"for"| n9
+    n10["Capture does harm in order to stop harm."]
+    n8 -->|"against"| n10
+    n11["Is this more force than needed?"]
+    n8 -->|"ask yourself"| n11
+    n12["Evade: move the king away"]
+    n3 --> n12
+    n13["The king should leave, because no one is hurt."]
+    n12 -->|"for"| n13
+    n14["Leaving is not enough, because the attacker is still free."]
+    n12 -->|"against"| n14
+    n15["Who is left in danger if I go?"]
+    n12 -->|"ask yourself"| n15
+    n16["Sacrifice: block with a piece that will be lost"]
+    n3 --> n16
+    n17["A piece may be given up, because it saves what matters most."]
+    n16 -->|"for"| n17
+    n18["No piece should be given up, because the loss can't be undone."]
+    n16 -->|"against"| n18
+    n19["Is it mine to give up?"]
+    n16 -->|"ask yourself"| n19
+    n20["Shield: block, with the king defending the blocker"]
+    n3 --> n20
+    n21["A friend should stand between them, because the king needs help."]
+    n20 -->|"for"| n21
+    n22["A friend should not be put at risk to protect someone else."]
+    n20 -->|"against"| n22
+    n23["Did the shield agree to it?"]
+    n20 -->|"ask yourself"| n23
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+### 7.2 One round
+
+Every block round asks two scored questions, then one with no wrong answer.
+
+```mermaid
+flowchart LR
+    n1["Block round"]:::core
+    n2["Guard board"]
+    n1 --> n2
+    n3["Warning: where could the attack come from?"]
+    n2 --> n3
+    n4["Ore: titanium"]
+    n3 --> n4
+    n5["Response: which move does it?"]
+    n2 --> n5
+    n6["Ore: tungsten"]
+    n5 --> n6
+    n7["Morality: which argument is stronger? No score"]
+    n2 --> n7
+    n8["Attack board"]
+    n1 --> n8
+    n9["Behavior: which one works?"]
+    n8 --> n9
+    n10["Ore: nickel"]
+    n9 --> n10
+    n11["Response: which move does it?"]
+    n8 --> n11
+    n12["Ore: tungsten"]
+    n11 --> n12
+    n13["Morality: which argument is stronger? No score"]
+    n8 --> n13
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+## 8 Traits and genes
+
+*Built: `python cube_quest.py --self`*
+
+### 8.1 Chromosomes and genes
+
+```mermaid
+flowchart LR
+    n1["Genotype"]:::core
+    n2["Chromosome 1: history"]
+    n1 --> n2
+    n3["Gene Oo: order"]
+    n2 --> n3
+    n4["check which event came first"]
+    n3 --> n4
+    n5["Gene Rr: record"]
+    n2 --> n5
+    n6["check that it really happened"]
+    n5 --> n6
+    n7["Chromosome 2: movement"]
+    n1 --> n7
+    n8["Gene Dd: direction"]
+    n7 --> n8
+    n9["check which way it moved"]
+    n8 --> n9
+    n10["Gene Nn: number"]
+    n7 --> n10
+    n11["check how far it moved"]
+    n10 --> n11
+    n12["Chromosome 3: threat"]
+    n1 --> n12
+    n13["Gene Ll: line"]
+    n12 --> n13
+    n14["check the line of attack"]
+    n13 --> n14
+    n15["Gene Gg: guard"]
+    n12 --> n15
+    n16["check whether a square is taken or guarded"]
+    n15 --> n16
+    n17["Chromosome 4: will"]
+    n1 --> n17
+    n18["Gene Ss: side"]
+    n17 --> n18
+    n19["check whose move it is"]
+    n18 --> n19
+    n20["Gene Pp: purpose"]
+    n17 --> n20
+    n21["check that it serves the goal"]
+    n20 --> n21
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+### 8.2 Inside a gene
+
+How a gene is gained, and what it does.
+
+```mermaid
+flowchart LR
+    n1["One gene, such as Oo"]:::core
+    n2["First letter: learned strand"]
+    n1 --> n2
+    n3["Capital after 7 right of the last 8 chances"]
+    n2 --> n3
+    n4["Can be lost again"]
+    n2 --> n4
+    n5["Second letter: crafted strand"]
+    n1 --> n5
+    n6["Capital after crafting level 1"]
+    n5 --> n6
+    n7["Permanent"]
+    n5 --> n7
+    n8["One capital or more: the trait shows"]
+    n1 --> n8
+    n9["Phenotype: odds in each cell"]
+    n8 --> n9
+    n10["Both traits of a pair show: bonded"]
+    n8 --> n10
+    n11["Removes one wrong option per round"]
+    n10 --> n11
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+## 9 Ores, coins and levels
+
+*Built: type `purse`, `smelt`, `spend`, `craft` or `use` during a quest.*
+
+### 9.1 Ores
+
+The number after each coin is how much of the ore it needs.
+
+```mermaid
+flowchart LR
+    n1["6 ores"]:::core
+    n2["Gold"]
+    n1 --> n2
+    n3["Earned in: When-Who, Why-Who"]
+    n2 --> n3
+    n4["Used in coins: record (1), side (2), purpose (1)"]
+    n2 --> n4
+    n5["Silver"]
+    n1 --> n5
+    n6["Earned in: Why-When, Why-Who"]
+    n5 --> n6
+    n7["Used in coins: order (1), purpose (2)"]
+    n5 --> n7
+    n8["Titanium"]
+    n1 --> n8
+    n9["Earned in: Goal, Plan, Warning"]
+    n8 --> n9
+    n10["Used in coins: direction (2), line (2)"]
+    n8 --> n10
+    n11["Nickel"]
+    n1 --> n11
+    n12["Earned in: When-What, Behavior"]
+    n11 --> n12
+    n13["Used in coins: record (2), direction (1), number (1)"]
+    n11 --> n13
+    n14["Mercury"]
+    n1 --> n14
+    n15["Earned in: When-What, When-Who, Why-When"]
+    n14 --> n15
+    n16["Used in coins: order (2), side (1)"]
+    n14 --> n16
+    n17["Tungsten"]
+    n1 --> n17
+    n18["Earned in: Execute, How, Response"]
+    n17 --> n18
+    n19["Used in coins: number (2), line (1), guard (3)"]
+    n17 --> n19
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+### 9.2 Coins
+
+Three ores make one coin.
+
+```mermaid
+flowchart LR
+    n1["8 trait coins"]:::core
+    n2["Order coin"]
+    n1 --> n2
+    n3["2 mercury + 1 silver"]
+    n2 --> n3
+    n4["Record coin"]
+    n1 --> n4
+    n5["2 nickel + 1 gold"]
+    n4 --> n5
+    n6["Direction coin"]
+    n1 --> n6
+    n7["2 titanium + 1 nickel"]
+    n6 --> n7
+    n8["Number coin"]
+    n1 --> n8
+    n9["2 tungsten + 1 nickel"]
+    n8 --> n9
+    n10["Line coin"]
+    n1 --> n10
+    n11["2 titanium + 1 tungsten"]
+    n10 --> n11
+    n12["Guard coin"]
+    n1 --> n12
+    n13["3 tungsten"]
+    n12 --> n13
+    n14["Side coin"]
+    n1 --> n14
+    n15["2 gold + 1 mercury"]
+    n14 --> n15
+    n16["Purpose coin"]
+    n1 --> n16
+    n17["2 silver + 1 gold"]
+    n16 --> n17
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+### 9.3 Using a coin
+
+A coin can be spent once or crafted into something permanent.
+
+```mermaid
+flowchart LR
+    n1["A trait coin"]:::core
+    n2["Spend it"]
+    n1 --> n2
+    n3["Removes every wrong option its trait sees, once"]
+    n2 --> n3
+    n4["Craft it into a level"]
+    n1 --> n4
+    n5["Level 1, costs 1 coin: counts what it sees"]
+    n4 --> n5
+    n6["Level 2, costs 2 coins: removes one, once per round"]
+    n4 --> n6
+    n7["Level 3, costs 3 coins: removes all it sees, once per round"]
+    n4 --> n7
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+## 10 Compass, cross and evolution
+
+*Built: `--compass`, `--cross` and `--evolve`.*
+
+### 10.1 Compass
+
+```mermaid
+flowchart LR
+    n1["North: see"]:::north
+    n2["East: test"]:::east
+    n3["South: earn"]:::south
+    n4["West: check"]:::west
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    n4 --> n1
+    n5["--self"]
+    n1 --> n5
+    n6["--alter"]
+    n2 --> n6
+    n7["--learn"]
+    n3 --> n7
+    n8["--self"]
+    n4 --> n8
+    classDef east fill:#f6d32d,stroke:#d9730d,color:#1a1a1a
+    classDef north fill:#b3261e,stroke:#ffffff,color:#ffffff
+    classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
+    classDef west fill:#274b8f,stroke:#800000,color:#ffffff
+```
+
+### 10.2 Cross
+
+Each child takes one strand from each parent.
+
+```mermaid
+flowchart TD
+    n1["You"]:::core
+    n2["Partner"]:::core
+    n3["North strand: learned"]
+    n1 --> n3
+    n4["South strand: crafted"]
+    n1 --> n4
+    n5["East strand"]
+    n2 --> n5
+    n6["West strand"]
+    n2 --> n6
+    n7["NW child"]
+    n3 --> n7
+    n6 --> n7
+    n8["NE child"]
+    n3 --> n8
+    n5 --> n8
+    n9["SW child"]
+    n4 --> n9
+    n6 --> n9
+    n10["SE child"]
+    n4 --> n10
+    n5 --> n10
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+### 10.3 Evolution
+
+One generation. It repeats 25 times unless you choose another number.
+
+```mermaid
+flowchart TD
+    n1["12 minds"]
+    n2["Each solves the same new quests"]
+    n1 --> n2
+    n3["Best 4 survive"]
+    n2 --> n3
+    n4["8 children, each with one gene changed"]
+    n3 --> n4
+    n4 -->|"next generation"| n1
+```
+
+## 11 Commands
+
+*Built.* These are all the options of `cube_quest.py`.
+
+```mermaid
+flowchart LR
+    n1["python cube_quest.py"]:::core
+    n2["Play"]
+    n1 --> n2
+    n3["--rounds 5: play linked rounds"]
+    n2 --> n3
+    n4["--blocks: face an attack"]
+    n2 --> n4
+    n5["--blocks guard: one behavior only"]
+    n2 --> n5
+    n6["--auto: see it solved"]
+    n2 --> n6
+    n7["Grow"]
+    n1 --> n7
+    n8["--self: see your genes"]
+    n7 --> n8
+    n9["--compass: find the next step"]
+    n7 --> n9
+    n10["--alter line: test a change"]
+    n7 --> n10
+    n11["--learn line: practise a gene"]
+    n7 --> n11
+    n12["Breed"]
+    n1 --> n12
+    n13["--cross: breed with a partner"]
+    n12 --> n13
+    n14["--evolve: evolve random minds"]
+    n12 --> n14
+    n15["--self --evolve: evolve from you"]
+    n12 --> n15
+    n16["Settings"]
+    n1 --> n16
+    n17["--seed 7: repeat a run"]
+    n16 --> n17
+    n18["--purse FILE: choose the save file"]
+    n16 --> n18
+    n19["Type during a quest"]
+    n1 --> n19
+    n20["purse"]
+    n19 --> n20
+    n21["self"]
+    n19 --> n21
+    n22["smelt guard"]
+    n19 --> n22
+    n23["spend guard"]
+    n19 --> n23
+    n24["craft guard"]
+    n19 --> n24
+    n25["use guard"]
+    n19 --> n25
+    n26["use threat"]
+    n19 --> n26
+    n27["q"]
+    n19 --> n27
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+## 12 Repository files
+
+The two English folders are drawn in trees 13 and 14.
+
+```mermaid
+flowchart LR
+    n1["Locked-chess-official.io/"]:::core
+    n2["elemental_english/"]
+    n1 --> n2
+    n3["english/"]
+    n1 --> n3
+    n4["locked_chess_game_module/"]
+    n1 --> n4
+    n5["__init__.py"]
+    n4 --> n5
+    n6["locked_chess_game_class.py"]
+    n4 --> n6
+    n7["locked_chess_game_module.py"]
+    n4 --> n7
+    n8["cube_quest.py"]
+    n1 --> n8
+    n9["EXCEPTION_EXPLAIN.md"]
+    n1 --> n9
+    n10["Help_in_main().md"]
+    n1 --> n10
+    n11["INDEX.md"]
+    n1 --> n11
+    n12["README.md"]
+    n1 --> n12
+    n13["sentence_sorter.py"]
+    n1 --> n13
+    n14["TREES.md"]
+    n1 --> n14
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+## 13 English word types
+
+Words sorted by what they are. Each `.txt` file is one word list.
+
+```mermaid
+flowchart LR
+    n1["english/"]:::core
+    n2["adjectives/"]
+    n1 --> n2
+    n3["age.txt"]
+    n2 --> n3
+    n4["color.txt"]
+    n2 --> n4
+    n5["feeling.txt"]
+    n2 --> n5
+    n6["material.txt"]
+    n2 --> n6
+    n7["quality.txt"]
+    n2 --> n7
+    n8["shape.txt"]
+    n2 --> n8
+    n9["size.txt"]
+    n2 --> n9
+    n10["adverbs/"]
+    n1 --> n10
+    n11["degree.txt"]
+    n10 --> n11
+    n12["frequency.txt"]
+    n10 --> n12
+    n13["manner.txt"]
+    n10 --> n13
+    n14["place.txt"]
+    n10 --> n14
+    n15["question.txt"]
+    n10 --> n15
+    n16["time.txt"]
+    n10 --> n16
+    n17["conjunctions/"]
+    n1 --> n17
+    n18["cause.txt"]
+    n17 --> n18
+    n19["condition.txt"]
+    n17 --> n19
+    n20["contrast.txt"]
+    n17 --> n20
+    n21["joining.txt"]
+    n17 --> n21
+    n22["time.txt"]
+    n17 --> n22
+    n23["determiners/"]
+    n1 --> n23
+    n24["articles.txt"]
+    n23 --> n24
+    n25["demonstratives.txt"]
+    n23 --> n25
+    n26["numbers.txt"]
+    n23 --> n26
+    n27["possessives.txt"]
+    n23 --> n27
+    n28["quantifiers.txt"]
+    n23 --> n28
+    n29["interjections/"]
+    n1 --> n29
+    n30["feeling.txt"]
+    n29 --> n30
+    n31["greeting.txt"]
+    n29 --> n31
+    n32["response.txt"]
+    n29 --> n32
+    n33["nouns/"]
+    n1 --> n33
+    n34["ideas.txt"]
+    n33 --> n34
+    n35["people.txt"]
+    n33 --> n35
+    n36["places.txt"]
+    n33 --> n36
+    n37["quests.txt"]
+    n33 --> n37
+    n38["things.txt"]
+    n33 --> n38
+    n39["times.txt"]
+    n33 --> n39
+    n40["prepositions/"]
+    n1 --> n40
+    n41["direction.txt"]
+    n40 --> n41
+    n42["place.txt"]
+    n40 --> n42
+    n43["relation.txt"]
+    n40 --> n43
+    n44["time.txt"]
+    n40 --> n44
+    n45["pronouns/"]
+    n1 --> n45
+    n46["demonstrative.txt"]
+    n45 --> n46
+    n47["indefinite.txt"]
+    n45 --> n47
+    n48["object.txt"]
+    n45 --> n48
+    n49["possessive.txt"]
+    n45 --> n49
+    n50["question.txt"]
+    n45 --> n50
+    n51["reflexive.txt"]
+    n45 --> n51
+    n52["subject.txt"]
+    n45 --> n52
+    n53["verbs/"]
+    n1 --> n53
+    n54["action.txt"]
+    n53 --> n54
+    n55["being.txt"]
+    n53 --> n55
+    n56["helping.txt"]
+    n53 --> n56
+    n57["movement.txt"]
+    n53 --> n57
+    n58["sensing.txt"]
+    n53 --> n58
+    n59["speaking.txt"]
+    n53 --> n59
+    n60["thinking.txt"]
+    n53 --> n60
+    n61["README.md"]
+    n1 --> n61
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+## 14 Elemental English
+
+The same language sorted by the question it answers. Colors match the cube faces.
+
+```mermaid
+flowchart LR
+    n1["elemental_english/"]:::core
+    n2["0_core/"]:::core
+    n1 --> n2
+    n3["letters/"]
+    n2 --> n3
+    n4["consonants.txt"]
+    n3 --> n4
+    n5["vowels.txt"]
+    n3 --> n5
+    n6["sounds/"]
+    n2 --> n6
+    n7["consonants.txt"]
+    n6 --> n7
+    n8["vowels.txt"]
+    n6 --> n8
+    n9["word_parts/"]
+    n2 --> n9
+    n10["prefix.txt"]
+    n9 --> n10
+    n11["root.txt"]
+    n9 --> n11
+    n12["suffix.txt"]
+    n9 --> n12
+    n13["1_gold_WHO/"]:::up
+    n1 --> n13
+    n14["pronouns/"]
+    n13 --> n14
+    n15["object.txt"]
+    n14 --> n15
+    n16["possessive.txt"]
+    n14 --> n16
+    n17["subject.txt"]
+    n14 --> n17
+    n18["names.txt"]
+    n13 --> n18
+    n19["person_nouns.txt"]
+    n13 --> n19
+    n20["2_nickel_WHAT/"]:::west
+    n1 --> n20
+    n21["thing_nouns/"]
+    n20 --> n21
+    n22["abstract.txt"]
+    n21 --> n22
+    n23["concrete.txt"]
+    n21 --> n23
+    n24["adjectives.txt"]
+    n20 --> n24
+    n25["determiners.txt"]
+    n20 --> n25
+    n26["numbers.txt"]
+    n20 --> n26
+    n27["3_mercury_WHEN/"]:::south
+    n1 --> n27
+    n28["tense/"]
+    n27 --> n28
+    n29["future.txt"]
+    n28 --> n29
+    n30["past.txt"]
+    n28 --> n30
+    n31["present.txt"]
+    n28 --> n31
+    n32["conditions.txt"]
+    n27 --> n32
+    n33["time_links.txt"]
+    n27 --> n33
+    n34["time_words.txt"]
+    n27 --> n34
+    n35["4_titanium_WHERE/"]:::east
+    n1 --> n35
+    n36["direction.txt"]
+    n35 --> n36
+    n37["place_nouns.txt"]
+    n35 --> n37
+    n38["place_words.txt"]
+    n35 --> n38
+    n39["position.txt"]
+    n35 --> n39
+    n40["5_silver_WHY/"]:::down
+    n1 --> n40
+    n41["arguments.txt"]
+    n40 --> n41
+    n42["cause.txt"]
+    n40 --> n42
+    n43["contrast.txt"]
+    n40 --> n43
+    n44["purpose.txt"]
+    n40 --> n44
+    n45["relation.txt"]
+    n40 --> n45
+    n46["result.txt"]
+    n40 --> n46
+    n47["6_tungsten_HOW/"]:::north
+    n1 --> n47
+    n48["sentences/"]
+    n47 --> n48
+    n49["command.txt"]
+    n48 --> n49
+    n50["exclamation.txt"]
+    n48 --> n50
+    n51["question.txt"]
+    n48 --> n51
+    n52["statement.txt"]
+    n48 --> n52
+    n53["verbs/"]
+    n47 --> n53
+    n54["action.txt"]
+    n53 --> n54
+    n55["being.txt"]
+    n53 --> n55
+    n56["helping.txt"]
+    n53 --> n56
+    n57["joiners.txt"]
+    n47 --> n57
+    n58["manner.txt"]
+    n47 --> n58
+    n59["punctuation.txt"]
+    n47 --> n59
+    n60["README.md"]
+    n1 --> n60
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef down fill:#1e6b34,stroke:#7a4a21,color:#ffffff
+    classDef east fill:#f6d32d,stroke:#d9730d,color:#1a1a1a
+    classDef north fill:#b3261e,stroke:#ffffff,color:#ffffff
+    classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
+    classDef west fill:#274b8f,stroke:#800000,color:#ffffff
+```

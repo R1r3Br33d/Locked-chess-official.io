@@ -12,7 +12,8 @@ Locked-chess-official.io/
 │   ├── 1.1  EXCEPTION_EXPLAIN.md
 │   ├── 1.2  Help_in_main().md
 │   ├── 1.3  INDEX.md
-│   └── 1.4  README.md
+│   ├── 1.4  README.md
+│   └── 1.5  TREES.md
 ├── 2  Python package: locked_chess_game_module/
 │   ├── 2.1  __init__.py
 │   ├── 2.2  locked_chess_game_class.py
@@ -50,6 +51,7 @@ Locked-chess-official.io/
 | 1.2 | [Help_in_main().md](Help_in_main%28%29.md) | English translations of the text in the `main()` window, and how to use its controls |
 | 1.3 | [INDEX.md](INDEX.md) | This index |
 | 1.4 | [README.md](README.md) | Variables, functions, JSON format, game rules and installation (English and Chinese) |
+| 1.5 | [TREES.md](TREES.md) | The whole cube system as Mermaid trees: cube, 54 rules, grammar, quests, genes, commands and files |
 
 ## 2 Python package
 
@@ -86,7 +88,7 @@ Locked-chess-official.io/
 
 | No. | File | Contents |
 | --- | --- | --- |
-| 3.1 | [cube_quest.py](cube_quest.py) | Generates linked chess positions, solves each through eight multiple-choice quests, evolves the traits that solve them, and rewards players with ores, trait coins, trait levels and a genotype of genes on paired-trait chromosomes that can be learned, altered or crossed, with a compass for the next step; `--blocks` adds rounds on ways to answer an attack |
+| 3.1 | [cube_quest.py](cube_quest.py) | Generates linked chess positions, solves each through eight multiple-choice quests, evolves the traits that solve them, and rewards players with ores, trait coins, trait levels and a genotype of genes on paired-trait chromosomes that can be learned, altered or crossed, with a compass for the next step; `--blocks` adds rounds on five ways to face an attack, including guarding before it comes |
 | 3.2 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
 
 ## 4 English word types
@@ -156,4 +158,5 @@ The same language arranged by the question each part answers.
 | `README.md` | 1.4, 4.10, 5.8 |
 | `return_game()` | 2.2.1.5, 2.3.6 |
 | `sentence_sorter.py` | 3.2 |
+| `TREES.md` | 1.5 |
 | `verbs/` | 4.9 |
