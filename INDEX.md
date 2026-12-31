@@ -22,8 +22,9 @@ Locked-chess-official.io/
 ├── 3  Programs
 │   ├── 3.1  cube_quest.py
 │   ├── 3.2  inquiry_board.py
-│   ├── 3.3  operations.py
-│   └── 3.4  sentence_sorter.py
+│   ├── 3.3  mood_furnace.py
+│   ├── 3.4  operations.py
+│   └── 3.5  sentence_sorter.py
 ├── 4  English word types: english/
 │   ├── 4.1  adjectives/
 │   ├── 4.2  adverbs/
@@ -105,8 +106,9 @@ Locked-chess-official.io/
 | --- | --- | --- |
 | 3.1 | [cube_quest.py](cube_quest.py) | Generates linked chess positions, solves each through eight multiple-choice quests, evolves the traits that solve them, and rewards players with ores, trait coins, trait levels and a genotype of genes on paired-trait chromosomes that can be learned, altered or crossed, with a compass for the next step; `--blocks` adds rounds on five ways to face an attack, including guarding before it comes |
 | 3.2 | [inquiry_board.py](inquiry_board.py) | Designs a small LED circuit and assembles it through ten task cards, each asking who, what, when, where, why or how |
-| 3.3 | [operations.py](operations.py) | Works out + * % / - step by step, as operation, procedure, action and task |
-| 3.4 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
+| 3.3 | [mood_furnace.py](mood_furnace.py) | Smelts three elements through a wired circuit into a mood, an emotion and a mood coin; `--road` travels to a chosen emotion by path, trail and road |
+| 3.4 | [operations.py](operations.py) | Works out + * % / - step by step, as operation, procedure, action and task |
+| 3.5 | [sentence_sorter.py](sentence_sorter.py) | Labels each word's type and sorts a sentence into who, what, when, where, why and how |
 
 ## 4 English word types
 
@@ -144,7 +146,7 @@ The same language arranged by the question each part answers.
 
 | No. | File | Contents |
 | --- | --- | --- |
-| 6.1 | [elements.csv](elements.csv) | The periodic table as a spreadsheet file; `inquiry_board.py`, `operations.py` and Atomic May read it |
+| 6.1 | [elements.csv](elements.csv) | The periodic table as a spreadsheet file; `inquiry_board.py`, `mood_furnace.py`, `operations.py` and Atomic May read it |
 
 ## 7 Atomic May
 
@@ -216,9 +218,10 @@ A desktop chat app built with Electron.
 | `main.js` | 7.5 |
 | `map-word-groups.js` | 7.3.3 |
 | `memory-etcher.js` | 7.3.4 |
+| `mood_furnace.py` | 3.3 |
 | `nouns/` | 4.6 |
 | `operation(x)` | 2.2.1.4, 2.3.5 |
-| `operations.py` | 3.3 |
+| `operations.py` | 3.4 |
 | `package.json` | 7.6 |
 | `PERIODIC_TABLE.md` | 1.4 |
 | `preload.js` | 7.7 |
@@ -229,7 +232,7 @@ A desktop chat app built with Electron.
 | `reaction-trigger-gate.js` | 7.3.7 |
 | `README.md` | 1.5, 4.10, 5.8, 7.8 |
 | `return_game()` | 2.2.1.5, 2.3.6 |
-| `sentence_sorter.py` | 3.4 |
+| `sentence_sorter.py` | 3.5 |
 | `subconscious-monologue.js` | 7.3.8 |
 | `trait-tree-registry.js` | 7.3.9 |
 | `TREES.md` | 1.6 |

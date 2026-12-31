@@ -16,10 +16,11 @@ The whole cube system as Mermaid diagrams, which GitHub draws on this page. Each
 - [12 Inquiry board](#12-inquiry-board)
 - [13 Operations](#13-operations)
 - [14 Atomic May](#14-atomic-may)
-- [15 Elements on the cube](#15-elements-on-the-cube)
-- [16 Repository files](#16-repository-files)
-- [17 English word types](#17-english-word-types)
-- [18 Elemental English](#18-elemental-english)
+- [15 Mood Furnace](#15-mood-furnace)
+- [16 Elements on the cube](#16-elements-on-the-cube)
+- [17 Repository files](#17-repository-files)
+- [18 English word types](#18-english-word-types)
+- [19 Elemental English](#19-elemental-english)
 
 ## 1 Whole system
 
@@ -80,18 +81,26 @@ flowchart LR
     n25 --> n26
     n27["Operation, procedure, action, task"]
     n25 --> n27
-    n28["Atomic May"]
+    n28["Mood Furnace"]
     n1 --> n28
-    n29["Chat app with cube recall"]
+    n29["Wired parts: function to coin"]
     n28 --> n29
-    n30["5 roots, 12 traits"]
+    n30["4 moods, 12 emotions"]
     n28 --> n30
-    n31["Locked Chess"]
-    n1 --> n31
-    n32["locked_chess_game_class.py"]
-    n31 --> n32
-    n33["locked_chess_game_module.py"]
-    n31 --> n33
+    n31["Path, trail, road"]
+    n28 --> n31
+    n32["Atomic May"]
+    n1 --> n32
+    n33["Chat app with cube recall"]
+    n32 --> n33
+    n34["5 roots, 12 traits"]
+    n32 --> n34
+    n35["Locked Chess"]
+    n1 --> n35
+    n36["locked_chess_game_class.py"]
+    n35 --> n36
+    n37["locked_chess_game_module.py"]
+    n35 --> n37
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -539,7 +548,7 @@ flowchart LR
 
 ## 4 Grammar
 
-*Design: the word lists in trees 17 and 18 follow it, and the sentence sorter uses its six questions.*
+*Design: the word lists in trees 18 and 19 follow it, and the sentence sorter uses its six questions.*
 
 ```mermaid
 flowchart LR
@@ -1516,7 +1525,101 @@ flowchart LR
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
-## 15 Elements on the cube
+## 15 Mood Furnace
+
+*Built: `python mood_furnace.py`*
+
+Every element is worth 10, and three fill the furnace. A full set of coins is worth 1800.
+
+### 15.1 Circuit
+
+```mermaid
+flowchart TD
+    n1["Element: you create it"]:::core
+    n2["Function (value): gives the element its worth"]
+    n3["Action (load): puts it in the furnace"]
+    n4["Trigger (full): fires when the furnace is full"]
+    n5["Relay (weight): switches to light or heavy"]
+    n6["Relay (rows): switches to matched or mixed"]
+    n7["Chip (mood): turns both relays into a mood"]
+    n8["Chip (emotion): picks one of the mood's emotions"]
+    n9["Furnace (coin): mints the coin and empties the furnace"]
+    n1 --> n2
+    n1 --> n3
+    n2 --> n3
+    n3 --> n4
+    n4 --> n5
+    n4 --> n6
+    n5 --> n7
+    n6 --> n7
+    n4 --> n8
+    n7 --> n8
+    n7 --> n9
+    n8 --> n9
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+### 15.2 Moods and emotions
+
+Light is under 440 g for one unit of each element. Matched means two or more are from the same row of the periodic table.
+
+```mermaid
+flowchart LR
+    n1["Full furnace"]:::core
+    n2["Bright"]
+    n1 -->|"light, matched"| n2
+    n3["excited"]
+    n2 --> n3
+    n4["happy"]
+    n2 --> n4
+    n5["Steady"]
+    n1 -->|"heavy, matched"| n5
+    n6["brave"]
+    n5 --> n6
+    n7["calm"]
+    n5 --> n7
+    n8["proud"]
+    n5 --> n8
+    n9["Tense"]
+    n1 -->|"light, mixed"| n9
+    n10["afraid"]
+    n9 --> n10
+    n11["angry"]
+    n9 --> n11
+    n12["nervous"]
+    n9 --> n12
+    n13["Low"]
+    n1 -->|"heavy, mixed"| n13
+    n14["bored"]
+    n13 --> n14
+    n15["lonely"]
+    n13 --> n15
+    n16["sad"]
+    n13 --> n16
+    n17["tired"]
+    n13 --> n17
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
+### 15.3 Path, trail and road
+
+*Built: `python mood_furnace.py --road calm`*
+
+```mermaid
+flowchart TD
+    n1["Goal: an emotion"]
+    n2["Options, the paths: three elements to choose from"]
+    n1 --> n2
+    n3["Choice, the trail: the elements so far"]
+    n2 --> n3
+    n3 -->|"go on, or go back"| n2
+    n4["Decision, the road: the furnace fires, and it is final"]
+    n3 -->|"third element"| n4
+    n5["Mood coin"]
+    n4 --> n5
+```
+
+## 16 Elements on the cube
 
 One element in each place: 64 small cubes and 54 face squares make 118. The weights are in [PERIODIC_TABLE.md](PERIODIC_TABLE.md).
 
@@ -1624,9 +1727,9 @@ flowchart LR
     classDef west fill:#274b8f,stroke:#800000,color:#ffffff
 ```
 
-## 16 Repository files
+## 17 Repository files
 
-The two English folders are drawn in trees 17 and 18.
+The two English folders are drawn in trees 18 and 19.
 
 ```mermaid
 flowchart LR
@@ -1697,20 +1800,22 @@ flowchart LR
     n1 --> n33
     n34["inquiry_board.py"]
     n1 --> n34
-    n35["operations.py"]
+    n35["mood_furnace.py"]
     n1 --> n35
-    n36["PERIODIC_TABLE.md"]
+    n36["operations.py"]
     n1 --> n36
-    n37["README.md"]
+    n37["PERIODIC_TABLE.md"]
     n1 --> n37
-    n38["sentence_sorter.py"]
+    n38["README.md"]
     n1 --> n38
-    n39["TREES.md"]
+    n39["sentence_sorter.py"]
     n1 --> n39
+    n40["TREES.md"]
+    n1 --> n40
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
-## 17 English word types
+## 18 English word types
 
 Words sorted by what they are. Each `.txt` file is one word list.
 
@@ -1840,7 +1945,7 @@ flowchart LR
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
-## 18 Elemental English
+## 19 Elemental English
 
 The same language sorted by the question it answers. Colors match the cube faces.
 
