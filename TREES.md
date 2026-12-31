@@ -89,18 +89,20 @@ flowchart LR
     n28 --> n30
     n31["Path, trail, road"]
     n28 --> n31
-    n32["Atomic May"]
-    n1 --> n32
-    n33["Chat app with cube recall"]
-    n32 --> n33
-    n34["5 roots, 12 traits"]
-    n32 --> n34
-    n35["Locked Chess"]
-    n1 --> n35
-    n36["locked_chess_game_class.py"]
-    n35 --> n36
-    n37["locked_chess_game_module.py"]
-    n35 --> n37
+    n32["Timer: bites and chews"]
+    n28 --> n32
+    n33["Atomic May"]
+    n1 --> n33
+    n34["Chat app with cube recall"]
+    n33 --> n34
+    n35["5 roots, 12 traits"]
+    n33 --> n35
+    n36["Locked Chess"]
+    n1 --> n36
+    n37["locked_chess_game_class.py"]
+    n36 --> n37
+    n38["locked_chess_game_module.py"]
+    n36 --> n38
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -1398,6 +1400,30 @@ flowchart LR
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
+### 13.3 Metric steps
+
+*Built: `python operations.py "micro(pi)"`*
+
+Each step is a thousandth of the one before.
+
+```mermaid
+flowchart TD
+    n1["One whole"]:::core
+    n2["Milli: one thousandth, .001"]
+    n1 -->|"1,000 parts"| n2
+    n3["Micro: one millionth, .000001"]
+    n2 -->|"1,000 parts"| n3
+    n4["Nano: one billionth, .000000001"]
+    n3 -->|"1,000 parts"| n4
+    n5["Pico: one trillionth, .000000000001"]
+    n4 -->|"1,000 parts"| n5
+    n6["Femto: one quadrillionth, .000000000000001"]
+    n5 -->|"1,000 parts"| n6
+    n7["Atto: one quintillionth, .000000000000000001"]
+    n6 -->|"1,000 parts"| n7
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+```
+
 ## 14 Atomic May
 
 *Built: a desktop chat app in [atomic-may/](atomic-may/README.md).*
@@ -1617,6 +1643,30 @@ flowchart TD
     n3 -->|"third element"| n4
     n5["Mood coin"]
     n4 --> n5
+```
+
+### 15.4 Timer
+
+*Built: `python mood_furnace.py --timer`*
+
+One point is one second. Bites and chews are far too short for a computer to time, so they are worked out from the seconds.
+
+```mermaid
+flowchart TD
+    n1["Day: 86,400 seconds"]:::core
+    n2["Full set: 1,800 seconds, or 30 minutes"]
+    n1 -->|"48 sets"| n2
+    n3["Mood coin: 30 seconds"]
+    n2 -->|"60 coins"| n3
+    n4["Element: 10 seconds"]
+    n3 -->|"3 elements"| n4
+    n5["Point: 1 second"]
+    n4 -->|"10 points"| n5
+    n6["Chew: 8 bites, or a byte"]
+    n5 -->|"125 quadrillion chews"| n6
+    n7["Bite: 1 atto of a point, or a bit"]
+    n6 -->|"8 bites"| n7
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
 ## 16 Elements on the cube
