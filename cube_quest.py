@@ -47,7 +47,7 @@ DIRECTIONS = {(0, 1): 'up', (0, -1): 'down', (1, 0): 'right', (-1, 0): 'left',
 SQUARES = [(x, y) for x in range(8) for y in range(8)]
 BOARD = frozenset(SQUARES)
 
-# A trait is one check a mind can make. Each wrong option fails exactly one check.
+# A trait is one check a mind can make. Each wrong option names one check it fails.
 TRAITS = {'order': 'check which event came first',
           'record': 'check that it really happened',
           'direction': 'check which way it moved',
@@ -190,7 +190,12 @@ class Position:
 
 
 def make_quests(p, rng):
-    kind, king, target = p.kind, name(p.king), name(p.target)
+    """The eight linked quests for a position.
+
+    Options are worded to the same length wherever possible, so that a player
+    can't spot the right one by its length. Pieces are named by their square.
+    """
+    kind, king, target, knight = p.kind, name(p.king), name(p.target), name(p.knight)
     start, end = name(p.attacker_from), name(p.attacker)
     mover, first_from, first_to = p.first[0], name(p.first[1]), name(p.first[2])
     way = DIRECTIONS[(p.target[0] - p.king[0], p.target[1] - p.king[1])]
@@ -204,65 +209,66 @@ def make_quests(p, rng):
     rng.shuffle(far)
 
     if mover == 'knight':
-        idle = 'king'
+        idle = king
         opened = 'the knight was never on that line', 'line'
         stepped = 'the king has not moved', 'record'
     else:
-        idle = 'knight'
+        idle = knight
         opened = 'the knight has not moved', 'record'
         stepped = '{} was safe until Black moved'.format(king), 'line'
     still = 'it has not moved', 'record'
 
-    how = 'Move the king: {} {} to {}, {}'.format
-    escape = "to escape Black's {}".format(kind)
+    piece = 'The piece on {}'.format
+    moved = 'The piece on {} moved to {}'.format
     return [
-        Quest('When-What', 'What happened just before the king was attacked?',
-              "Black's {} moved {} to {}".format(kind, start, end), {
-                  "White's {} moved {} to {}".format(mover, first_from, first_to):
-                      ('that was turn 1, one turn earlier', 'order'),
-                  "Black's {} moved {} to {}".format(kind, end, start):
-                      ('that is the move in reverse', 'direction'),
-                  "Black's king moved to {}".format(name(p.black_king)):
-                      ("Black's king has not moved", 'record')}),
-        Quest('When-Who', 'Who acted first, on turn 1?', "White's " + mover, {
-            "Black's " + kind: ('it acted on turn 2', 'order'),
-            "White's " + idle: still,
-            "Black's king": still}),
+        Quest('When-What', 'What happened just before the king was attacked?', moved(start, end), {
+            moved(end, start): ('that is the move in reverse', 'direction'),
+            moved(first_from, first_to): ('that was turn 1, one turn earlier', 'order'),
+            moved(first_to, first_from): ('that is turn 1 in reverse', 'direction')}),
+        Quest('When-Who', 'Which piece acted first, on turn 1?', piece(first_to), {
+            piece(end): ('it acted on turn 2', 'order'),
+            piece(idle): still,
+            piece(name(p.black_king)): still}),
         Quest('Why-When', 'Why is the king attacked now, and not before?',
-              'The {} reaches {} from {}, but could not from {}'.format(kind, king, end, start), {
-                  "White's knight moved out of the way": opened,
-                  'The king stepped into the attack': stepped,
-                  'It was already attacked before Black moved':
+              piece(end) + ' gained a line to ' + king, {
+                  piece(knight) + ' opened a line to ' + king: opened,
+                  piece(king) + ' stepped into danger': stepped,
+                  piece(start) + ' already attacked ' + king:
                       ('nothing attacked it at the end of turn 1', 'order')}),
-        Quest('Why-Who', 'Whose motive explains the attack?',
-              "Black's: to threaten White's king", {
-                  "White's: to threaten Black's king":
-                      ('White did not make the attacking move', 'side'),
-                  "White's: to give up its own king":
-                      ('White did not make the attacking move', 'side'),
-                  "Black's: to protect White's king":
-                      ('the move attacks that king', 'purpose')}),
-        Quest('Goal', 'What result does White need?', "White's king is no longer attacked", {
-            "Black's {} returns to {}".format(kind, start):
-                ("White can't make Black's moves", 'side'),
-            "White's knight stays on {}".format(name(p.knight)):
-                ('the king would still be attacked', 'purpose'),
-            "White's king stays on {}".format(king):
-                ('the king would still be attacked', 'purpose')}),
+        Quest('Why-Who', 'Whose motive explains the attack?', "Black's: to attack White's king", {
+            "White's: to attack Black's king": ('White did not make the attacking move', 'side'),
+            "White's: to defend Black's king": ('White did not make the attacking move', 'side'),
+            "Black's: to defend White's king": ('the move attacks that king', 'purpose')}),
+        Quest('Goal', 'What result does White need?', piece(king) + ' reaches safety', {
+            piece(end) + ' retreats to ' + start: ("White can't make Black's moves", 'side'),
+            piece(knight) + ' stays in place': ('the king would still be attacked', 'purpose'),
+            piece(king) + ' stays in place': ('the king would still be attacked', 'purpose')}),
         Quest('Plan', 'Which square is safe for the king?', target,
               {name(s): p.danger(s) for s in (near + far)[:3]}),
         Quest('Execute', 'Which way does the king move from {} to {}?'.format(king, target),
               '1 ' + way,
               {'1 ' + d: ('that does not lead to ' + target, 'direction') for d in others}),
-        Quest('How', 'Which ruling joins the whole circuit?',
-              how('1 square', way, target, escape), {
-                  how('2 squares', way, target, escape):
-                      ('wrong number: a king moves 1', 'number'),
-                  how('1 square', others[0], target, escape):
-                      ('wrong direction', 'direction'),
-                  how('1 square', way, target, "to attack Black's " + kind):
-                      ('wrong reason: the goal was safety', 'purpose')}),
+        _how_quest(kind, target, way, others[0], rng),
     ]
+
+
+def _how_quest(kind, target, way, other, rng):
+    """Vary two parts of the ruling, so every option shares equally with the rest."""
+    truth = {'number': 1, 'direction': way, 'purpose': 'escape'}
+    false = {'number': (2, 'wrong number: a king moves 1'),
+             'direction': (other, 'wrong direction'),
+             'purpose': ('attack', 'wrong reason: the goal was safety')}
+
+    def ruling(*changed):
+        part = dict(truth, **{trait: false[trait][0] for trait in changed})
+        return "Move the king {} by {} to {}, to {} Black's {}".format(
+            part['direction'], part['number'], target, part['purpose'], kind)
+
+    one, two = rng.sample(sorted(truth), 2)
+    return Quest('How', 'Which ruling joins the whole circuit?', ruling(), {
+        ruling(one): (false[one][1], one),
+        ruling(two): (false[two][1], two),
+        ruling(one, two): (false[one][1], one)})
 
 
 class Purse:
