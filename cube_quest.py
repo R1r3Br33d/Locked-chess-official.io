@@ -29,6 +29,11 @@ first is a capital once you have learned the trait by playing (7 of your last 8
 chances), and the second once you have crafted it. One capital is enough to
 carry the trait. Learned genes can be lost again.
 
+Traits come in pairs: history (order, record), movement (direction, number),
+threat (line, guard) and will (side, purpose). Carrying both traits bonds the
+pair, shown as Oo=Rr instead of Oo-rr. Once per round, 'use history' then removes
+one wrong option that either trait can see.
+
     python cube_quest.py              play one round
     python cube_quest.py --rounds 5   play on; platelet quests patch the cells you miss
     python cube_quest.py --blocks     choose how to answer an attack, then weigh it up
@@ -84,6 +89,9 @@ RECIPES = {'order': {'mercury': 2, 'silver': 1}, 'record': {'nickel': 2, 'gold':
 # What each trait level does. Reaching level n costs n coins of that trait.
 LEVELS = ('not crafted', 'counts what it sees', 'removes one, once per round',
           'removes all it sees, once per round')
+
+PAIRS = {'history': ('order', 'record'), 'movement': ('direction', 'number'),
+         'threat': ('line', 'guard'), 'will': ('side', 'purpose')}
 
 # A gene is learned after HITS right answers in the last CHANCES that tested it.
 CHANCES, HITS = 8, 7
@@ -431,7 +439,7 @@ class Purse:
         self.path = Path(path)
         self.ores, self.coins, self.levels = Counter(), Counter(), Counter()
         self.genes = {}     # trait: recent results, such as '1101'
-        self.used = set()   # traits that have removed options this round
+        self.used = set()   # traits and pairs that have removed options this round
         if not self.path.exists():
             return
         try:
@@ -473,9 +481,16 @@ class Purse:
         """The traits this player carries, as a mind that can be tested or evolved."""
         return frozenset(t for t in TRAITS if self.learned(t) or self.levels[t])
 
+    def gene(self, trait):
+        low, high = trait[0], trait[0].upper()
+        return (high if self.learned(trait) else low) + (high if self.levels[trait] else low)
+
+    def bonded(self, pair):
+        return set(PAIRS[pair]) <= self.carried()
+
     def genotype(self):
-        return ' '.join((t[0].upper() if self.learned(t) else t[0])
-                        + (t[0].upper() if self.levels[t] else t[0]) for t in TRAITS)
+        return '  '.join(('=' if self.bonded(pair) else '-').join(map(self.gene, traits))
+                         for pair, traits in PAIRS.items())
 
     def record(self, quest, removed, chosen=None):
         """Note what a first answer shows. Options removed by a coin or level don't count."""
@@ -549,7 +564,9 @@ def command(text, quest, options, removed, purse):
         return True
     if verb not in ('smelt', 'spend', 'craft', 'use'):
         return False
-    if trait not in TRAITS:
+    if verb == 'use' and trait in PAIRS:
+        use_pair(trait, quest, options, removed, purse)
+    elif trait not in TRAITS:
         print('  Choose a trait: ' + ', '.join(TRAITS))
     elif verb == 'smelt':
         print('  ' + purse.smelt(trait))
@@ -583,6 +600,24 @@ def command(text, quest, options, removed, purse):
             print('  {} removes {}: {}'.format(
                 trait, 'abcd'[options.index(option)], quest.wrong[option][0]))
     return True
+
+
+def use_pair(pair, quest, options, removed, purse):
+    """Once per round, a bonded pair removes one wrong option either trait can see."""
+    seen = [o for o in options if o in quest.wrong and o not in removed
+            and quest.wrong[o][1] in PAIRS[pair]]
+    if not purse.bonded(pair):
+        missing = [t for t in PAIRS[pair] if t not in purse.carried()]
+        print('  {} is not bonded yet. You still need: {}.'.format(pair, ', '.join(missing)))
+    elif pair in purse.used:
+        print('  {} has already removed an option this round.'.format(pair))
+    elif not seen:
+        print('  {} sees nothing here, so you keep it.'.format(pair))
+    else:
+        purse.used.add(pair)
+        removed.add(seen[0])
+        print('  {} removes {}: {}'.format(
+            pair, 'abcd'[options.index(seen[0])], quest.wrong[seen[0]][0]))
 
 
 def ask(quest, rng, auto=False, purse=None):
@@ -700,11 +735,13 @@ def show_self(purse, rng):
     """Print the player's genotype and what a mind with those traits would score."""
     mind = purse.carried()
     print('Your genotype: {}\n'.format(purse.genotype()))
-    for trait, code in zip(TRAITS, purse.genotype().split()):
-        results = purse.genes.get(trait, '')
-        print('  {}  {:<10}{:<9}{:<9}{} right of last {}'.format(
-            code, trait, 'learned' if purse.learned(trait) else '-',
-            'crafted' if purse.levels[trait] else '-', results.count('1'), len(results)))
+    for pair, traits in PAIRS.items():
+        print('  {}: {}'.format(pair, 'bonded' if purse.bonded(pair) else 'not bonded'))
+        for trait in traits:
+            results = purse.genes.get(trait, '')
+            print('    {}  {:<10}{:<9}{:<9}{} right of last {}'.format(
+                purse.gene(trait), trait, 'learned' if purse.learned(trait) else '-',
+                'crafted' if purse.levels[trait] else '-', results.count('1'), len(results)))
     quests = new_quests(rng, 100)
     score = exam(mind, quests, rng)
     print('\nA mind with only these traits solves {:.0%} of {} new quests.'.format(
@@ -714,7 +751,7 @@ def show_self(purse, rng):
         best = max(missing, key=lambda t: exam(mind | {t}, quests, rng))
         print('The gene that would help most next: {} ({}).'.format(best, TRAITS[best]))
     else:
-        print('You carry every trait.')
+        print('You carry every trait, so every pair is bonded.')
 
 
 def evolve(rng, generations, ancestor=None, size=12, keep=4, boards=10):
