@@ -13,10 +13,12 @@ Locked-chess-official.io/
 │   ├── 1.2  Help_in_main().md
 │   ├── 1.3  INDEX.md
 │   └── 1.4  README.md
-└── 2  Python package: locked_chess_game_module/
-    ├── 2.1  __init__.py
-    ├── 2.2  locked_chess_game_class.py
-    └── 2.3  locked_chess_game_module.py
+├── 2  Python package: locked_chess_game_module/
+│   ├── 2.1  __init__.py
+│   ├── 2.2  locked_chess_game_class.py
+│   └── 2.3  locked_chess_game_module.py
+└── 3  Programs
+    └── 3.1  cube_quest.py
 ```
 
 ## 1 Documentation
@@ -59,11 +61,18 @@ Locked-chess-official.io/
 | 2.3.5 | `operation(x)` | function | Carry out operation `x` |
 | 2.3.6 | `return_game()` | function | Return the game as a JSON string |
 
+## 3 Programs
+
+| No. | File | Contents |
+| --- | --- | --- |
+| 3.1 | [cube_quest.py](cube_quest.py) | Generates chess positions and solves each through eight linked multiple-choice quests |
+
 ## A–Z
 
 | Name | No. |
 | --- | --- |
 | `__init__.py` | 2.1 |
+| `cube_quest.py` | 3.1 |
 | `EXCEPTION_EXPLAIN.md` | 1.1 |
 | `game_start()` | 2.2.1.1, 2.3.1 |
 | `Help_in_main().md` | 1.2 |
