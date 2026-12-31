@@ -3,6 +3,7 @@ break
 bring
 build
 buy
+capture
 carry
 catch
 close
@@ -11,9 +12,11 @@ cut
 draw
 drink
 eat
+evade
 find
 finish
 give
+guard
 help
 hold
 lose
@@ -24,8 +27,10 @@ play
 protect
 push
 put
+sacrifice
 save
 send
+shield
 smelt
 start
 stop

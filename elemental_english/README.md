@@ -47,7 +47,8 @@ elemental_english/
 │   ├── result.txt
 │   ├── purpose.txt
 │   ├── contrast.txt
-│   └── relation.txt
+│   ├── relation.txt
+│   └── arguments.txt
 └── 6_tungsten_HOW/
     ├── verbs/
     │   ├── action.txt
@@ -78,5 +79,6 @@ elemental_english/
 - Every file has one entry per line. The lists are examples, not all of English.
 - `y` is listed as a consonant, but it is sometimes a vowel, as in "my".
 - `sounds/` lists 24 consonants and 20 vowels, using a standard British accent. Other accents have a different number.
+- `5_silver_WHY/arguments.txt` holds five ways to answer an attack. Each follows one pattern: if (condition), who should or may act, because (reason), although (cost). "Should" and "may" are judgments, not facts.
 - Some words belong in more than one folder. "To" is a direction in "go to town" and a purpose in "stop to rest".
 - `english/` holds words arranged by word type. `sentence_sorter.py` reads that folder, not this one.

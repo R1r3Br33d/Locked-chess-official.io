@@ -21,6 +21,7 @@ early
 easy
 enormous
 excited
+fair
 fast
 flat
 fresh
@@ -56,6 +57,7 @@ purple
 quiet
 recent
 red
+right
 round
 sad
 safe

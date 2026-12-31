@@ -8,6 +8,7 @@ bring
 build
 buy
 call
+capture
 carry
 catch
 choose
@@ -22,6 +23,7 @@ drink
 drive
 eat
 escape
+evade
 explain
 fall
 feel
@@ -31,6 +33,7 @@ fly
 forget
 give
 go
+guard
 guess
 hear
 help
@@ -60,10 +63,12 @@ put
 remember
 return
 run
+sacrifice
 save
 say
 see
 send
+shield
 shout
 sit
 smell

@@ -40,6 +40,7 @@ english/
 │   ├── greeting.txt
 │   └── response.txt
 ├── nouns/
+│   ├── ideas.txt
 │   ├── people.txt
 │   ├── places.txt
 │   ├── quests.txt
@@ -77,7 +78,7 @@ english/
 | [conjunctions](conjunctions) | Join words or statements |
 | [determiners](determiners) | Come before a noun and point it out or count it |
 | [interjections](interjections) | Stand alone to show a feeling or reply |
-| [nouns](nouns) | Name a person, place, thing, quest or time |
+| [nouns](nouns) | Name a person, place, thing, idea, quest or time |
 | [prepositions](prepositions) | Show how a noun relates to other words |
 | [pronouns](pronouns) | Take the place of a noun |
 | [verbs](verbs) | Show an action or a state |
@@ -87,7 +88,7 @@ english/
 | Question | Groups |
 | --- | --- |
 | Who | `nouns/people`, `pronouns/subject`, `pronouns/object`, `pronouns/reflexive` |
-| What | `nouns/things`, `adjectives`, `determiners` |
+| What | `nouns/things`, `nouns/ideas`, `adjectives`, `determiners` |
 | When | `nouns/times`, `adverbs/time`, `adverbs/frequency`, `prepositions/time`, `conjunctions/time`, `conjunctions/condition` |
 | Where | `nouns/places`, `adverbs/place`, `prepositions/place`, `prepositions/direction` |
 | Why | `nouns/quests`, `conjunctions/cause` |
