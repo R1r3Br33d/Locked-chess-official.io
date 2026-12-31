@@ -26,11 +26,13 @@ You can also travel to an emotion you choose. Each step has three stages:
     python mood_furnace.py --timer 30           run the clock for 30 seconds, or one coin
     python mood_furnace.py --auto               watch a random mix (the coin is not kept)
     python mood_furnace.py --road --auto        watch the furnace find its own way
+    python mood_furnace.py --craft              turn full sets of coins into blobs
     python mood_furnace.py --moods              show the mood coins you have
     python mood_furnace.py --circuit            show how the parts are wired
 
 Coins are kept in the same purse as your Cube Quest coins. Every element adds 10
 toward a full set of 1800: five coins of each of the twelve emotions, at 30 a coin.
+A full set crafts into a blob, and 8 blobs set into lithium: 1440 elements in all.
 On the timer one point is one second. Its smallest part is a bite, which is one atto,
 or .000000000000000001. A bite is a bit, and 8 bites are a chew, which is a byte.
 The moods are rules of this game, not facts about the elements.
@@ -50,6 +52,7 @@ from operations import in_words, solve
 
 WORTH, FULL = 10, 30    # what each element is worth, and what the furnace needs
 SET = 5                 # coins of each emotion in a full set, which is worth 1800
+BLOBS = 8               # blobs in one lithium
 BITES, CHEW = 10 ** 18, 8    # bites in one point, and bites in a chew
 DAY = 86400             # seconds, the longest the timer runs
 LOOK = 20               # elements to look through for three paths
@@ -224,6 +227,40 @@ def progress(purse, heat=0):
     return '{}/{}'.format(kept * FULL + heat, len(EMOTIONS) * SET * FULL)
 
 
+def full_set(purse):
+    text = 'Full set: {}.'.format(progress(purse))
+    return text + ' Use --craft to make a blob.' if whole_sets(purse) else text
+
+
+def whole_sets(purse):
+    return min(purse.moods[e] for e in EMOTIONS) // SET
+
+
+def craft(purse):
+    """Turn every full set into a blob, and every BLOBS blobs into lithium. Other coins stay."""
+    purse.load()    # a timer may have added coins
+    blobs = whole_sets(purse)
+    if not blobs:
+        print('A blob takes {} coins of each emotion. You still need: {}.'.format(SET, ', '.join(
+            '{} {}'.format(SET - purse.moods[e], e) for e in EMOTIONS if purse.moods[e] < SET)))
+        return
+    for emotion in EMOTIONS:
+        purse.moods[emotion] -= blobs * SET
+    lithium, purse.crafts['blob'] = divmod(purse.crafts['blob'] + blobs, BLOBS)
+    purse.crafts['lithium'] += lithium
+    purse.write()
+    print('Full sets crafted into blobs: {} (coins used: {}).'.format(
+        blobs, blobs * SET * len(EMOTIONS)))
+    if lithium:
+        print('{} blobs set into {} lithium.'.format(lithium * BLOBS, lithium))
+    show_crafts(purse)
+
+
+def show_crafts(purse):
+    print('  Blobs: {}/{}. Lithium: {}.'.format(
+        purse.crafts['blob'], BLOBS, purse.crafts['lithium']))
+
+
 def show_moods(purse):
     print('\nMOOD COINS')
     for mood, emotions in MOODS.items():
@@ -231,8 +268,8 @@ def show_moods(purse):
             '{} {}'.format(purse.moods[e], e) for e in emotions)))
     print('  Found {} of {} emotions.'.format(sum(purse.moods[e] > 0 for e in EMOTIONS),
                                               len(EMOTIONS)))
-    print('  Full set: {} ({} coins of each emotion, each worth {}).'.format(
-        progress(purse), SET, FULL))
+    print('  {} ({} coins of each emotion, each worth {})'.format(full_set(purse), SET, FULL))
+    show_crafts(purse)
 
 
 def smelt(mix, purse=None):
@@ -247,7 +284,7 @@ def smelt(mix, purse=None):
 def keep(emotion, purse):
     if purse:
         purse.feel(emotion)
-        print('The {} coin is in your purse. Full set: {}.'.format(emotion, progress(purse)))
+        print('The {} coin is in your purse. {}'.format(emotion, full_set(purse)))
     else:
         print('This was a demonstration, so the coin was not kept.')
 
@@ -333,8 +370,8 @@ def run_timer(length, elements, rng, purse=None):
             width = shutil.get_terminal_size().columns - 1
             if live:
                 print('\r' + '{}  next in {:>2}  {} chews'.format(
-                    clock(passed), WORTH - passed % WORTH, bites(passed, CHEW))[:width].ljust(width),
-                    end='', flush=True)
+                    clock(passed), WORTH - passed % WORTH, bites(passed, CHEW)
+                    )[:width].ljust(width), end='', flush=True)
             time.sleep(max(0, start + passed + 1 - time.monotonic()))
             passed += 1
             if passed % WORTH:
@@ -362,7 +399,7 @@ def run_timer(length, elements, rng, purse=None):
     if furnace.mix:
         print('  The {} left in the furnace made no coin.'.format(
             ' and '.join(e.name for e in furnace.mix)))
-    print('  Full set: {}.'.format(progress(purse)) if purse else
+    print('  ' + full_set(purse) if purse else
           '  This was a demonstration, so the coins were not kept.')
 
 
@@ -375,13 +412,17 @@ def read(prompt):
 
 def play(purse, elements):
     furnace = Furnace()
-    print('Create elements by name, symbol or number. Each is worth {}, and the furnace '
-          'fires at {}.\nType moods to see your coins, or q to quit.'.format(WORTH, FULL))
+    print('Create elements by name, symbol or number. Each is worth {}, and the furnace fires '
+          'at {}.\nType moods to see your coins, craft to make a blob, or q to quit.'.format(
+              WORTH, FULL))
     while True:
         text = read('\n[{}] Create element {} of {}: '.format(
             progress(purse, furnace.heat), len(furnace.mix) + 1, FULL // WORTH))
         if text == 'moods':
             show_moods(purse)
+            continue
+        if text == 'craft':
+            craft(purse)
             continue
         element = find(text, elements)
         if not element:
@@ -405,6 +446,8 @@ def main():
                                                 '(default %(const)s seconds, a full set)')
     parser.add_argument('--auto', action='store_true',
                         help='let the furnace choose, without keeping the coin')
+    parser.add_argument('--craft', action='store_true',
+                        help='turn full sets of mood coins into blobs, and blobs into lithium')
     parser.add_argument('--moods', action='store_true', help='show your mood coins')
     parser.add_argument('--circuit', action='store_true', help='show how the parts are wired')
     parser.add_argument('--purse', default=str(PURSE_FILE),
@@ -414,8 +457,8 @@ def main():
     if args.circuit:
         show_circuit()
         return
-    if args.moods:
-        show_moods(Purse(args.purse))
+    if args.moods or args.craft:
+        (craft if args.craft else show_moods)(Purse(args.purse))
         return
     if bool(args.road) + bool(args.elements) + (args.timer is not None) > 1:
         parser.error('use only one of these: three elements, --road or --timer')

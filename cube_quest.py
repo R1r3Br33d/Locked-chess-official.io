@@ -107,6 +107,7 @@ PAIRS = {'history': ('order', 'record'), 'movement': ('direction', 'number'),
 MOODS = {'bright': ('excited', 'happy'), 'steady': ('brave', 'calm', 'proud'),
          'tense': ('afraid', 'angry', 'nervous'), 'low': ('bored', 'lonely', 'sad', 'tired')}
 EMOTIONS = tuple(emotion for emotions in MOODS.values() for emotion in emotions)
+CRAFTS = ('blob', 'lithium')    # what the furnace makes from full sets of mood coins
 PURSE_FILE = Path.home() / '.cube_quest_purse.json'
 
 # A gene is learned after HITS right answers in the last CHANCES that tested it.
@@ -607,6 +608,7 @@ class Purse:
         self.path = Path(path)
         self.ores, self.coins, self.levels = Counter(), Counter(), Counter()
         self.moods = Counter()  # mood coins by emotion
+        self.crafts = Counter()     # blobs and lithium
         self.genes = {}     # trait: recent results, such as '1101'
         self.used = set()   # traits and pairs that have removed options this round
         self.load()
@@ -614,15 +616,17 @@ class Purse:
     def load(self):
         if not self.path.exists():
             return
-        for store in (self.ores, self.coins, self.levels, self.moods, self.genes):
+        for store in (self.ores, self.coins, self.levels, self.moods, self.crafts, self.genes):
             store.clear()
         try:
             data = json.loads(self.path.read_text(encoding='utf-8'))
             data.setdefault('levels', {})   # purses saved before levels existed
             data.setdefault('moods', {})    # or before mood coins
+            data.setdefault('crafts', {})   # or before blobs
             for kind, names, store in (('ores', METALS, self.ores), ('coins', TRAITS, self.coins),
                                        ('levels', TRAITS, self.levels),
-                                       ('moods', EMOTIONS, self.moods)):
+                                       ('moods', EMOTIONS, self.moods),
+                                       ('crafts', CRAFTS, self.crafts)):
                 for key, count in data[kind].items():
                     if key not in names or type(count) is not int or count < 0:
                         raise ValueError(key)
@@ -639,15 +643,17 @@ class Purse:
                              'file with --purse.'.format(self.path))
 
     def save(self):
-        """Save a change made by playing. Mood coins come from the file, because the
-        Mood Furnace may have added some while this game was open."""
+        """Save a change made by playing. Mood coins and crafts come from the file, because
+        the Mood Furnace may have changed them while this game was open."""
         if self.path.exists():
-            self.moods = Purse(self.path).moods
+            saved = Purse(self.path)
+            self.moods, self.crafts = saved.moods, saved.crafts
         self.write()
 
     def write(self):
         data = {'ores': dict(+self.ores), 'coins': dict(+self.coins),
-                'levels': dict(+self.levels), 'moods': dict(+self.moods), 'genes': self.genes}
+                'levels': dict(+self.levels), 'moods': dict(+self.moods),
+                'crafts': dict(+self.crafts), 'genes': self.genes}
         draft = self.path.with_name(self.path.name + '.tmp')
         draft.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
         os.replace(draft, self.path)
@@ -744,6 +750,9 @@ class Purse:
         if +self.moods:
             lines.append('  Moods: ' + ', '.join(
                 '{} {}'.format(self.moods[e], e) for e in EMOTIONS if self.moods[e]))
+        if +self.crafts:
+            lines.append('  Crafts: ' + ', '.join(
+                '{} {}'.format(self.crafts[c], c) for c in CRAFTS if self.crafts[c]))
         return '\n'.join(lines)
 
 
