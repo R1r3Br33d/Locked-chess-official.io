@@ -59,62 +59,66 @@ flowchart LR
     n11 --> n15
     n16["word_engine.py: 27 prefixes, 26 suffixes"]
     n11 --> n16
-    n17["Word trees: 365 trunks"]
+    n17["Word trees: 364 trunks"]
     n11 --> n17
-    n18["Reasoning"]
-    n1 --> n18
-    n19["logic_gates.py: 8 gates"]
-    n18 --> n19
-    n20["REASONING.md: 7 flowcharts"]
-    n18 --> n20
-    n21["Cube Quest"]
-    n1 --> n21
-    n22["Circuit: 8 cells"]
-    n21 --> n22
-    n23["5 block behaviors"]
-    n21 --> n23
-    n24["8 traits, 4 chromosomes"]
-    n21 --> n24
-    n25["6 ores, 8 coins, 3 levels"]
-    n21 --> n25
-    n26["Compass, cross and evolution"]
-    n21 --> n26
-    n27["Matter"]
-    n1 --> n27
-    n28["118 elements on the cube"]
-    n27 --> n28
-    n29["Inquiry board: 10 task cards"]
-    n27 --> n29
-    n30["Operations"]
-    n1 --> n30
-    n31["Five symbols: + * % / -"]
-    n30 --> n31
-    n32["Operation, procedure, action, task"]
-    n30 --> n32
-    n33["Mood Furnace"]
-    n1 --> n33
-    n34["Wired parts: function to coin"]
-    n33 --> n34
-    n35["4 moods, 12 emotions"]
-    n33 --> n35
-    n36["Path, trail, road"]
-    n33 --> n36
-    n37["Timer: bites and chews"]
-    n33 --> n37
-    n38["Craft: blobs and lithium"]
-    n33 --> n38
-    n39["Atomic May"]
-    n1 --> n39
-    n40["Chat app with cube recall"]
-    n39 --> n40
-    n41["5 roots, 12 traits"]
-    n39 --> n41
-    n42["Locked Chess"]
-    n1 --> n42
-    n43["locked_chess_game_class.py"]
-    n42 --> n43
-    n44["locked_chess_game_module.py"]
-    n42 --> n44
+    n18["Word garden: grown from ore"]
+    n11 --> n18
+    n19["Rawling mates: flakes that make 1"]
+    n11 --> n19
+    n20["Reasoning"]
+    n1 --> n20
+    n21["logic_gates.py: 8 gates"]
+    n20 --> n21
+    n22["REASONING.md: 7 flowcharts"]
+    n20 --> n22
+    n23["Cube Quest"]
+    n1 --> n23
+    n24["Circuit: 8 cells"]
+    n23 --> n24
+    n25["5 block behaviors"]
+    n23 --> n25
+    n26["8 traits, 4 chromosomes"]
+    n23 --> n26
+    n27["6 ores, 8 coins, 3 levels"]
+    n23 --> n27
+    n28["Compass, cross and evolution"]
+    n23 --> n28
+    n29["Matter"]
+    n1 --> n29
+    n30["118 elements on the cube"]
+    n29 --> n30
+    n31["Inquiry board: 10 task cards"]
+    n29 --> n31
+    n32["Operations"]
+    n1 --> n32
+    n33["Five symbols: + * % / -"]
+    n32 --> n33
+    n34["Operation, procedure, action, task"]
+    n32 --> n34
+    n35["Mood Furnace"]
+    n1 --> n35
+    n36["Wired parts: function to coin"]
+    n35 --> n36
+    n37["4 moods, 12 emotions"]
+    n35 --> n37
+    n38["Path, trail, road"]
+    n35 --> n38
+    n39["Timer: bites and chews"]
+    n35 --> n39
+    n40["Craft: blobs and lithium"]
+    n35 --> n40
+    n41["Atomic May"]
+    n1 --> n41
+    n42["Chat app with cube recall"]
+    n41 --> n42
+    n43["5 roots, 12 traits"]
+    n41 --> n43
+    n44["Locked Chess"]
+    n1 --> n44
+    n45["locked_chess_game_class.py"]
+    n44 --> n45
+    n46["locked_chess_game_module.py"]
+    n44 --> n46
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
@@ -689,7 +693,7 @@ flowchart LR
 
 Read it from the bottom up, the way a tree grows. The roots are the kinds of word it starts as, and they feed the trunk. Branches are the kinds it grows into. The labels on the lines are twigs, the prefixes and suffixes. Each green leaf is a finished word, and its veins are the parts written inside it.
 
-The program has 1,205 leaves on 365 trees.
+The program has 1,204 leaves on 364 trees.
 
 ```mermaid
 flowchart BT
@@ -720,6 +724,93 @@ flowchart BT
     classDef branch fill:#a8743f,stroke:#5c3a18,color:#1a1a1a
     classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
     classDef soil fill:#4a2f1b,stroke:#1f130a,color:#ffffff
+```
+
+### 4.3 Raw material
+
+*Built: `python word_garden.py --grow help`*
+
+Each part of a word tree is made of one ore. Roots, trunk and branches are paid for once. After that, a leaf takes only its twigs, the leaf and its veins.
+
+```mermaid
+flowchart LR
+    n1["Cube Quest: right first answers"]
+    n2["Rawling Mates: matched flakes"]
+    n3["Ore in your purse"]:::core
+    n1 --> n3
+    n2 --> n3
+    n4["Silver"]:::down
+    n3 --> n4
+    n5["Roots: each kind of word it starts as"]:::soil
+    n4 --> n5
+    n6["Tungsten"]:::north
+    n3 --> n6
+    n7["Trunk: the root word"]:::bark
+    n6 --> n7
+    n8["Titanium"]:::east
+    n3 --> n8
+    n9["Branch: each kind of word it grows into"]:::branch
+    n8 --> n9
+    n10["Mercury"]:::south
+    n3 --> n10
+    n11["Twigs: each prefix or suffix"]:::branch
+    n10 --> n11
+    n12["Gold"]:::up
+    n3 --> n12
+    n13["Leaf: each finished word"]:::leaf
+    n12 --> n13
+    n14["Nickel"]:::west
+    n3 --> n14
+    n15["Veins: the parts inside each leaf"]:::leaf
+    n14 --> n15
+    n16["One leaf grows"]:::leaf
+    n5 --> n16
+    n7 --> n16
+    n9 --> n16
+    n11 --> n16
+    n13 --> n16
+    n15 --> n16
+    n17["1 trait coin"]
+    n16 -->|"tree is full"| n17
+    classDef bark fill:#7a4a21,stroke:#3b2411,color:#ffffff
+    classDef branch fill:#a8743f,stroke:#5c3a18,color:#1a1a1a
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef down fill:#1e6b34,stroke:#7a4a21,color:#ffffff
+    classDef east fill:#f6d32d,stroke:#d9730d,color:#1a1a1a
+    classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
+    classDef north fill:#b3261e,stroke:#ffffff,color:#ffffff
+    classDef soil fill:#4a2f1b,stroke:#1f130a,color:#ffffff
+    classDef south fill:#1a1a1a,stroke:#ffffff,color:#ffffff
+    classDef up fill:#1f4fa3,stroke:#000000,color:#ffffff
+    classDef west fill:#274b8f,stroke:#800000,color:#ffffff
+```
+
+### 4.4 Rawling mates
+
+*Built: `python rawling_mates.py --mate .347`*
+
+All the beads together make 1.000. The beads that slide over are the flake, so the beads that stay are its mate.
+
+```mermaid
+flowchart LR
+    n1["Flake .347"]:::bark
+    n2["Mate .653"]:::leaf
+    n3["Tenths: 9 beads"]
+    n1 -->|"3 slide"| n3
+    n3 -->|"6 stay"| n2
+    n4["Hundredths: 9 beads"]
+    n1 -->|"4 slide"| n4
+    n4 -->|"5 stay"| n2
+    n5["Thousandths: 10 beads"]
+    n1 -->|"7 slide"| n5
+    n5 -->|"3 stay"| n2
+    n6["1 whole ore"]:::core
+    n2 -->|"flake + mate"| n6
+    n7["1 ore of the metal you have least of"]
+    n6 -->|"right first time"| n7
+    classDef bark fill:#7a4a21,stroke:#3b2411,color:#ffffff
+    classDef core fill:#6b7280,stroke:#374151,color:#ffffff
+    classDef leaf fill:#1e6b34,stroke:#0c3a1a,color:#ffffff
 ```
 
 ## 5 Splinter questions
@@ -1985,16 +2076,20 @@ flowchart LR
     n1 --> n37
     n38["PERIODIC_TABLE.md"]
     n1 --> n38
-    n39["README.md"]
+    n39["rawling_mates.py"]
     n1 --> n39
-    n40["REASONING.md"]
+    n40["README.md"]
     n1 --> n40
-    n41["sentence_sorter.py"]
+    n41["REASONING.md"]
     n1 --> n41
-    n42["TREES.md"]
+    n42["sentence_sorter.py"]
     n1 --> n42
-    n43["word_engine.py"]
+    n43["TREES.md"]
     n1 --> n43
+    n44["word_engine.py"]
+    n1 --> n44
+    n45["word_garden.py"]
+    n1 --> n45
     classDef core fill:#6b7280,stroke:#374151,color:#ffffff
 ```
 
